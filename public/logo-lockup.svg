@@ -1,21 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 276 64" width="276" height="64" role="img" aria-labelledby="itk-lockup-title">
   <title id="itk-lockup-title">Invoke Tech</title>
-  <!-- Horizontal lockup. Wordmark is drawn as geometric paths (no font dependency, renders identically in <img>, email, OG).
-       Glyph grid: cap height 20, stroke 4, tracking 3.5, word space 9; scaled x1.1. -->
   <defs>
     <linearGradient id="itk-lockup-signal" x1="20.75" y1="54" x2="56.75" y2="18" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#00E599"/>
-      <stop offset="1" stop-color="#38BDF8"/>
+      <stop offset="0" stop-color="#D4B16A"/>
+      <stop offset="1" stop-color="#EDEAE2"/>
     </linearGradient>
   </defs>
-  <path d="M6.25 54H16.25L27.25 10H17.25Z" fill="#00E599"/>
+  <path d="M6.25 54H16.25L27.25 10H17.25Z" fill="#D4B16A"/>
   <g fill="url(#itk-lockup-signal)">
     <path d="M20.75 54H27.75L31.75 38L23.75 42Z"/>
     <path d="M30.75 54H37.75L44.25 28L36.25 32Z"/>
     <path d="M40.75 54H47.75L56.75 18L48.75 22Z"/>
   </g>
   <g transform="translate(72 21) scale(1.1)">
-    <g fill="#F4F6F8">
+    <g fill="#F4F3EF">
       <path d="M0 0H4V20H0Z"/>
       <path transform="translate(7.5 0)" d="M0 20V0H4.5L12 13V0H16V20H11.5L4 7V20Z"/>
       <path transform="translate(27 0)" d="M0 0H4.3L8.5 14.5L12.7 0H17L10.6 20H6.4Z"/>
@@ -23,7 +21,7 @@
       <path transform="translate(69 0)" d="M0 0H4V8.2L10.6 0H15.8L8.2 9.4L16 20H10.8L5.4 12.6L4 14.3V20H0Z"/>
       <path transform="translate(88.5 0)" d="M0 0H14V4H4V8H12V12H4V16H14V20H0Z"/>
     </g>
-    <g fill="#9AA6B6">
+    <g fill="#9A9CA8">
       <path transform="translate(111.5 0)" d="M0 0H15V4H9.5V20H5.5V4H0Z"/>
       <path transform="translate(130 0)" d="M0 0H14V4H4V8H12V12H4V16H14V20H0Z"/>
       <path transform="translate(147.5 0)" d="M5 0H16V4H5.5A1.5 1.5 0 0 0 4 5.5V14.5A1.5 1.5 0 0 0 5.5 16H16V20H5A5 5 0 0 1 0 15V5A5 5 0 0 1 5 0Z"/>

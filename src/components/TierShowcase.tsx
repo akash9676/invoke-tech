@@ -1,23 +1,23 @@
 import { useId, useRef, useState, type KeyboardEvent } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { m, AnimatePresence } from 'motion/react';
+import { AnimatePresence, m } from 'motion/react';
 import { CLIENT_TIERS, type ClientTierId } from '../data/siteContent';
-import { SPRING_SNAPPY } from '../lib/motionPresets';
-
+import { EASE_OUT_EXPO, SPRING_SNAPPY } from '../lib/motionPresets';
 import { useMotionMode } from '../lib/perf';
+import { SpotlightCard } from './SpotlightCard';
 
 export interface TierShowcaseProps {
   onSelectTier?: (tierId: ClientTierId) => void;
 }
 
-export function TierShowcase({
-  onSelectTier = () => document.getElementById('contact')?.scrollIntoView(),
-}: TierShowcaseProps) {
+export function TierShowcase({ onSelectTier }: TierShowcaseProps) {
   const [index, setIndex] = useState(0);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const id = useId();
   const { resolved } = useMotionMode();
+  const lite = resolved === 'lite';
   const tier = CLIENT_TIERS[index];
+
   function navigateTabs(event: KeyboardEvent<HTMLButtonElement>, current: number) {
     let target: number;
     switch (event.key) {
@@ -42,99 +42,119 @@ export function TierShowcase({
     setIndex(target);
     tabRefs.current[target]?.focus();
   }
+
   return (
-    <section id="tiers" aria-labelledby="tiers-title" className="light-editorial-band bg-pure">
+    <section id="tiers" aria-labelledby="tiers-title" className="light-editorial-band cv-auto">
       <div className="mx-auto max-w-[var(--container-max)] px-[var(--gutter)] py-[var(--section-y)]">
-        <p className="eyebrow mb-3">Ways to work together</p>
+        <p className="eyebrow mb-3">Partner tiers</p>
         <h2
           id="tiers-title"
-          className="font-display text-[length:var(--text-display-lg)] font-semibold leading-tight"
+          className="font-display max-w-[22ch] text-[length:var(--text-display-lg)] font-semibold leading-[1.04]"
         >
-          A brief shaped around your team.
+          Built for every tier of{' '}
+          <span className="font-serif-editorial text-accent-text">the game.</span>
         </h2>
-        <div role="tablist" aria-label="Choose your organisation" className="mt-8 grid gap-2 sm:grid-cols-3">
-          {CLIENT_TIERS.map((item, i) => (
-            <button
-              type="button"
-              key={item.id}
-              id={id + item.id}
-              ref={(node) => {
-                tabRefs.current[i] = node;
-              }}
-              role="tab"
-              aria-selected={i === index}
-              aria-controls={id + '-panel'}
-              tabIndex={i === index ? 0 : -1}
-              onKeyDown={(event) => navigateTabs(event, i)}
-              onClick={() => setIndex(i)}
-              className={
-                'relative min-w-0 rounded-lg border border-hairline-strong p-4 text-left sm:p-5 ' +
-                (index === i ? 'text-white' : 'text-ink')
-              }
-            >
-              {index === i && (
-                <m.span
-                  aria-hidden="true"
-                  layoutId="tier-tab"
-                  transition={resolved === 'lite' ? { duration: 0 } : SPRING_SNAPPY}
-                  className="absolute inset-0 rounded-lg bg-ink-deep"
-                />
-              )}
-              <span className="relative block font-semibold">{item.label}</span>
-              <span
+
+        <div
+          role="tablist"
+          aria-label="Organisation level"
+          className="mt-9 grid gap-3 sm:grid-cols-3"
+        >
+          {CLIENT_TIERS.map((item, i) => {
+            const active = i === index;
+            return (
+              <button
+                type="button"
+                key={item.id}
+                id={id + item.id}
+                ref={(el) => {
+                  tabRefs.current[i] = el;
+                }}
+                role="tab"
+                aria-selected={active}
+                aria-controls={id + '-panel'}
+                tabIndex={active ? 0 : -1}
+                onKeyDown={(event) => navigateTabs(event, i)}
+                onClick={() => setIndex(i)}
                 className={
-                  'relative mt-1 block text-xs leading-relaxed ' +
-                  (i === index ? 'text-white/85' : 'text-ink-muted')
+                  'relative isolate min-h-14 rounded-xl border px-5 py-4 text-left ' +
+                  (active
+                    ? 'border-ink-deep text-pure'
+                    : 'border-hairline-strong bg-pure text-ink hover:border-accent-gold-deep')
                 }
               >
-                {item.engagementModel} · {item.launchTime}
-              </span>
-            </button>
-          ))}
+                {active && (
+                  lite ? (
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 -z-10 rounded-xl bg-ink-deep"
+                    />
+                  ) : (
+                    <m.span
+                      aria-hidden="true"
+                      layoutId="tier-tab"
+                      transition={SPRING_SNAPPY}
+                      className="pointer-events-none absolute inset-0 -z-10 rounded-xl bg-ink-deep"
+                    />
+                  )
+                )}
+                <span className="block text-base font-semibold">{item.label}</span>
+                <span className={'mt-1 block text-xs ' + (active ? 'text-accent-gold' : 'text-ink-muted')}>
+                  {item.engagementModel} · {item.launchTime}
+                </span>
+              </button>
+            );
+          })}
         </div>
-        <div
-          role="tabpanel"
-          id={id + '-panel'}
-          aria-labelledby={id + tier.id}
-          tabIndex={0}
-          className="mt-8 border-t border-hairline pt-8"
-        >
-          <AnimatePresence mode="wait" initial={false}>
-            <m.div
-              key={tier.id}
-              initial={resolved === 'lite' ? false : { opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              transition={resolved === 'lite' ? { duration: 0 } : { duration: 0.16 }}
-              className="grid gap-8 lg:grid-cols-2 lg:gap-16"
-            >
-              <div>
-                <h3 className="font-display max-w-[21ch] text-3xl font-semibold leading-tight sm:text-4xl">
-                  {tier.headline}
-                </h3>
-                <p className="mt-4 max-w-[48ch] leading-relaxed text-ink-muted">{tier.summary}</p>
-                <button
-                  type="button"
-                  onClick={() => onSelectTier?.(tier.id)}
-                  className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-lg bg-ink-deep px-5 text-sm font-semibold text-white"
-                >
-                  Start a Conversation <ArrowUpRight aria-hidden="true" size={16} />
-                </button>
-              </div>
-              <dl className="divide-y divide-hairline">
-                {tier.deliverables.map((item) => (
-                  <div
-                    key={item.category}
-                    className="grid gap-1 py-4 first:pt-0 sm:grid-cols-[7rem_1fr] sm:gap-4"
-                  >
-                    <dt className="font-semibold">{item.category}</dt>
-                    <dd className="text-sm leading-relaxed text-ink-muted">{item.detail}</dd>
-                  </div>
-                ))}
-              </dl>
-            </m.div>
-          </AnimatePresence>
-        </div>
+
+        <SpotlightCard className="mt-5 p-6 sm:p-8 lg:p-10">
+          <div
+            role="tabpanel"
+            tabIndex={0}
+            id={id + '-panel'}
+            aria-labelledby={id + tier.id}
+          >
+            <AnimatePresence mode="wait">
+              <m.div
+                key={tier.id}
+                initial={lite ? false : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={lite ? undefined : { opacity: 0 }}
+                transition={lite ? { duration: 0 } : { duration: 0.2, ease: EASE_OUT_EXPO }}
+                className="grid gap-8 lg:grid-cols-[0.88fr_1.12fr]"
+              >
+                <div>
+                  <p className="eyebrow">{tier.audience}</p>
+                  <h3 className="font-display mt-3 max-w-[19ch] text-[length:var(--text-display-md)] font-semibold leading-tight text-ink">
+                    {tier.headline}
+                  </h3>
+                  <p className="mt-4 text-sm leading-relaxed text-ink-muted">{tier.summary}</p>
+                  {onSelectTier && (
+                    <button
+                      type="button"
+                      onClick={() => onSelectTier(tier.id)}
+                      className="btn-luxury mt-7"
+                    >
+                      Discuss your build
+                      <ArrowUpRight size={15} aria-hidden="true" />
+                    </button>
+                  )}
+                </div>
+
+                <div>
+                  <dl className="divide-y divide-[var(--border-subtle)] border-y border-hairline">
+                    {tier.deliverables.map((item) => (
+                      <div key={item.category} className="grid gap-1.5 py-4 sm:grid-cols-[8.5rem_1fr]">
+                        <dt className="text-sm font-semibold text-ink">{item.category}</dt>
+                        <dd className="text-sm leading-relaxed text-ink-muted">{item.detail}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              </m.div>
+            </AnimatePresence>
+          </div>
+        </SpotlightCard>
       </div>
     </section>
   );

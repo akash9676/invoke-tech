@@ -1,15 +1,9 @@
 import { useId } from 'react';
 
 /**
- * Invoke Tech brand logo: inline SVG, no runtime dependencies, renders instantly.
- *
- * Geometry is kept identical to /public/logo-mark.svg and /public/logo-lockup.svg:
- * a slanted kinetic "I" next to three ascending chevron-bars (the invoke signal),
- * all on the same 1:4 forward slant. The wordmark is drawn as paths, so it does not
- * wait for web fonts and never shifts layout.
- *
- * Micro-animation (`animated`) is CSS-only (see `.brand-logo*` in src/styles/tokens.css):
- * transform/opacity only, switched off under [data-motion="lite"] and prefers-reduced-motion.
+ * Invoke Tech brand logo: inline SVG, renders immediately with zero layout shift.
+ * Recolored in Champagne Gold & Brushed Platinum on dark backgrounds,
+ * and Deep Bronze & Charcoal Obsidian on light backgrounds.
  */
 export interface BrandLogoProps {
   variant?: 'mark' | 'lockup';
@@ -32,23 +26,21 @@ interface LogoPalette {
 
 const PALETTE: Record<LogoTheme, LogoPalette> = {
   dark: {
-    stem: '#00E599',
-    signalStart: '#00E599',
-    signalEnd: '#38BDF8',
-    wordPrimary: '#F4F6F8',
-    wordSecondary: '#9AA6B6',
+    stem: '#D4B16A',
+    signalStart: '#D4B16A',
+    signalEnd: '#EDEAE2',
+    wordPrimary: '#F4F3EF',
+    wordSecondary: '#9A9CA8',
   },
   light: {
-    // Deepened accents keep ≥3:1 non-text contrast on #F4F6F8 / #FFFFFF.
-    stem: '#009E6A',
-    signalStart: '#009E6A',
-    signalEnd: '#0284C7',
-    wordPrimary: '#0A0E15',
-    wordSecondary: '#475569',
+    stem: '#8C6825',
+    signalStart: '#8C6825',
+    signalEnd: '#1E222B',
+    wordPrimary: '#0C0D12',
+    wordSecondary: '#525560',
   },
 };
 
-/** Rendered height in px. The mark is square; the lockup width follows its viewBox ratio. */
 const MARK_SIZE: Record<LogoSize, number> = { sm: 24, md: 36, lg: 64 };
 const LOCKUP_HEIGHT: Record<LogoSize, number> = { sm: 28, md: 36, lg: 56 };
 
@@ -69,7 +61,6 @@ interface Glyph {
   evenOdd?: boolean;
 }
 
-// Geometric wordmark grid: cap height 20, stroke 4, tracking 3.5, word space 9.
 const GLYPH_E = 'M0 0H14V4H4V8H12V12H4V16H14V20H0Z';
 const WORDMARK: readonly Glyph[] = [
   { x: 0, tone: 'primary', d: 'M0 0H4V20H0Z' },
@@ -100,7 +91,6 @@ export function BrandLogo({
   animated = false,
   className,
 }: BrandLogoProps) {
-  // useId() output contains characters (":", "«", "»") that are unsafe inside url(#…).
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const gradientId = `itk-signal-${uid}`;
   const titleId = `itk-title-${uid}`;

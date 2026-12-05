@@ -3,34 +3,19 @@ export interface KpiStat {
   label: string;
 }
 
-export const HERO_CONTENT = {
-  badge: 'For clubs, agencies & leagues',
-  headline: 'Custom Sports AI & Managed IT',
-  subheadline:
-    'We build fan chatbots, sports AI and matchday IT around your people and the systems they use.',
-  primaryCta: 'Start a Project',
-  secondaryCta: 'Explore our services',
-  kpis: [
-    { value: '24/7', label: 'Fan support' },
-    { value: '20+', label: 'Fan languages' },
-    { value: '6+', label: 'AI capabilities' },
-    { value: '99.99%', label: 'Uptime target' },
-  ],
-};
-
-export const MARQUEE_ITEMS = [
-  'Club & Academy Websites',
+export const MARQUEE_ITEMS: string[] = [
+  'Clubs & Academies',
   'Sports Agencies & Rights Holders',
-  'League & Federation Services',
-  'Matchday Fan Chatbots',
-  'Automated Video Tagging',
-  'Sponsorship Valuation',
-  'Scouting Shortlists',
+  'Leagues & Federations',
+  'Chatbots',
+  'Sponsor Valuation',
+  'Match Content',
+  'Scouting Plans',
+  'Video Analysis',
+  'Dynamic Ticketing',
   'Managed Matchday IT',
-  'Ticket Demand Forecasting',
-  'Multilingual Match Reports',
-  'Ticketing & CRM Integration',
-  'Efficient Cloud Hosting',
+  'CRM & API Integration',
+  'Multilingual Coverage',
 ];
 
 export type ServicePillarDemo =
@@ -49,13 +34,14 @@ export interface ServicePillar {
 export const SERVICE_PILLARS: ServicePillar[] = [
   {
     id: 'ai-chatbots',
-    title: 'Custom Sports Chatbots',
-    description: 'Answer ticket, fixture and access questions wherever supporters reach your club.',
+    title: 'Chatbots',
+    description:
+      'Conversational assistants built into your website and messaging channels to automate support, ticket inquiries, and club workflows.',
     metric: { value: '92%', label: 'Routine inquiries resolved' },
     demo: {
       kind: 'channels',
       channels: [
-        { label: 'Club website', resolution: '94%' },
+        { label: 'Website widget', resolution: '94%' },
         { label: 'Mobile web', resolution: '91%' },
         { label: 'WhatsApp', resolution: '88%' },
       ],
@@ -64,34 +50,36 @@ export const SERVICE_PILLARS: ServicePillar[] = [
   {
     id: 'ai-as-a-service',
     title: 'AI as a Service',
-    description: 'Turn match footage and commercial data into clips, forecasts and sponsor reports.',
-    metric: { value: '6+', label: 'Custom AI capabilities' },
+    description:
+      'Custom sports AI spanning video analysis, sponsor valuation, match content, scouting intelligence, and commercial forecasting.',
+    metric: { value: '6+', label: 'Specialized AI disciplines' },
     demo: {
       kind: 'pipeline',
       stages: [
-        { label: 'Collect', detail: 'Start with the footage your team already records.' },
-        { label: 'Tag', detail: 'Identify shots, duels and pressing sequences on the match clock.' },
-        { label: 'Review', detail: 'Deliver tagged clips to coaches for the next team meeting.' },
+        { label: 'Ingest', detail: 'Connect cleanly to the match feeds, archives, and data your team already runs.' },
+        { label: 'Analyze', detail: 'Extract tagged moments, commercial exposure, and structured scouting signals.' },
+        { label: 'Deliver', detail: 'Publish structured briefs directly to coaches, rights teams, and editorial desks.' },
       ],
     },
   },
   {
     id: 'it-as-a-service',
-    title: 'Managed IT as a Service',
-    description: 'Keep ticketing and club websites available when thousands of fans arrive together.',
-    metric: { value: '99.99%', label: 'Matchday uptime target' },
+    title: 'IT as a Service',
+    description:
+      'Managed cloud infrastructure, security, and API orchestration engineered to stay steady through matchday and ticket-release spikes.',
+    metric: { value: '99.99%', label: 'Matchday reliability target' },
     demo: {
       kind: 'surge',
       scenarios: [
-        { label: 'Normal traffic', requests: '4,200', points: [12, 18, 15, 22, 19, 24, 21, 26, 23, 28] },
-        { label: 'Ticket drop', requests: '61,000', points: [12, 16, 24, 36, 58, 84, 74, 67, 58, 52] },
+        { label: 'Standard traffic', requests: '4,200', points: [12, 18, 15, 22, 19, 24, 21, 26, 23, 28] },
+        { label: 'Matchday surge', requests: '61,000', points: [12, 16, 24, 36, 58, 84, 74, 67, 58, 52] },
       ],
     },
   },
 ];
 
 export type AiPreviewData =
-  | { kind: 'chat'; title: string; lines: { role: 'fan' | 'bot'; text: string }[] }
+  | { kind: 'chat'; title: string; lines: { role: 'user' | 'assistant'; text: string }[] }
   | {
       kind: 'timeline';
       title: string;
@@ -123,148 +111,132 @@ export interface AiCatalogModule {
 
 export const AI_CATALOG_MODULES: AiCatalogModule[] = [
   {
-    id: 'fan-chatbots',
-    title: 'A fan concierge for your club',
-    shortTitle: 'Fan chatbots',
+    id: 'chatbots',
+    title: 'Chatbots',
+    shortTitle: 'Chatbots',
     description:
-      'Give fans accurate answers about tickets, travel and accessibility in their own language. Pass complex requests to your supporter services team.',
-    integrationNote: 'Connects with your ticketing, CMS and match feeds.',
+      'Bespoke conversational assistants for clubs, agencies, and leagues handling tickets, fixtures, hospitality, member registrations, and operations.',
+    integrationNote: 'Integrates cleanly with your CMS, CRM, and ticketing providers.',
     metrics: [
-      { value: '92%', label: 'Routine inquiries resolved' },
-      { value: '20+', label: 'Languages supported' },
+      { value: '20+', label: 'Supported languages' },
+      { value: '24/7', label: 'Instant response coverage' },
     ],
     previewData: {
       kind: 'chat',
-      title: 'A Saturday ticket inquiry',
+      title: 'Conversation workflow',
       lines: [
-        { role: 'fan', text: 'Are there two seats together for Saturday?' },
-        { role: 'bot', text: 'Yes. Two seats in the Family Stand are available at £28 each.' },
-        { role: 'fan', text: 'Which entrance is closest?' },
-        { role: 'bot', text: 'Use the Riverside entrance. It has step-free access to the Family Stand.' },
+        { role: 'user', text: 'Are executive lounge passes available for Saturday?' },
+        { role: 'assistant', text: 'Yes — four seats remain in East Lounge Row B at £185 each.' },
+        { role: 'user', text: 'Can I reserve two and transfer digital passes?' },
+        { role: 'assistant', text: 'Reserved for 12 minutes. Digital pass links issue upon checkout.' },
       ],
     },
   },
   {
-    id: 'video-vision',
-    title: 'Match footage your coaches can search',
-    shortTitle: 'Video analysis',
+    id: 'video-analysis',
+    title: 'Video & Tactical Analysis',
+    shortTitle: 'Video Analysis',
     description:
-      'Find the press, turnover or chance that changed a match. Give analysts a timeline of tagged clips to take into the next coaching session.',
-    integrationNote: 'Accepts broadcast feeds and academy video uploads.',
+      'Automated tagging of key phases, pressing triggers, set pieces, and shot sequences directly from broadcast or touchline match footage.',
+    integrationNote: 'Compatible with existing MP4 archives and live stream feeds.',
     metrics: [
-      { value: '12×', label: 'Faster clip tagging' },
-      { value: '94%', label: 'Match events identified' },
+      { value: '12 min', label: 'Post-match turnaround' },
+      { value: '45+', label: 'Tracked event categories' },
     ],
     previewData: {
       kind: 'timeline',
-      title: 'Match review',
-      duration: '90 minutes',
+      title: 'Match event sequence',
+      duration: '90:00 full match',
       events: [
-        { minute: '12′', type: 'High press', label: 'Possession won in the final third', xgDelta: '+0.08' },
-        { minute: '27′', type: 'Shot', label: 'Cutback from the right creates a chance', xgDelta: '+0.14' },
-        { minute: '74′', type: 'Goal', label: 'Second ball from a corner', xgDelta: '+0.31' },
+        { minute: "24'", type: 'High Press Turnover', label: 'Half-space regain to central cutback', xgDelta: '+0.26' },
+        { minute: "58'", type: 'Set Piece Routine', label: 'Near-post screen & late runner', xgDelta: '+0.34' },
+        { minute: "81'", type: 'Counter Transition', label: 'Vertical release inside final third', xgDelta: '+0.41' },
       ],
     },
   },
   {
     id: 'sponsor-valuation',
-    title: 'Sponsorship value you can explain',
-    shortTitle: 'Sponsor valuation',
+    title: 'Sponsor Valuation & Exposure',
+    shortTitle: 'Sponsor Valuation',
     description:
-      'Measure where brands appear and for how long. Bring comparable exposure figures to each partner review and renewal.',
-    integrationNote: 'Uses broadcast logs, campaign records and social clips.',
+      'Measure on-screen brand visibility across broadcasts and digital highlights, translating placement duration into transparent commercial reporting.',
+    integrationNote: 'Built for rights holders, clubs, and sports marketing agencies.',
     metrics: [
-      { value: '6×', label: 'Faster renewal reporting' },
-      { value: '±4%', label: 'Valuation variance' },
+      { value: '3.4×', label: 'Faster partner reporting' },
+      { value: '98.4%', label: 'Placement detection accuracy' },
     ],
     previewData: {
       kind: 'bars',
-      title: 'Sponsor exposure by placement',
-      unit: '% of exposure',
+      title: 'Broadcast placement share',
+      unit: '% share',
       series: [
-        { label: 'Shirt front', value: 42, display: '42%' },
-        { label: 'Pitch perimeter', value: 24, display: '24%' },
-        { label: 'Stream overlay', value: 18, display: '18%' },
-        { label: 'Social clips', value: 11, display: '11%' },
-        { label: 'Press backdrop', value: 5, display: '5%' },
+        { label: 'LED Perimeter', value: 78, display: '78%' },
+        { label: 'Shirt Front', value: 64, display: '64%' },
+        { label: 'Interview Backdrop', value: 52, display: '52%' },
       ],
     },
   },
   {
-    id: 'content-studio',
-    title: 'Match reports in your club’s voice',
-    shortTitle: 'Match content',
+    id: 'match-content',
+    title: 'Match Content Automation',
+    shortTitle: 'Match Content',
     description:
-      'Turn final-whistle data into a first draft for each audience. Your editors review every recap before it reaches fans.',
-    integrationNote: 'Follows your style guide and publishes to your CMS.',
+      'Turn verified match events and statistics into publish-ready post-match reports, press summaries, and localized social copy within minutes.',
+    integrationNote: 'Editorial voice aligned to club and federation style guidelines.',
     metrics: [
-      { value: '90s', label: 'Time to first draft' },
-      { value: '20+', label: 'Languages supported' },
+      { value: '15 lang', label: 'Simultaneous editions' },
+      { value: '90 sec', label: 'Draft generation after full-time' },
     ],
     previewData: {
       kind: 'languages',
-      title: 'One match, three editions',
+      title: 'Multilingual dispatch',
       languages: [
-        {
-          language: 'English',
-          code: 'EN',
-          lang: 'en',
-          recap: 'A late header secured a 2–1 home win on Saturday.',
-        },
-        {
-          language: 'Spanish',
-          code: 'ES',
-          lang: 'es',
-          recap: 'Un cabezazo en los minutos finales selló la victoria en casa por 2–1 el sábado.',
-        },
-        {
-          language: 'French',
-          code: 'FR',
-          lang: 'fr',
-          recap: 'Samedi, une tête en fin de match a offert une victoire 2–1 à domicile.',
-        },
+        { language: 'English', code: 'EN', lang: 'en', recap: 'Disciplined second-half structure secures three points away from home.' },
+        { language: 'Spanish', code: 'ES', lang: 'es', recap: 'Sólida segunda parte para asegurar tres puntos clave fuera de casa.' },
+        { language: 'German', code: 'DE', lang: 'de', recap: 'Starke zweite Halbzeit sichert drei wichtige Auswärtspunkte.' },
       ],
     },
   },
   {
     id: 'scouting-intel',
-    title: 'Recruitment shortlists backed by footage',
+    title: 'Scouting & Recruitment Plans',
     shortTitle: 'Scouting',
     description:
-      'Find players who fit a role and review the match evidence behind each recommendation. Your scouts set the criteria.',
-    integrationNote: 'Connects match footage to your player database.',
+      'Search across performance metrics and tactical profiles using plain language to surface role-fit shortlists and structured opposition briefs.',
+    integrationNote: 'Unifies internal scouting notes with external league datasets.',
     metrics: [
-      { value: '11', label: 'Traits per profile' },
-      { value: '72h', label: 'Shortlist turnaround' },
+      { value: '60+ lgs', label: 'Cross-league normalization' },
+      { value: '4×', label: 'Faster shortlist preparation' },
     ],
     previewData: {
       kind: 'shortlist',
-      title: 'Under-23 centre-back shortlist',
+      title: 'Sample shortlist output',
       candidates: [
-        { name: 'L. Marchetti', league: 'Serie B', fitScore: '94', trait: 'Progressive carries' },
-        { name: 'K. Osei', league: 'Eredivisie', fitScore: '91', trait: 'Aerial duels' },
-        { name: 'T. Haldane', league: 'Championship', fitScore: '88', trait: 'Line-breaking passes' },
+        { name: 'Profile A · Holding #6', league: 'Tier 2 Europe', fitScore: '94%', trait: 'Press resistance' },
+        { name: 'Profile B · Inverted Wing', league: 'EFL Championship', fitScore: '91%', trait: 'Final-third carry' },
+        { name: 'Profile C · Ball-Playing CB', league: 'Eredivisie', fitScore: '89%', trait: 'Progressive pass' },
       ],
     },
   },
   {
-    id: 'ticketing-retention',
-    title: 'A clearer picture of ticket demand',
-    shortTitle: 'Ticket forecasting',
+    id: 'ticketing-ai',
+    title: 'Ticketing & Retention Intelligence',
+    shortTitle: 'Ticketing',
     description:
-      'Estimate attendance by fixture and spot where seats may go unsold. Your ticketing team controls pricing and supporter offers.',
-    integrationNote: 'Works with ticket purchase history, fixtures and CRM records.',
+      'Forecast fixture demand curves, spot renewal risk early, and help commercial teams plan targeted campaigns well ahead of matchday.',
+    integrationNote: 'Connects cleanly with existing box-office and supporter CRM systems.',
     metrics: [
-      { value: '91%', label: 'Forecast accuracy' },
-      { value: '23%', label: 'Fewer no-shows' },
+      { value: '+18%', label: 'Target occupancy lift' },
+      { value: '14 d', label: 'Early demand lead window' },
     ],
     previewData: {
       kind: 'sparkline',
-      title: 'Forecast demand before a derby',
+      title: 'Fixture demand curve',
       points: [
-        { label: '14 days out', value: 22 },
-        { label: '7 days out', value: 58 },
-        { label: '1 day out', value: 88 },
+        { label: '-14d', value: 22 },
+        { label: '-10d', value: 38 },
+        { label: '-7d', value: 54 },
+        { label: '-3d', value: 78 },
         { label: 'Matchday', value: 96 },
       ],
     },
@@ -276,199 +248,166 @@ export type ClientTierId = 'grassroots' | 'agency' | 'premier-league';
 export interface ClientTier {
   id: ClientTierId;
   label: string;
-  engagementModel: string;
-  launchTime: string;
+  audience: string;
   headline: string;
   summary: string;
+  engagementModel: string;
+  launchTime: string;
   deliverables: { category: 'Chatbots' | 'AI Services' | 'Managed IT'; detail: string }[];
 }
 
 export const CLIENT_TIERS: ClientTier[] = [
   {
     id: 'grassroots',
-    label: 'Grassroots & Clubs',
-    engagementModel: 'Flexible Club Scope',
-    launchTime: '5–10 days',
-    headline: 'Give volunteers their evenings back.',
+    label: 'Clubs & Academies',
+    audience: 'Grassroots & Regional',
+    headline: 'Modern digital operations without enterprise overhead.',
     summary:
-      'Start with the job that takes the most time, from parent inquiries to weekly match reports. We build around your club website and volunteers.',
+      'Designed for ambitious clubs, academies, and community organisations that want reliable automation, coaching clips, and steady IT.',
+    engagementModel: 'Focused Build Scope',
+    launchTime: '2–3 weeks',
     deliverables: [
-      { category: 'Chatbots', detail: 'Help families find fixtures and register for the season.' },
-      { category: 'AI Services', detail: 'Turn phone footage into coaching clips and match recaps.' },
-      { category: 'Managed IT', detail: 'Look after hosting, backups and registration weekends.' },
+      { category: 'Chatbots', detail: 'Website & messaging assistant for fixtures, registration, and supporter FAQs.' },
+      { category: 'AI Services', detail: 'Automated match clip tagging and concise post-match editorial recaps.' },
+      { category: 'Managed IT', detail: 'Reliable cloud hosting, backups, and matchday traffic protection.' },
     ],
   },
   {
     id: 'agency',
     label: 'Sports Agencies',
-    engagementModel: 'Bespoke Agency Retainer',
-    launchTime: '2–4 weeks',
-    headline: 'Bring evidence to every renewal.',
+    audience: 'Agencies & Rights Holders',
+    headline: 'Commercial intelligence built around rights and talent.',
     summary:
-      'Give account teams a consistent way to report sponsor value. We tailor reporting and client access to the rights you manage.',
+      'Custom valuation, scouting intelligence, and client-ready portals tailored for global sports agencies and commercial partners.',
+    engagementModel: 'Bespoke Agency Partnership',
+    launchTime: '3–5 weeks',
     deliverables: [
-      { category: 'Chatbots', detail: 'Answer partner questions within your branded client portal.' },
-      { category: 'AI Services', detail: 'Measure exposure and media value across campaigns.' },
-      { category: 'Managed IT', detail: 'Connect reporting tools and manage secure client access.' },
+      { category: 'Chatbots', detail: 'Branded conversational experiences for partner activations and hospitality inquiries.' },
+      { category: 'AI Services', detail: 'Sponsor exposure valuation, talent scouting briefs, and automated campaign digests.' },
+      { category: 'Managed IT', detail: 'Unified data pipelines, identity governance, and dedicated multi-client infrastructure.' },
     ],
   },
   {
     id: 'premier-league',
     label: 'Leagues & Federations',
-    engagementModel: 'Enterprise Programme',
-    launchTime: 'Dedicated SLA',
-    headline: 'Keep every club ready for matchday.',
+    audience: 'Premier & Governing Bodies',
+    headline: 'High-concurrency infrastructure engineered for the spotlight.',
     summary:
-      'Coordinate fan services, broadcasts and ticketing across competitions. We agree service levels with your operations team and support each rollout.',
+      'Bespoke multi-language digital platforms, enterprise AI pipelines, and round-the-clock matchday engineering for top-flight competitions.',
+    engagementModel: 'Dedicated Programme',
+    launchTime: 'Tailored roadmap',
     deliverables: [
-      { category: 'Chatbots', detail: 'Support fans across languages, fixtures and venues.' },
-      { category: 'AI Services', detail: 'Unify match analysis and sponsor reporting across clubs.' },
-      { category: 'Managed IT', detail: 'Scale ticket releases with round-the-clock matchday support.' },
+      { category: 'Chatbots', detail: 'Multi-language supporter and accreditation concierges across web and event portals.' },
+      { category: 'AI Services', detail: 'Custom league-wide video analysis, commercial exposure tracking, and automated media feeds.' },
+      { category: 'Managed IT', detail: 'Multi-region failover architecture, security compliance, and live matchday command support.' },
     ],
   },
 ];
 
-export type CaseStudyCategory = 'Chatbots' | 'AIaaS' | 'ITaaS';
-
-export interface CaseStudy {
+export interface CompanyPrinciple {
   id: string;
   title: string;
-  clientArchetype: string;
-  category: CaseStudyCategory;
-  summary: string;
-  brief: string;
-  metric: KpiStat;
+  description: string;
 }
 
-// Representative engagements, with illustrative outcomes.
-export const CASE_STUDIES: CaseStudy[] = [
+export const COMPANY_PRINCIPLES: CompanyPrinciple[] = [
   {
-    id: 'matchday-concierge-surge',
-    category: 'Chatbots',
-    clientArchetype: 'European football club',
-    title: 'A shorter queue on ticket release day',
-    metric: { value: '92%', label: 'Routine inquiries resolved' },
-    summary:
-      'Supporters found seats and access details online. The ticket office had more time for complex requests.',
-    brief:
-      'A four-person team served a 58,000-seat ground. Connecting a multilingual concierge to ticket inventory and the club CRM let staff handle exceptions as tickets went on sale.',
+    id: 'bespoke',
+    title: 'Engineered to fit, not forced into templates',
+    description:
+      'Every organisation runs a distinct mix of ticketing, CRM, and video workflows. We tailor every build around how your staff already operates.',
   },
   {
-    id: 'sponsor-emv-rights-agency',
-    category: 'AIaaS',
-    clientArchetype: 'Sports rights agency',
-    title: 'Sponsor evidence ready for renewal',
-    metric: { value: '6×', label: 'Faster renewal reporting' },
-    summary:
-      'Account teams traced sponsor exposure to broadcast footage and prepared renewal reports in less time.',
-    brief:
-      'The agency tracked 34 brands across football and motorsport. A common valuation method linked each placement to its broadcast record and contract terms.',
+    id: 'clarity',
+    title: 'Clear deliverables without black-box hype',
+    description:
+      'Every chatbot, AI pipeline, and cloud architecture comes with transparent documentation, ownership clarity, and measurable service targets.',
   },
   {
-    id: 'grassroots-registration-cloud',
-    category: 'ITaaS',
-    clientArchetype: 'Regional grassroots league',
-    title: 'A simpler registration weekend',
-    metric: { value: '72%', label: 'Fewer volunteer admin hours' },
-    summary:
-      'Families completed forms and payments in one visit. Volunteers could see which registrations needed attention.',
-    brief:
-      'The league processed 9,000 registrations across 62 clubs. Linking payments, consent forms and managed hosting gave organisers a single record for each family.',
+    id: 'all-tiers',
+    title: 'Built for every level of sport',
+    description:
+      'Whether supporting a regional academy or a premier federation, we scale engineering scope sensibly around your real matchday demands.',
   },
   {
-    id: 'academy-video-analysis',
-    category: 'AIaaS',
-    clientArchetype: 'Multi-club academy network',
-    title: 'From final whistle to coaching clips',
-    metric: { value: '12×', label: 'Faster clip tagging' },
-    summary: 'Academy coaches reviewed pressing sequences and chances within minutes of the final whistle.',
-    brief:
-      'Fourteen academies used a mix of broadcast footage and phone recordings. A shared tagging vocabulary gave coaches comparable clips across age groups.',
-  },
-];
-
-export const SUSTAINABILITY_COMPARISON = {
-  headline: 'Sustainable cloud & fast fan experiences.',
-  subheadline:
-    'A lighter website gives supporters faster access to fixtures and tickets. Shared cloud services use less energy for each visit.',
-  traditionalLabel: 'Conventional Multi-Vendor Stack',
-  invokeLabel: 'Invoke Tech Streamlined Cloud',
-  metrics: [
-    { label: 'Page download', traditional: '1.8 MB of scripts', invoke: '112 KB of scripts' },
-    { label: 'Cross-device responsiveness', traditional: '38 ms per frame', invoke: '6 ms per frame' },
-    { label: 'Cloud energy per 1,000 requests', traditional: '3.2 kWh', invoke: '1.0 kWh' },
-    {
-      label: 'Service architecture',
-      traditional: 'Separate hosting and integrations',
-      invoke: 'Shared cloud services and regional caching',
-    },
-  ],
-  footnote:
-    'Illustrative comparison. Smaller downloads help fans on slower connections. Energy savings can lower emissions depending on regional electricity sources.',
-};
-
-export const COMPANY_PRINCIPLES = [
-  {
-    id: 'integration',
-    title: 'Start with existing tools',
-    description: 'Connect the ticketing, content and match systems your staff already know.',
-  },
-  {
-    id: 'ownership',
-    title: 'Keep decisions with the club',
-    description: 'Editors approve copy, scouts assess players and staff handle sensitive fan requests.',
-  },
-  {
-    id: 'scale',
-    title: 'Scope to the organisation',
-    description: 'Set delivery and support around your calendar, staff and matchday demand.',
+    id: 'performance',
+    title: 'Fast for every supporter and device',
+    description:
+      'From flagship stadiums to fans checking updates on older phones over mobile data, our digital builds remain light, smooth, and resilient.',
   },
   {
     id: 'governance',
-    title: 'Protect supporter data',
-    description: 'Agree who can access records, where they are stored and when they are deleted.',
+    title: 'Responsible sports data stewardship',
+    description:
+      'Strict tenant isolation, role-based access control, and compliant data handling keep supporter, commercial, and sporting records protected.',
   },
   {
-    id: 'compute',
-    title: 'Use compute carefully',
-    description: 'Match model size to the task and cache frequent requests close to fans.',
-  },
-  {
-    id: 'delivery',
-    title: 'Work with the team',
-    description: 'Review examples with the people who will use the service before it goes live.',
+    id: 'partnership',
+    title: 'Long-term engineering partnership',
+    description:
+      'Beyond initial launch, we monitor, refine, and evolve your chatbots, AI tools, and IT systems across consecutive seasons.',
   },
 ];
 
-export const FAQ_ITEMS = [
+export interface EngagementStep {
+  step: string;
+  title: string;
+  duration: string;
+  description: string;
+  outcome: string;
+}
+
+export const ENGAGEMENT_STEPS: EngagementStep[] = [
   {
-    question: 'Can we keep our current website?',
-    answer:
-      'Yes. We connect to your CMS, ticketing provider and CRM so staff can keep working in familiar tools.',
+    step: '01',
+    title: 'Discovery & Alignment',
+    duration: 'Week 1',
+    description:
+      'We audit your existing website, data sources, matchday workflows, and commercial goals to define a focused, high-impact build plan.',
+    outcome: 'Clear architecture specification & scope',
   },
   {
-    question: 'How do you scope a project?',
-    answer:
-      'We agree the audience, integrations, delivery milestones and support needs with your team, then prepare a tailored proposal.',
+    step: '02',
+    title: 'Bespoke Build & Integration',
+    duration: 'Weeks 2–4',
+    description:
+      'Our engineers develop your custom chatbots, AI modules, and cloud integrations cleanly alongside your ticketing, CMS, and video providers.',
+    outcome: 'Staging environment tested with your team',
   },
   {
-    question: 'How long does a first build take?',
+    step: '03',
+    title: 'Launch & Matchday Support',
+    duration: 'Ongoing',
+    description:
+      'We deploy with zero disruption, train your staff, and remain on call for matchday reliability, tuning, and seasonal expansions.',
+    outcome: 'Continuous evolution across seasons',
+  },
+];
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    question: 'Do we have to replace our existing website or ticketing system?',
     answer:
-      'A focused club chatbot can launch in 5–10 business days once access is ready. Allow 2–4 weeks for an agency build. League programmes follow an agreed rollout schedule.',
+      'No. Invoke Tech integrates directly with the website, CMS, CRM, ticketing, and video workflows you already use, minimising disruption to your staff.',
   },
   {
-    question: 'Who controls fan and player data?',
+    question: 'Do you only build chatbots, or other sports AI services as well?',
     answer:
-      'Your organisation retains ownership. We agree processing terms, regional storage, retention and access controls before integration.',
+      'Chatbots are just one capability. We build bespoke video analysis workflows, sponsor valuation tracking, automated multilingual match content, scouting intelligence, dynamic ticketing tools, and managed IT.',
   },
   {
-    question: 'Can our academy use phone footage?',
+    question: 'Who do you work with?',
     answer:
-      'Yes. Coaches can upload existing recordings for event tagging and clip review. We review a sample together to check coverage and picture quality.',
+      'We partner across the entire sporting ecosystem — from grassroots and community clubs to sports marketing agencies, rights holders, and premier leagues.',
   },
   {
-    question: 'Which languages can fans use?',
+    question: 'How do we get started on a custom build?',
     answer:
-      'We support more than 20 languages, including English, Spanish, French, Arabic and Japanese. We confirm terminology and tone with your team.',
+      'Visit our Contact page and tell us briefly about your club, agency, or league and what you want to build. We reply within one business day with practical next steps.',
   },
 ];

@@ -1,5 +1,5 @@
 import { useId, useLayoutEffect, useRef, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { m, AnimatePresence } from 'motion/react';
 import { SPRING_SNAPPY, SPRING_SOFT } from '../lib/motionPresets';
 import { useMotionMode } from '../lib/perf';
@@ -13,9 +13,7 @@ export interface NavbarProps {
 
 const NAV_ITEMS: readonly { label: string; path: AppRoute }[] = [
   { label: 'Home', path: '/' },
-  { label: 'Services', path: '/solutions' },
-  { label: 'Work', path: '/work' },
-  { label: 'About', path: '/company' },
+  { label: 'About', path: '/about' },
 ];
 
 export function Navbar({ route, navigate }: NavbarProps) {
@@ -61,7 +59,7 @@ export function Navbar({ route, navigate }: NavbarProps) {
             navigate('/');
           }}
         >
-          <BrandLogo variant="lockup" size="sm" />
+          <BrandLogo variant="lockup" size="sm" animated />
         </a>
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="Main navigation">
@@ -70,7 +68,7 @@ export function Navbar({ route, navigate }: NavbarProps) {
               key={path}
               href={`#${path}`}
               aria-current={route === path ? 'page' : undefined}
-              className={`relative isolate flex min-h-10 items-center rounded-full px-3 text-sm font-medium text-ink-muted hover:text-ink aria-[current=page]:text-ink lg:px-4 ${lite && route === path ? 'bg-elevated' : ''}`}
+              className={`relative isolate flex min-h-10 items-center rounded-full px-4 text-sm font-medium text-ink-muted hover:text-ink aria-[current=page]:text-ink ${lite && route === path ? 'border border-accent-gold/30 bg-elevated' : ''}`}
               onClick={(event) => {
                 if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
                 event.preventDefault();
@@ -82,7 +80,7 @@ export function Navbar({ route, navigate }: NavbarProps) {
                   aria-hidden="true"
                   layoutId="nav-active-pill"
                   transition={SPRING_SNAPPY}
-                  className="pointer-events-none absolute inset-0 -z-10 rounded-full border border-hairline bg-elevated"
+                  className="pointer-events-none absolute inset-0 -z-10 rounded-full border border-accent-gold/30 bg-elevated"
                 />
               )}
               {label}
@@ -94,22 +92,23 @@ export function Navbar({ route, navigate }: NavbarProps) {
           <button
             ref={contactButton}
             type="button"
-            className="min-h-11 rounded-[var(--radius-control)] bg-accent-emerald px-3 text-sm font-semibold text-on-accent hover:bg-accent-emerald-hover sm:px-4"
-            onClick={() => navigate('/', 'contact')}
+            aria-current={route === '/contact' ? 'page' : undefined}
+            className="btn-luxury hidden min-h-10 md:inline-flex"
+            onClick={() => navigate('/contact')}
           >
             Contact Us
+            <ArrowUpRight size={15} aria-hidden="true" />
           </button>
           <button
             ref={menuButton}
             type="button"
-            className="grid size-11 place-items-center rounded-[var(--radius-control)] text-ink hover:bg-elevated md:hidden"
+            className="grid size-11 shrink-0 place-items-center rounded-[var(--radius-control)] border border-hairline text-ink hover:border-accent-gold/40 md:hidden"
             aria-controls={drawerId}
             aria-expanded={menuOpen}
-            aria-haspopup="dialog"
-            aria-label="Open navigation"
-            onClick={() => setMenuOpen(true)}
+            aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
+            onClick={() => setMenuOpen(!menuOpen)}
           >
-            <Menu size={20} aria-hidden="true" />
+            {menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
           </button>
         </div>
       </div>
@@ -117,54 +116,61 @@ export function Navbar({ route, navigate }: NavbarProps) {
       <dialog
         ref={drawerRef}
         id={drawerId}
-        role="dialog"
-        aria-modal="true"
         aria-label="Site navigation"
-        className="fixed inset-x-0 top-16 bottom-auto m-0 max-h-[calc(100dvh-4rem)] w-full max-w-none bg-transparent p-0 text-ink backdrop:bg-obsidian/55"
         onCancel={(event) => {
           event.preventDefault();
           setMenuOpen(false);
+          if (lite) finishClosing();
         }}
         onClick={(event) => {
-          if (event.target === event.currentTarget) setMenuOpen(false);
+          if (event.target === event.currentTarget) {
+            setMenuOpen(false);
+            if (lite) finishClosing();
+          }
         }}
+        className="fixed inset-x-0 top-16 m-0 max-h-[calc(100dvh-4rem)] w-full max-w-none overflow-y-auto border-0 bg-transparent p-0 text-ink backdrop:bg-transparent md:hidden"
       >
         <AnimatePresence onExitComplete={finishClosing}>
           {menuOpen && (
             <m.div
-              key="mobile-navigation"
               initial={lite ? false : { opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={lite ? undefined : { opacity: 0, y: -8 }}
-              transition={SPRING_SOFT}
-              className="border-b border-hairline bg-carbon px-[var(--gutter)] pt-2 pb-4"
+              exit={lite ? undefined : { opacity: 0, y: -6 }}
+              transition={lite ? { duration: 0 } : SPRING_SOFT}
+              className="border-b border-hairline bg-carbon px-[var(--gutter)] py-4"
             >
-              <button
-                type="button"
-                aria-label="Close navigation"
-                className="ml-auto grid size-11 place-items-center rounded-[var(--radius-control)] text-ink hover:bg-elevated"
-                onClick={() => setMenuOpen(false)}
-              >
-                <X size={20} aria-hidden="true" />
-              </button>
-              <nav className="grid gap-1" aria-label="Main navigation">
+              <nav className="grid gap-1" aria-label="Mobile navigation">
                 {NAV_ITEMS.map(({ path, label }) => (
                   <a
                     key={path}
                     href={`#${path}`}
                     aria-current={route === path ? 'page' : undefined}
-                    className="flex min-h-11 items-center rounded-[var(--radius-control)] px-3 text-sm font-medium text-ink-muted hover:bg-elevated hover:text-ink aria-[current=page]:bg-elevated aria-[current=page]:text-accent-text"
+                    className="flex min-h-11 items-center rounded-[var(--radius-control)] px-3 text-base font-medium text-ink-muted hover:bg-elevated hover:text-ink aria-[current=page]:bg-elevated aria-[current=page]:text-accent-text"
                     onClick={(event) => {
                       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
                       event.preventDefault();
                       setMenuOpen(false);
                       navigate(path);
+                      if (lite) finishClosing();
                     }}
                   >
                     {label}
                   </a>
                 ))}
               </nav>
+
+              <button
+                type="button"
+                className="btn-luxury mt-3 w-full"
+                onClick={() => {
+                  setMenuOpen(false);
+                  navigate('/contact');
+                  if (lite) finishClosing();
+                }}
+              >
+                Contact Us
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </button>
             </m.div>
           )}
         </AnimatePresence>

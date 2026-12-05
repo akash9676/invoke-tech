@@ -1,30 +1,29 @@
 # Invoke Tech
 
-Bespoke **Sports AI Services**, **Custom Sports Website Chatbots**, and **Managed Matchday IT Infrastructure** built for grassroots clubs, sports agencies, and premier leagues.
+Bespoke **Chatbots**, **Sports AI Services**, and **Managed Matchday IT** tailored for grassroots clubs, sports agencies, and premier leagues.
 
-- **Live Preview (GitHub Pages):** https://akash9676.github.io/invoke-tech-preview/
-- **Private Source Repository:** https://github.com/akash9676/invoke-tech
+- **Live Website (GitHub Pages):** https://akash9676.github.io/invoke-tech/
+- **Repository:** https://github.com/akash9676/invoke-tech
 
-## What Invoke Tech Builds
+## Structure & Pages
 
-- **Custom Sports Chatbots:** 24/7 supporter and ticketing assistants integrated into existing club websites, messaging channels, and CRM systems.
-- **Sports AI as a Service:** Tailored AI capabilities covering video tactical tagging, sponsor valuation and broadcast exposure tracking, automated matchday editorial content, scouting search, and ticketing demand intelligence.
-- **Managed Sports IT as a Service:** Resilient cloud hosting, ticketing spike protection, identity & access workflows, and live matchday engineering support.
+- **Home (`#/`):** Architectural pointer-reactive Hero (`HeroSculpture`), Core Disciplines (`Chatbots`, `AI as a Service`, `IT as a Service`), interactive 6-module AI Capability Explorer (`Chatbots`, `Video & Tactical Analysis`, `Sponsor Valuation`, `Match Content`, `Scouting`, `Ticketing`), Partner Tiers (`Clubs & Academies`, `Sports Agencies`, `Leagues & Federations`), and closing CTA.
+- **About (`#/about`):** Engineering principles, 3-step delivery model (`How We Work Together`), and common questions.
+- **Contact (`#/contact`):** Dedicated consultation and custom build inquiry page.
 
 ## Brand Identity
 
-Custom geometric SVG assets are located in `public/` and rendered in-app via [`src/components/BrandLogo.tsx`](src/components/BrandLogo.tsx):
+Custom geometric SVG assets in Champagne Gold & Brushed Platinum are stored in `public/` and rendered via [`src/components/BrandLogo.tsx`](src/components/BrandLogo.tsx):
 
-- [`public/favicon.svg`](public/favicon.svg) — Rounded obsidian browser icon mark
-- [`public/logo-mark.svg`](public/logo-mark.svg) — Standalone Invoke Tech chevron mark
-- [`public/logo-lockup.svg`](public/logo-lockup.svg) — Horizontal Invoke Tech wordmark lockup
+- [`public/favicon.svg`](public/favicon.svg)
+- [`public/logo-mark.svg`](public/logo-mark.svg)
+- [`public/logo-lockup.svg`](public/logo-lockup.svg)
 
 ## Architecture & Performance
 
 - **Framework:** React 19 + TypeScript + Vite 6 + Tailwind CSS v4
-- **Animation:** [`motion`](https://motion.dev/) (`LazyMotion` strict mode with async `motionFeatures` chunk, `m.*` compositor-only animations, `AnimatePresence`, and `<MotionConfig reducedMotion>`)
+- **Animation:** [`motion`](https://motion.dev/) (`LazyMotion` strict mode with async `motionFeatures` chunk, `m.*` compositor-only animations, scroll progress indicator, `AnimatePresence`, and `<MotionConfig reducedMotion>`) plus rAF-throttled CSS custom-property pointer spotlights & micro-3D tilt (`SpotlightCard`, `HeroSculpture`).
 - **Adaptive Motion Mode:** Automatically respects `prefers-reduced-motion`, Save-Data, and low-core/low-memory devices (`src/lib/perf.ts`), plus an accessible `Motion: Auto / Smooth / Reduced` toggle in the footer.
-- **Code Splitting:** Separate `react` vendor chunk, `icons` chunk, async `motionFeatures` chunk, and lazy-loaded `/solutions`, `/work`, and `/company` subpages.
 
 ## Local Development & Deployment
 
@@ -32,7 +31,6 @@ Custom geometric SVG assets are located in `public/` and rendered in-app via [`s
 pnpm install
 pnpm dev
 pnpm run build
-pnpm run deploy:preview
 ```
 
-`pnpm run deploy:preview` runs [`scripts/publish-preview.ps1`](scripts/publish-preview.ps1) to build `dist/` and force-push only compiled static files (`.nojekyll` + `dist/`) to the public preview repository (`akash9676/invoke-tech-preview`), keeping this source repository private.
+Every push to `main` triggers [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) to build and deploy `dist/` directly to GitHub Pages.

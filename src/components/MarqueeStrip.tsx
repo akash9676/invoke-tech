@@ -1,22 +1,32 @@
 import { MARQUEE_ITEMS } from '../data/siteContent';
 
-export function MarqueeStrip() {
-  const items = MARQUEE_ITEMS.map((item) => (
-    <li key={item} className="flex items-center gap-3 py-3 text-xs font-medium text-ink-muted sm:py-4">
-      <span className="size-1 rounded-full bg-current opacity-50" aria-hidden="true" />
-      {item}
-    </li>
-  ));
-
+function MarqueeGroup({ clone = false }: { clone?: boolean }) {
   return (
-    <section className="border-y border-hairline bg-carbon" aria-label="Sports sectors and capabilities">
-      <div className="marquee">
+    <div
+      className="marquee-group"
+      data-marquee-clone={clone ? '' : undefined}
+      aria-hidden={clone || undefined}
+    >
+      {MARQUEE_ITEMS.map((item) => (
+        <span key={item} className="inline-flex items-center gap-5 whitespace-nowrap">
+          <span className="text-xs font-medium tracking-wider text-ink-muted uppercase">{item}</span>
+          <span className="size-1 rounded-full bg-accent-gold/70" aria-hidden="true" />
+        </span>
+      ))}
+    </div>
+  );
+}
+
+export function MarqueeStrip() {
+  return (
+    <div className="border-y border-hairline bg-carbon">
+      <div className="marquee py-4">
         <div className="marquee-track">
-          <ul className="marquee-group" role="list">{items}</ul>
-          <ul className="marquee-group" data-marquee-clone aria-hidden="true">{items}</ul>
+          <MarqueeGroup />
+          <MarqueeGroup clone />
         </div>
       </div>
-    </section>
+    </div>
   );
 }
 

@@ -1,126 +1,95 @@
 /* ==========================================================================
-   Invoke Tech: Design Tokens & Brand Utilities
-   Imported by src/index.css after `@import "tailwindcss";` (do NOT re-import it here).
-   Spec: docs/design-system.md
-
-   PERFORMANCE CONTRACT (old/low-end PCs):
-   - Only transform and opacity are animated.
-   - Never animate width/height/top/left/margin/padding/box-shadow/filter.
-   - No blurred glow blobs: static radial-gradients only.
-   - [data-motion="lite"] + prefers-reduced-motion switch off motion and backdrop-filter.
+   Invoke Tech: Luxury Obsidian & Champagne Gold Design Tokens
+   Imported by src/index.css after `@import "tailwindcss";`
    ========================================================================== */
 
-/* --------------------------------------------------------------------------
-   1. Raw tokens
-   -------------------------------------------------------------------------- */
 :root {
   color-scheme: dark;
 
-  /* Canvas: dark stadium */
-  --bg-obsidian: #090c12;
-  --bg-carbon: #0f141c;
-  --bg-elevated: #141a24;
-  --bg-elevated-hover: #19212d;
+  /* Luxury dark architectural canvas */
+  --bg-obsidian: #06070a;
+  --bg-carbon: #0c0e14;
+  --bg-elevated: #12151e;
+  --bg-elevated-hover: #181c27;
 
-  /* Editorial light bands */
-  --bg-light: #f7f8fa;
+  /* Warm editorial stone light bands */
+  --bg-light: #f5f3ee;
   --bg-pure: #ffffff;
-  --ink-deep: #0b1220;
-  --ink-slate: #475569;
+  --ink-deep: #0c0d12;
+  --ink-slate: #525560;
 
-  /* Semantic ink (re-scoped inside .light-editorial-band) */
-  --ink-primary: #f3f6fa;
-  --ink-muted: #94a3b8;
-  --ink-subtle: #718096;
+  /* Semantic ink (re-scoped cleanly inside .light-editorial-band) */
+  --ink-primary: #f4f3ef;
+  --ink-muted: #9a9ca8;
+  --ink-subtle: #787c8a;
 
-  /* Accents (no purple/indigo, ever) */
-  --accent-emerald: #10b981;
-  --accent-emerald-hover: #059669;
-  --accent-emerald-deep: #047857;
-  --accent-cyan: #38bdf8;
-  --accent-amber: #f59e0b; /* highlight metrics only, use sparingly */
-  --accent-text: var(--accent-emerald); /* accent used as TEXT; deepens on light bands */
-  --on-accent: #04130d; /* text/icons on emerald fills */
+  /* Precious accents: Champagne Gold & Brushed Platinum */
+  --accent-gold: #d4b16a;
+  --accent-gold-hover: #e5c785;
+  --accent-gold-deep: #7f5d1e; /* >= 5.4:1 contrast on #F5F3EE & #FFFFFF */
+  --accent-platinum: #cbd2e0;
+  --accent-text: var(--accent-gold);
 
-  /* Lines */
-  --border-subtle: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 255, 255, 0.28);
-  --border-input: color-mix(in srgb, var(--border-strong), var(--ink-muted) 65%);
+  /* Luxury primary CTA surfaces */
+  --cta-bg: #f4f3ef;
+  --cta-ink: #06070a;
+  --cta-hover-bg: #ffffff;
 
-  /* Surfaces (semantic, re-scoped on light bands) */
+  /* Architectural hairlines & accessible input borders */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.24);
+  --input-border: rgba(255, 255, 255, 0.36);
+
+  /* Surfaces */
   --surface-panel: var(--bg-carbon);
   --surface-card: var(--bg-elevated);
   --surface-card-hover: var(--bg-elevated-hover);
+  --card-shadow: none;
+  --spotlight-color: rgba(212, 177, 106, 0.14);
+  --spotlight-border: rgba(212, 177, 106, 0.42);
 
-  /* Typography families */
-  --font-family-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
-  --font-family-ui: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Typography */
+  --font-family-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-family-ui: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-family-serif: 'Instrument Serif', Georgia, Cambria, 'Times New Roman', serif;
   --font-family-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Type scale (fluid display, fixed UI) */
-  --text-display-xl: clamp(2.75rem, 1.6rem + 4.8vw, 5.5rem);
-  --text-display-lg: clamp(2.25rem, 1.5rem + 3vw, 4rem);
-  --text-display-md: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem);
-  --text-display-sm: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
+  /* Type scale */
+  --text-display-xl: clamp(2.5rem, 1.5rem + 4.2vw, 4.75rem);
+  --text-display-lg: clamp(2rem, 1.35rem + 2.6vw, 3.375rem);
+  --text-display-md: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+  --text-display-sm: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
   --text-body-lg: 1.125rem;
   --text-body: 1rem;
   --text-body-sm: 0.875rem;
   --text-eyebrow: 0.6875rem;
-  --text-metric: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
 
   --tracking-display: -0.03em;
   --tracking-tight: -0.015em;
   --tracking-eyebrow: 0.16em;
 
-  /* Modular radii: precise, not bubbly (named to avoid clashing with Tailwind --radius-*) */
+  /* Precision radii */
   --radius-chip: 4px;
   --radius-control: 8px;
-  --radius-card: 12px;
+  --radius-card: 14px;
   --radius-panel: 20px;
   --radius-pill: 999px;
 
-  /* Spacing (4px base) */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 20px;
-  --space-6: 24px;
-  --space-8: 32px;
-  --space-10: 40px;
-  --space-12: 48px;
-  --space-16: 64px;
-  --space-20: 80px;
-  --space-24: 96px;
-  --section-y: clamp(72px, 9vw, 136px);
-  --gutter: clamp(16px, 4vw, 32px);
-  --container-max: 1240px;
-  --module-gap: clamp(12px, 1.6vw, 16px);
-  --grid-unit: 64px;
+  /* Generous breathing room */
+  --section-y: clamp(76px, 8.8vw, 128px);
+  --gutter: clamp(18px, 4vw, 36px);
+  --container-max: 1220px;
+  --module-gap: clamp(16px, 2vw, 24px);
 
-  /* Motion */
+  /* Curves */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-fast: 160ms;
-  --dur-base: 240ms;
-  --dur-slow: 420ms;
-
-  /* Tactical grid */
-  --grid-line: rgba(255, 255, 255, 0.025);
-  --grid-fade: var(--bg-obsidian);
-  --grid-glow: linear-gradient(transparent, transparent);
 }
 
-/* --------------------------------------------------------------------------
-   2. Tailwind v4 theme bridge
-   `inline` makes utilities reference the vars above, so they re-theme inside
-   .light-editorial-band automatically (e.g. text-ink, bg-surface-card, border-hairline).
-   -------------------------------------------------------------------------- */
 @theme inline {
   --color-obsidian: var(--bg-obsidian);
   --color-carbon: var(--bg-carbon);
   --color-elevated: var(--bg-elevated);
-  --color-alabaster: var(--bg-light);
+  --color-stone: var(--bg-light);
   --color-pure: var(--bg-pure);
   --color-ink: var(--ink-primary);
   --color-ink-muted: var(--ink-muted);
@@ -129,24 +98,26 @@
   --color-ink-slate: var(--ink-slate);
   --color-surface-panel: var(--surface-panel);
   --color-surface-card: var(--surface-card);
-  --color-accent-emerald: var(--accent-emerald);
-  --color-accent-emerald-hover: var(--accent-emerald-hover);
-  --color-accent-emerald-deep: var(--accent-emerald-deep);
-  --color-accent-cyan: var(--accent-cyan);
-  --color-accent-amber: var(--accent-amber);
+  --color-accent-gold: var(--accent-gold);
+  --color-accent-gold-hover: var(--accent-gold-hover);
+  --color-accent-gold-deep: var(--accent-gold-deep);
+  --color-accent-platinum: var(--accent-platinum);
   --color-accent-text: var(--accent-text);
-  --color-on-accent: var(--on-accent);
+  --color-cta-bg: var(--cta-bg);
+  --color-cta-ink: var(--cta-ink);
+  --color-cta-hover: var(--cta-hover-bg);
   --color-hairline: var(--border-subtle);
   --color-hairline-strong: var(--border-strong);
-  --color-input-border: var(--border-input);
+  --color-input-border: var(--input-border);
 
   --font-display: var(--font-family-display);
   --font-sans: var(--font-family-ui);
+  --font-serif-editorial: var(--font-family-serif);
   --font-mono: var(--font-family-mono);
 }
 
 /* --------------------------------------------------------------------------
-   3. Base
+   Base & Accessibility
    -------------------------------------------------------------------------- */
 @layer base {
   html {
@@ -160,12 +131,15 @@
 
   body {
     min-height: 100dvh;
+    overflow-x: clip;
     background-color: var(--bg-obsidian);
+    color: var(--ink-primary);
   }
 
-  ::selection {
-    background-color: rgba(16, 185, 129, 0.28);
-    color: #ffffff;
+  :target,
+  section[id],
+  [id^='faq-answer'] {
+    scroll-margin-top: 5rem;
   }
 
   :focus-visible {
@@ -173,307 +147,267 @@
     outline-offset: 2px;
   }
 
-  :target,
-  section[id],
-  #solution-example,
-  [id^='faq-answer'] {
-    scroll-margin-top: 5rem;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    html {
-      scroll-behavior: smooth;
-    }
+  button:not(:disabled),
+  [role='tab']:not([aria-disabled='true']),
+  a[href] {
+    cursor: pointer;
   }
 }
 
 /* --------------------------------------------------------------------------
-   4. Brand components (in `components` layer so Tailwind utilities can override)
+   Typography Helpers
    -------------------------------------------------------------------------- */
-@layer components {
-  /* ---- Typography ---- */
-  .font-display {
-    font-family: var(--font-family-display);
-    letter-spacing: var(--tracking-tight);
-  }
+.font-display {
+  font-family: var(--font-family-display);
+  letter-spacing: var(--tracking-display);
+}
 
-  .font-mono-tech {
-    font-family: var(--font-family-mono);
-    font-variant-numeric: tabular-nums slashed-zero;
-    font-variant-ligatures: none;
-    letter-spacing: 0;
-  }
+.font-serif-editorial {
+  font-family: var(--font-family-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
 
-  /* Mono uppercase kicker above headings / inside modules */
-  .eyebrow {
-    font-family: var(--font-family-mono);
-    font-size: var(--text-eyebrow);
-    font-weight: 500;
-    line-height: 1.2;
-    letter-spacing: var(--tracking-eyebrow);
-    text-transform: uppercase;
-    color: var(--accent-cyan);
-  }
+.font-mono-tech {
+  font-family: var(--font-family-mono);
+  font-variant-numeric: tabular-nums;
+}
 
-  .tabular {
-    font-variant-numeric: tabular-nums;
-  }
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
 
-  .hero-enter {
-    animation: hero-enter 0.55s var(--ease-out-expo) both;
-  }
-
-  /* ---- Tactical 64px grid (pure CSS, zero images) ----
-     Layers: optional glow, radial fade to --grid-fade, vertical lines, horizontal lines.
-     On a carbon section set style="--grid-fade: var(--bg-carbon)". */
-  .editorial-grid-bg {
-    background-color: var(--grid-fade);
-    background-image:
-      var(--grid-glow),
-      radial-gradient(ellipse 80% 70% at 50% 0%, transparent 0%, var(--grid-fade) 100%),
-      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-    background-size:
-      100% 100%,
-      100% 100%,
-      var(--grid-unit) var(--grid-unit),
-      var(--grid-unit) var(--grid-unit);
-    background-position:
-      center,
-      center,
-      center top,
-      center top;
-  }
-
-  /* Modifier for .editorial-grid-bg: static emerald wash (no blur, no animation). */
-  .pitch-glow-bg {
-    --grid-glow: radial-gradient(ellipse 60% 55% at 14% 0%, rgba(16, 185, 129, 0.08), transparent 70%);
-  }
-
-  /* ---- Surfaces: "The Module" ---- */
-  /* Static panel/container. Use for section shells, chat windows, tables. No hover. */
-  .tactical-surface {
-    position: relative;
-    background-color: var(--surface-panel);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-panel);
-  }
-
-  /* Interactive bento module. Hover lift uses transform; the accent edge uses opacity. */
-  .tactical-card {
-    position: relative;
-    isolation: isolate;
-    background-color: var(--surface-card);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-card);
-    transition: transform var(--dur-base) var(--ease-out-expo);
-  }
-
-  /* Static top hairline highlight */
-  .tactical-card::before {
-    content: '';
-    position: absolute;
-    inset: 0 var(--space-6) auto;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
-    pointer-events: none;
-  }
-
-  /* Accent edge, faded in with opacity only */
-  .tactical-card::after {
-    content: '';
-    position: absolute;
-    inset: -1px;
-    border: 1px solid var(--accent-emerald);
-    border-radius: inherit;
-    opacity: 0;
-    transition: opacity var(--dur-base) var(--ease-out-expo);
-    pointer-events: none;
-  }
-
-  .tactical-card:focus-within::after {
-    opacity: 0.6;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .tactical-card:hover {
-      transform: translateY(-2px);
-    }
-    .tactical-card:not(.tactical-card--static):hover::after {
-      opacity: 0.55;
-    }
-  }
-
-  .tactical-card--static,
-  .tactical-card--static:hover {
-    transform: none;
-  }
-
-  /* SI-style corner ticks: static gradients, no extra DOM */
-  .module-ticks {
-    background-image:
-      linear-gradient(var(--accent-emerald), var(--accent-emerald)),
-      linear-gradient(var(--accent-emerald), var(--accent-emerald));
-    background-repeat: no-repeat;
-    background-size:
-      14px 1px,
-      1px 14px;
-    background-position:
-      12px 12px,
-      12px 12px;
-  }
-
-  /* ---- Light editorial band: re-scopes semantic tokens ---- */
-  .light-editorial-band {
-    --ink-primary: var(--ink-deep);
-    --ink-muted: var(--ink-slate);
-    --ink-subtle: #526075;
-    --accent-text: var(--accent-emerald-deep);
-    --accent-cyan: #0369a1;
-    --border-subtle: rgba(10, 14, 21, 0.1);
-    --border-strong: rgba(15, 23, 42, 0.22);
-    --border-input: color-mix(in srgb, var(--border-strong), var(--ink-muted) 65%);
-    --surface-panel: var(--bg-pure);
-    --surface-card: var(--bg-pure);
-    --surface-card-hover: var(--bg-pure);
-    --grid-line: rgba(15, 23, 42, 0.025);
-    --grid-fade: var(--bg-light);
-    color-scheme: light;
-    background-color: var(--bg-light);
-    color: var(--ink-primary);
-  }
-
-  .light-editorial-band .tactical-card {
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
-  }
-
-  .light-editorial-band .tactical-card::before {
-    background: linear-gradient(90deg, transparent, rgba(10, 14, 21, 0.08), transparent);
-  }
-
-  .light-editorial-band .tactical-card::after {
-    border-color: var(--accent-emerald-deep);
-  }
-
-  /* ---- Header ---- */
-  .glass-header {
-    background-color: rgba(9, 12, 18, 0.92);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border-subtle);
-  }
-
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .glass-header {
-      background-color: rgba(9, 12, 18, 0.98);
-    }
-  }
-
-  /* ---- Marquee (logos / leagues ticker) ----
-     Markup: .marquee > .marquee-track > .marquee-group + .marquee-group[data-marquee-clone][aria-hidden="true"]
-     Both groups are identical so translate3d(-50%) loops seamlessly. */
-  .marquee {
-    position: relative;
-    overflow: hidden;
-    contain: layout paint;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  }
-
-  .marquee-track {
-    display: flex;
-    width: max-content;
-    animation: marquee-scroll var(--marquee-duration, 48s) linear infinite;
-    transform: translate3d(0, 0, 0);
-  }
-
-  .marquee-group {
-    display: flex;
-    flex-shrink: 0;
-    align-items: center;
-    gap: var(--marquee-gap, var(--space-12));
-    padding-inline-end: var(--marquee-gap, var(--space-12));
-  }
-
-  @media (hover: hover) {
-    .marquee:hover .marquee-track {
-      animation-play-state: paused;
-    }
-  }
-
-  /* ---- Live / status pulse: dot + expanding ring (transform + opacity) ----
-     <span class="pitch-pulse size-2 bg-accent-emerald" /> */
-  .pitch-pulse {
-    position: relative;
-    display: inline-block;
-    border-radius: var(--radius-pill);
-  }
-
-  .pitch-pulse::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: inherit;
-    opacity: 0;
-    animation: pitch-pulse 2.4s var(--ease-out-expo) infinite;
-    pointer-events: none;
-  }
-
-  /* ---- Static pitch connections ---- */
-  .signal-flow {
-    stroke-dasharray: 6 10;
-  }
-
-  /* ---- Below-the-fold rendering skip ---- */
-  .cv-auto {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 900px;
-  }
-
-  /* ---- BrandLogo micro-animation (src/components/BrandLogo.tsx) ---- */
-  .brand-logo {
-    display: inline-block;
-    flex-shrink: 0;
-    vertical-align: middle;
-    overflow: visible;
-  }
-
-  .brand-logo--animated .brand-logo__bar {
-    transform-box: fill-box;
-    transform-origin: 50% 100%;
-    transition: transform var(--dur-base) var(--ease-out-expo);
-    animation: brand-signal 3.2s var(--ease-in-out) infinite;
-  }
-
-  .brand-logo--animated .brand-logo__bar--2 {
-    animation-delay: 0.18s;
-    transition-delay: 40ms;
-  }
-
-  .brand-logo--animated .brand-logo__bar--3 {
-    animation-delay: 0.36s;
-    transition-delay: 80ms;
-  }
-
-  @media (hover: hover) {
-    .brand-logo--animated:hover .brand-logo__bar {
-      transform: translate3d(0, -3px, 0);
-    }
-  }
+.eyebrow {
+  font-family: var(--font-family-mono);
+  font-size: var(--text-eyebrow);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--accent-text);
 }
 
 /* --------------------------------------------------------------------------
-   5. Keyframes (transform and opacity)
+   Surfaces & Warm Editorial Stone Bands
    -------------------------------------------------------------------------- */
-@keyframes hero-enter {
+.light-editorial-band {
+  color-scheme: light;
+  background-color: var(--bg-light);
+  color: var(--ink-deep);
+  --ink-primary: var(--ink-deep);
+  --ink-muted: var(--ink-slate);
+  --ink-subtle: #475569;
+  --accent-text: var(--accent-gold-deep);
+  --cta-bg: #0c0d12;
+  --cta-ink: #f4f3ef;
+  --cta-hover-bg: #1e212b;
+  --border-subtle: rgba(12, 13, 18, 0.08);
+  --border-strong: rgba(12, 13, 18, 0.2);
+  --input-border: rgba(12, 13, 18, 0.34);
+  --surface-panel: var(--bg-pure);
+  --surface-card: var(--bg-pure);
+  --surface-card-hover: #fdfcfb;
+  --card-shadow: 0 1px 2px rgba(12, 13, 18, 0.04), 0 12px 32px rgba(12, 13, 18, 0.04);
+  --spotlight-color: rgba(140, 104, 37, 0.09);
+  --spotlight-border: rgba(140, 104, 37, 0.36);
+}
+
+.glass-header {
+  background-color: rgba(6, 7, 10, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
+}
+
+/* --------------------------------------------------------------------------
+   Luxury Interactive Motion Classes (Compositor-Only transform & opacity)
+   -------------------------------------------------------------------------- */
+.hero-ambient-glow {
+  background-image: radial-gradient(
+    640px circle at var(--hx, 74%) var(--hy, 38%),
+    rgba(212, 177, 106, 0.11),
+    rgba(203, 210, 224, 0.04) 40%,
+    transparent 70%
+  );
+}
+
+.spotlight-card {
+  position: relative;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--surface-card);
+  box-shadow: var(--card-shadow);
+  transition: transform 280ms var(--ease-out-expo), border-color 280ms var(--ease-out-expo);
+}
+
+.spotlight-card--tilt {
+  transform: perspective(1000px) rotateX(var(--ry, 0deg)) rotateY(var(--rx, 0deg));
+}
+
+.spotlight-card__glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 260ms ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    var(--spotlight-color),
+    transparent 65%
+  );
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-card:hover {
+    border-color: var(--spotlight-border);
+  }
+  .spotlight-card:hover .spotlight-card__glow {
+    opacity: 1;
+  }
+}
+
+/* Luxury Metallic Sheen CTA Button */
+.btn-luxury {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1.375rem;
+  border-radius: var(--radius-control);
+  background-color: var(--cta-bg);
+  color: var(--cta-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: transform 220ms var(--ease-out-expo), background-color 220ms ease;
+}
+
+.btn-luxury::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translate3d(-115%, 0, 0) skewX(-18deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(212, 177, 106, 0.32),
+    transparent
+  );
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .btn-luxury:hover {
+    background-color: var(--cta-hover-bg);
+    transform: translateY(-1px);
+  }
+  .btn-luxury:hover::after {
+    transform: translate3d(115%, 0, 0) skewX(-18deg);
+    transition: transform 620ms var(--ease-out-expo);
+  }
+}
+
+.btn-luxury:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Hero line-by-line mask reveal (instant LCP, zero JS blocking) */
+.mask-clip {
+  overflow: hidden;
+}
+
+.mask-reveal {
+  animation: mask-slide-up 0.72s var(--ease-out-expo) both;
+}
+
+.mask-reveal--delay-1 {
+  animation-delay: 80ms;
+}
+
+.mask-reveal--delay-2 {
+  animation-delay: 160ms;
+}
+
+.mask-reveal--delay-3 {
+  animation-delay: 240ms;
+}
+
+@keyframes mask-slide-up {
   from {
     opacity: 0;
-    transform: translate3d(0, 14px, 0);
+    transform: translate3d(0, 18px, 0);
   }
   to {
     opacity: 1;
-    transform: none;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Sculptural Orbital Rings */
+.orbit-slow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbit-spin 58s linear infinite;
+}
+
+.orbit-reverse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbit-spin 76s linear infinite reverse;
+}
+
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Parallax layers inside HeroSculpture */
+.parallax-layer {
+  transform: translate3d(
+    calc(var(--px, 0px) * var(--depth, 1)),
+    calc(var(--py, 0px) * var(--depth, 1)),
+    0
+  );
+  transition: transform 280ms var(--ease-out-expo);
+}
+
+/* Marquee Ticker */
+.marquee {
+  overflow: hidden;
+  user-select: none;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 42s linear infinite;
+}
+
+.marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 2.5rem;
+  padding-right: 2.5rem;
+}
+
+@media (hover: hover) {
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
   }
 }
 
@@ -486,120 +420,90 @@
   }
 }
 
-@keyframes pitch-pulse {
-  0% {
-    transform: scale(1);
-    opacity: 0.55;
-  }
-  80%,
-  100% {
-    transform: scale(2.6);
-    opacity: 0;
-  }
+/* Brand Logo subtle hover pulse */
+.brand-logo--animated .brand-logo__bar {
+  transition: transform 240ms var(--ease-out-expo), opacity 240ms ease;
 }
 
-@keyframes brand-signal {
-  0%,
-  100% {
-    opacity: 1;
+@media (hover: hover) {
+  .brand-logo--animated:hover .brand-logo__bar--1 {
+    transform: translateY(-1px);
   }
-  50% {
-    opacity: 0.62;
+  .brand-logo--animated:hover .brand-logo__bar--2 {
+    transform: translateY(-2px);
+    transition-delay: 40ms;
+  }
+  .brand-logo--animated:hover .brand-logo__bar--3 {
+    transform: translateY(-3px);
+    transition-delay: 80ms;
   }
 }
 
 /* --------------------------------------------------------------------------
-   6. Motion kill-switch: [data-motion="lite"] (set on <html>) + OS reduced motion.
-   Unlayered + !important so it beats every layered rule.
+   Lite / Reduced Motion Kill-Switch
    -------------------------------------------------------------------------- */
-[data-motion='lite'],
-[data-motion='lite'] *,
-[data-motion='lite'] *::before,
-[data-motion='lite'] *::after {
+html[data-motion='lite'] .glass-header {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background-color: rgba(6, 7, 10, 0.98);
+}
+
+html[data-motion='lite'] .mask-reveal,
+html[data-motion='lite'] .orbit-slow,
+html[data-motion='lite'] .orbit-reverse,
+html[data-motion='lite'] .marquee-track,
+html[data-motion='lite'] .spotlight-card,
+html[data-motion='lite'] .spotlight-card__glow,
+html[data-motion='lite'] .parallax-layer,
+html[data-motion='lite'] .btn-luxury::after {
   animation: none !important;
-  transition-duration: 0.01ms !important;
-  transition-delay: 0s !important;
-  scroll-behavior: auto !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-}
-
-[data-motion='lite'] .glass-header,
-[data-motion='lite'].glass-header {
-  background-color: rgba(9, 12, 18, 0.98);
-}
-
-[data-motion='lite'] .marquee {
-  -webkit-mask-image: none;
-  mask-image: none;
-}
-
-[data-motion='lite'] .marquee-track,
-[data-motion='lite'] .marquee-group {
-  width: auto;
-  flex-wrap: wrap;
-  justify-content: center;
-  row-gap: var(--space-6);
+  transition: none !important;
   transform: none !important;
 }
 
-[data-motion='lite'] .marquee-group {
-  padding-inline-end: 0;
+html[data-motion='lite'] .marquee-track {
+  width: 100%;
+  flex-wrap: wrap;
 }
 
-[data-motion='lite'] [data-marquee-clone] {
+html[data-motion='lite'] .marquee-group {
+  flex-wrap: wrap;
+  gap: 1rem 1.75rem;
+  padding-right: 0;
+}
+
+html[data-motion='lite'] [data-marquee-clone] {
   display: none;
 }
 
-[data-motion='lite'] .tactical-card:hover,
-[data-motion='lite'] .brand-logo--animated:hover .brand-logo__bar {
-  transform: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition-duration: 0.01ms !important;
-    transition-delay: 0s !important;
-    scroll-behavior: auto !important;
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-  }
-
-  html {
-    scroll-behavior: auto !important;
-  }
-
   .glass-header {
-    background-color: rgba(9, 12, 18, 0.98);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background-color: rgba(6, 7, 10, 0.98);
   }
-
-  .marquee {
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-
+  .mask-reveal,
+  .orbit-slow,
+  .orbit-reverse,
   .marquee-track,
-  .marquee-group {
-    width: auto;
-    flex-wrap: wrap;
-    justify-content: center;
-    row-gap: var(--space-6);
+  .spotlight-card,
+  .spotlight-card__glow,
+  .parallax-layer,
+  .btn-luxury::after {
+    animation: none !important;
+    transition: none !important;
     transform: none !important;
   }
-
-  .marquee-group {
-    padding-inline-end: 0;
+  .marquee-track {
+    width: 100%;
+    flex-wrap: wrap;
   }
-
+  .marquee-group {
+    flex-wrap: wrap;
+    gap: 1rem 1.75rem;
+    padding-right: 0;
+  }
   [data-marquee-clone] {
     display: none;
-  }
-
-  .tactical-card:hover,
-  .brand-logo--animated:hover .brand-logo__bar {
-    transform: none;
   }
 }

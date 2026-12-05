@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 
-export type AppRoute = '/' | '/solutions' | '/work' | '/company';
+export type AppRoute = '/' | '/about' | '/contact';
 
 const listeners = new Set<() => void>();
 let cancelPendingScroll: (() => void) | undefined;
@@ -8,17 +8,23 @@ let currentRoute: AppRoute = '/';
 
 function parseRoute(hash: string): AppRoute | undefined {
   if (hash === '' || hash === '#/') return '/';
-  if (!hash.startsWith('#/')) return;
+  if (!hash.startsWith('#/')) return undefined;
 
-  switch (hash.slice(2).split(/[/?#]/, 1)[0]) {
-    case 'solutions': return '/solutions';
-    case 'work': return '/work';
-    case 'company': return '/company';
+  const segment = hash.slice(2).split(/[/?#]/, 1)[0];
+  switch (segment) {
+    case 'about':
+    case 'company':
+      return '/about';
+    case 'contact':
+      return '/contact';
+    default:
+      return '/';
   }
 }
 
 function getRoute(): AppRoute {
-  currentRoute = parseRoute(window.location.hash) ?? currentRoute;
+  const parsed = parseRoute(window.location.hash);
+  if (parsed) currentRoute = parsed;
   return currentRoute;
 }
 
@@ -64,7 +70,6 @@ function navigate(path: AppRoute, sectionId?: string) {
   const tick = window.setTimeout(() => {
     if (scrollToSection()) return;
 
-    // A route transition can delay mounting the destination past the first tick.
     observer = new MutationObserver(scrollToSection);
     observer.observe(document.body, { childList: true, subtree: true });
     expiry = window.setTimeout(cleanup, 1500);
@@ -101,7 +106,10 @@ function navigate(path: AppRoute, sectionId?: string) {
   window.addEventListener('hashchange', cancelIfRouteChanged);
 }
 
-export function useHashRoute(): { route: AppRoute; navigate: (path: AppRoute, sectionId?: string) => void } {
+export function useHashRoute(): {
+  route: AppRoute;
+  navigate: (path: AppRoute, sectionId?: string) => void;
+} {
   const route = useSyncExternalStore(subscribe, getRoute, getServerRoute);
   return { route, navigate };
 }

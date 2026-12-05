@@ -11,11 +11,12 @@ import {
 } from 'lucide-react';
 import { AnimatePresence, m } from 'motion/react';
 import { AI_CATALOG_MODULES, type AiPreviewData } from '../data/siteContent';
+import { EASE_OUT_EXPO, SPRING_SNAPPY } from '../lib/motionPresets';
 import { useMotionMode } from '../lib/perf';
-import { SPRING_SNAPPY } from '../lib/motionPresets';
+import { SpotlightCard } from './SpotlightCard';
 
 export interface AiSuiteExplorerProps {
-  onBookDemo?: (moduleTitle?: string) => void;
+  onRequestBuild?: (moduleTitle?: string) => void;
 }
 
 const icons = {
@@ -47,8 +48,10 @@ function PreviewControls({
           aria-pressed={i === index}
           onClick={() => select(i)}
           className={
-            'min-h-9 rounded border px-3 text-xs ' +
-            (index === i ? 'border-accent-cyan text-accent-cyan' : 'border-hairline-strong text-ink-muted')
+            'min-h-9 rounded-md border px-3 text-xs font-medium ' +
+            (index === i
+              ? 'border-accent-gold bg-accent-gold/10 text-accent-text'
+              : 'border-hairline-strong text-ink-muted hover:text-ink')
           }
         >
           {label}
@@ -60,6 +63,7 @@ function PreviewControls({
 
 function ModulePreview({ data }: { data: AiPreviewData }) {
   const [index, select] = useState(0);
+
   switch (data.kind) {
     case 'chat': {
       const end = Math.min(2 + index * 2, data.lines.length);
@@ -70,14 +74,14 @@ function ModulePreview({ data }: { data: AiPreviewData }) {
               <li
                 key={i}
                 className={
-                  'max-w-[88%] rounded-lg border px-4 py-3 text-sm ' +
-                  (line.role === 'fan'
-                    ? 'justify-self-end border-hairline bg-elevated'
-                    : 'border-accent-emerald/30 bg-accent-emerald/5')
+                  'max-w-[90%] rounded-lg border px-4 py-3 text-sm ' +
+                  (line.role === 'user'
+                    ? 'justify-self-end border-hairline-strong bg-carbon text-ink'
+                    : 'border-accent-gold/30 bg-accent-gold/5 text-ink')
                 }
               >
                 <span className="font-mono-tech mb-1 block text-[11px] uppercase text-ink-muted">
-                  {line.role === 'fan' ? 'Supporter' : 'Fan concierge'}
+                  {line.role === 'user' ? 'Client visitor' : 'Invoke assistant'}
                 </span>
                 {line.text}
               </li>
@@ -86,33 +90,35 @@ function ModulePreview({ data }: { data: AiPreviewData }) {
           <button
             type="button"
             onClick={() => select(end === data.lines.length ? 0 : index + 1)}
-            className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-accent-text"
+            className="mt-4 inline-flex min-h-9 items-center gap-1 text-xs font-semibold text-accent-text"
           >
-            {end === data.lines.length ? 'Replay conversation' : 'Continue conversation'}{' '}
-            <ChevronRight size={14} />
+            {end === data.lines.length ? 'Replay exchange' : 'Continue exchange'}
+            <ChevronRight size={14} aria-hidden="true" />
           </button>
         </div>
       );
     }
+
     case 'timeline': {
       const event = data.events[index];
       return (
         <div>
-          <p className="font-mono-tech mb-4 text-xs text-ink-muted">Match clock / {data.duration}</p>
+          <p className="font-mono-tech mb-4 text-xs text-ink-muted">Match clock · {data.duration}</p>
           <PreviewControls
             name="Match minute"
             labels={data.events.map((item) => item.minute)}
             index={index}
             select={select}
           />
-          <div aria-live="polite" className="mt-5 border-l-2 border-accent-cyan pl-4">
-            <p className="text-sm text-accent-cyan">{event.type}</p>
-            <p className="font-display my-1 text-xl">{event.label}</p>
-            <p className="font-mono-tech text-sm">Δ xG {event.xgDelta}</p>
+          <div aria-live="polite" className="mt-5 border-l-2 border-accent-gold pl-4">
+            <p className="text-xs font-medium tracking-wide text-accent-text uppercase">{event.type}</p>
+            <p className="font-display my-1 text-xl font-semibold text-ink">{event.label}</p>
+            <p className="font-mono-tech text-sm text-ink-muted">Δ xG {event.xgDelta}</p>
           </div>
         </div>
       );
     }
+
     case 'bars':
       return (
         <div>
@@ -124,15 +130,18 @@ function ModulePreview({ data }: { data: AiPreviewData }) {
                 aria-pressed={index === i}
                 onClick={() => select(i)}
                 className={
-                  'grid min-h-9 grid-cols-[minmax(0,6rem)_minmax(1rem,1fr)_2.25rem] items-center gap-2 rounded px-2 text-left text-xs ' +
-                  (i === index ? 'bg-elevated text-ink' : 'text-ink-muted')
+                  'grid min-h-10 grid-cols-[minmax(0,7.5rem)_minmax(1rem,1fr)_2.75rem] items-center gap-3 rounded-md px-2.5 text-left text-xs ' +
+                  (i === index ? 'bg-carbon text-ink' : 'text-ink-muted hover:text-ink')
                 }
               >
-                <span>{item.label}</span>
-                <span className="h-2 bg-carbon">
+                <span className="truncate">{item.label}</span>
+                <span className="h-2 overflow-hidden rounded-full bg-obsidian">
                   <span
                     style={{ width: item.value + '%' }}
-                    className={'block h-full ' + (i === index ? 'bg-accent-emerald' : 'bg-accent-cyan')}
+                    className={
+                      'block h-full rounded-full ' +
+                      (i === index ? 'bg-accent-gold' : 'bg-accent-platinum/70')
+                    }
                   />
                 </span>
                 <span className="font-mono-tech text-right">{item.display}</span>
@@ -145,6 +154,7 @@ function ModulePreview({ data }: { data: AiPreviewData }) {
           </p>
         </div>
       );
+
     case 'languages': {
       const language = data.languages[index];
       return (
@@ -155,11 +165,11 @@ function ModulePreview({ data }: { data: AiPreviewData }) {
             index={index}
             select={select}
           />
-          <div aria-live="polite" className="mt-5 flex items-center gap-4">
-            <Languages className="text-accent-cyan" size={36} strokeWidth={1.3} />
+          <div aria-live="polite" className="mt-5 flex items-start gap-4">
+            <Languages className="mt-0.5 shrink-0 text-accent-text" size={28} strokeWidth={1.5} aria-hidden="true" />
             <div>
-              <p className="font-display text-2xl">{language.language}</p>
-              <p lang={language.lang} className="mt-1 text-sm leading-relaxed text-ink-muted">
+              <p className="text-xs font-medium text-accent-text">{language.language}</p>
+              <p lang={language.lang} className="font-display mt-1 text-lg leading-snug text-ink">
                 {language.recap}
               </p>
             </div>
@@ -167,59 +177,66 @@ function ModulePreview({ data }: { data: AiPreviewData }) {
         </div>
       );
     }
-    case 'shortlist': {
-      const player = data.candidates[index];
+
+    case 'shortlist':
       return (
-        <div>
-          <PreviewControls
-            name="Scout shortlist"
-            labels={data.candidates.map((item) => item.name)}
-            index={index}
-            select={select}
-          />
-          <div aria-live="polite" className="mt-5 flex items-center gap-5">
-            <div>
-              <p className="font-mono-tech text-4xl text-accent-text">{player.fitScore}</p>
-              <p className="text-xs text-ink-muted">Fit score</p>
-            </div>
-            <div>
-              <p className="font-display text-xl">{player.trait}</p>
-              <p className="text-sm text-ink-muted">{player.league}</p>
-            </div>
-          </div>
-        </div>
+        <ol className="grid gap-2.5">
+          {data.candidates.map((candidate, i) => (
+            <li key={candidate.name}>
+              <button
+                type="button"
+                aria-pressed={index === i}
+                onClick={() => select(i)}
+                className={
+                  'flex w-full items-center justify-between gap-4 rounded-lg border px-3.5 py-2.5 text-left text-sm ' +
+                  (i === index
+                    ? 'border-accent-gold/60 bg-accent-gold/10 text-ink'
+                    : 'border-hairline bg-carbon/50 text-ink-muted hover:text-ink')
+                }
+              >
+                <span className="min-w-0">
+                  <span className="block font-medium text-ink">{candidate.name}</span>
+                  <span className="text-xs text-ink-muted">
+                    {candidate.league} · {candidate.trait}
+                  </span>
+                </span>
+                <span className="font-mono-tech shrink-0 text-sm font-semibold text-accent-text">
+                  {candidate.fitScore}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ol>
       );
-    }
+
     case 'sparkline': {
-      const coords = data.points.map((point, i) => ({
-        x: 8 + (i * 284) / (data.points.length - 1),
-        y: 82 - point.value * 0.75,
-      }));
+      const point = data.points[index];
+      const coordinates = data.points
+        .map((item, i) => i * 52 + 12 + ',' + (82 - item.value * 0.72))
+        .join(' ');
       return (
         <div>
-          <svg
-            viewBox="0 0 300 88"
-            aria-label="Forecast demand increases towards matchday"
-            role="img"
-            className="mb-3 h-24 w-full"
-          >
-            <path d="M8 80H292M8 44H292M8 8H292" stroke="var(--border-strong)" strokeDasharray="3 5" />
-            <polyline
-              points={coords.map((p) => p.x + ',' + p.y).join(' ')}
-              stroke="var(--accent-cyan)"
-              strokeWidth="2"
-              fill="none"
-            />
-            <circle cx={coords[index].x} cy={coords[index].y} r="5" fill="var(--accent-emerald)" />
+          <svg viewBox="0 0 240 92" className="mb-4 h-24 w-full text-accent-text" aria-hidden="true">
+            <path d="M8 82H232" stroke="currentColor" opacity=".18" />
+            <polyline points={coordinates} fill="none" stroke="currentColor" strokeWidth="2.2" />
+            {data.points.map((item, i) => (
+              <circle
+                key={item.label}
+                cx={i * 52 + 12}
+                cy={82 - item.value * 0.72}
+                r={i === index ? 5 : 3}
+                fill={i === index ? '#F4F3EF' : 'currentColor'}
+              />
+            ))}
           </svg>
           <PreviewControls
-            name="Forecast day"
+            name="Lead window"
             labels={data.points.map((item) => item.label)}
             index={index}
             select={select}
           />
-          <p aria-live="polite" className="font-mono-tech mt-4 text-sm text-accent-text">
-            {data.points[index].label} · {data.points[index].value}% demand
+          <p aria-live="polite" className="mt-3 text-sm text-accent-text">
+            {point.label} · {point.value}% demand index
           </p>
         </div>
       );
@@ -227,14 +244,15 @@ function ModulePreview({ data }: { data: AiPreviewData }) {
   }
 }
 
-export function AiSuiteExplorer({
-  onBookDemo = () => document.getElementById('contact')?.scrollIntoView(),
-}: AiSuiteExplorerProps) {
+export function AiSuiteExplorer({ onRequestBuild }: AiSuiteExplorerProps) {
+  const [index, setIndex] = useState(0);
   const { resolved } = useMotionMode();
-  const [active, setActive] = useState(AI_CATALOG_MODULES[0]);
+  const lite = resolved === 'lite';
   const id = useId();
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  function moveTab(event: KeyboardEvent<HTMLButtonElement>, current: number) {
+  const activeModule = AI_CATALOG_MODULES[index];
+
+  function handleKeyDown(event: KeyboardEvent<HTMLButtonElement>, current: number) {
     let target: number;
     switch (event.key) {
       case 'ArrowDown':
@@ -243,7 +261,7 @@ export function AiSuiteExplorer({
         break;
       case 'ArrowUp':
       case 'ArrowLeft':
-        target = (current + AI_CATALOG_MODULES.length - 1) % AI_CATALOG_MODULES.length;
+        target = (current - 1 + AI_CATALOG_MODULES.length) % AI_CATALOG_MODULES.length;
         break;
       case 'Home':
         target = 0;
@@ -255,104 +273,129 @@ export function AiSuiteExplorer({
         return;
     }
     event.preventDefault();
-    setActive(AI_CATALOG_MODULES[target]);
+    setIndex(target);
     tabRefs.current[target]?.focus();
   }
+
   return (
-    <section id="ai-suite" aria-labelledby="ai-suite-title" className="bg-obsidian text-ink">
+    <section id="ai-suite" aria-labelledby="ai-suite-title" className="cv-auto bg-obsidian text-ink">
       <div className="mx-auto max-w-[var(--container-max)] px-[var(--gutter)] py-[var(--section-y)]">
+        <p className="eyebrow mb-3">Tailored capabilities</p>
         <h2
           id="ai-suite-title"
-          className="font-display max-w-[23ch] text-[length:var(--text-display-lg)] font-semibold leading-[1.04]"
+          className="font-display max-w-[22ch] text-[length:var(--text-display-lg)] font-semibold leading-[1.04]"
         >
-          Custom sports AI, tailored to your goals.
+          Custom sports AI,{' '}
+          <span className="font-serif-editorial text-accent-text">built around your goals.</span>
         </h2>
-        <p className="mt-4 leading-relaxed text-ink-muted">
-          Explore what we can build with your match footage, supporter data and club systems.
+        <p className="mt-3 max-w-[58ch] leading-relaxed text-ink-muted">
+          Every module integrates seamlessly with your existing websites, match footage, and commercial workflows.
         </p>
-        <div className="mt-9 grid items-start gap-6 lg:grid-cols-[minmax(13rem,0.42fr)_minmax(0,1fr)] lg:gap-12">
-          <div
-            role="tablist"
-            aria-label="Sports AI capabilities"
-            className="grid grid-cols-2 gap-1 lg:grid-cols-1"
-          >
-            {AI_CATALOG_MODULES.map((module, i) => {
-              const Icon = icons[module.previewData.kind];
-              const selected = module.id === active.id;
+
+        <div className="mt-10 grid items-start gap-[var(--module-gap)] lg:grid-cols-[0.38fr_0.62fr]">
+          <div role="tablist" aria-label="Sports AI capabilities" className="grid gap-1.5">
+            {AI_CATALOG_MODULES.map((item, i) => {
+              const Icon = icons[item.previewData.kind];
+              const active = i === index;
               return (
                 <button
                   type="button"
-                  key={module.id}
-                  id={id + module.id}
-                  ref={(node) => {
-                    tabRefs.current[i] = node;
+                  key={item.id}
+                  id={`${id}-${item.id}`}
+                  ref={(el) => {
+                    tabRefs.current[i] = el;
                   }}
                   role="tab"
-                  aria-selected={selected}
-                  aria-controls={id + '-panel'}
-                  tabIndex={selected ? 0 : -1}
-                  onKeyDown={(event) => moveTab(event, i)}
-                  onClick={() => setActive(module)}
+                  aria-selected={active}
+                  aria-controls={`${id}-panel`}
+                  tabIndex={active ? 0 : -1}
+                  onKeyDown={(event) => handleKeyDown(event, i)}
+                  onClick={() => setIndex(i)}
                   className={
-                    'relative flex min-h-12 items-center gap-2 rounded-lg px-3 py-3 text-left text-sm ' +
-                    (selected ? 'text-ink' : 'text-ink-muted')
+                    'relative isolate flex min-h-12 items-center gap-3.5 rounded-[var(--radius-control)] px-4 py-3 text-left text-sm font-medium ' +
+                    (active
+                      ? 'text-ink'
+                      : 'text-ink-muted hover:text-ink')
                   }
                 >
-                  {selected && (
-                    <m.span
-                      aria-hidden="true"
-                      layoutId="ai-module-tab"
-                      transition={resolved === 'lite' ? { duration: 0 } : SPRING_SNAPPY}
-                      className="absolute inset-0 rounded-lg border border-accent-emerald/30 bg-accent-emerald/10"
-                    />
+                  {active && (
+                    lite ? (
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 -z-10 rounded-[var(--radius-control)] border border-accent-gold/35 bg-elevated"
+                      />
+                    ) : (
+                      <m.span
+                        aria-hidden="true"
+                        layoutId="ai-module-tab"
+                        transition={SPRING_SNAPPY}
+                        className="pointer-events-none absolute inset-0 -z-10 rounded-[var(--radius-control)] border border-accent-gold/35 bg-elevated"
+                      />
+                    )
                   )}
-                  <Icon aria-hidden="true" size={17} className="relative shrink-0" />
-                  <span className="relative">{module.shortTitle}</span>
+                  <Icon
+                    size={17}
+                    aria-hidden="true"
+                    className={active ? 'shrink-0 text-accent-text' : 'shrink-0 text-ink-muted'}
+                  />
+                  <span>{item.shortTitle}</span>
                 </button>
               );
             })}
           </div>
-          <div
-            role="tabpanel"
-            tabIndex={0}
-            id={id + '-panel'}
-            aria-labelledby={id + active.id}
-            className="min-w-0 rounded-xl border border-hairline bg-carbon p-5 sm:p-8 lg:p-10"
-          >
-            <AnimatePresence mode="wait" initial={false}>
-              <m.article
-                key={active.id}
-                initial={resolved === 'lite' ? false : { opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                transition={resolved === 'lite' ? { duration: 0 } : { duration: 0.18 }}
-              >
-                <h3 className="font-display text-2xl font-semibold leading-tight sm:text-3xl">
-                  {active.title}
-                </h3>
-                <p className="mt-3 max-w-[59ch] leading-relaxed text-ink-muted">{active.description}</p>
-                <figure className="my-7 rounded-lg border border-hairline bg-obsidian p-4 sm:p-6">
-                  <figcaption className="mb-5 text-sm font-medium">{active.previewData.title}</figcaption>
-                  <ModulePreview data={active.previewData} />
-                </figure>
-                <dl className="mb-6 grid grid-cols-2 gap-4">
-                  {active.metrics.map((stat) => (
-                    <div className="flex flex-col-reverse" key={stat.label}>
-                      <dt className="mt-1 text-xs text-ink-muted">{stat.label}</dt>
-                      <dd className="font-display text-3xl font-semibold">{stat.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <button
-                  type="button"
-                  onClick={() => onBookDemo?.(active.title)}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-accent-emerald px-4 text-sm font-semibold text-on-accent"
+
+          <SpotlightCard className="bg-carbon p-6 sm:p-8 lg:p-10">
+            <div
+              role="tabpanel"
+              tabIndex={0}
+              id={`${id}-panel`}
+              aria-labelledby={`${id}-${activeModule.id}`}
+            >
+              <AnimatePresence mode="wait">
+                <m.div
+                  key={activeModule.id}
+                  initial={lite ? false : { opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={lite ? undefined : { opacity: 0 }}
+                  transition={lite ? { duration: 0 } : { duration: 0.2, ease: EASE_OUT_EXPO }}
                 >
-                  Ask us to build this <ArrowUpRight size={16} aria-hidden="true" />
-                </button>
-              </m.article>
-            </AnimatePresence>
-          </div>
+                  <p className="eyebrow">{activeModule.integrationNote}</p>
+                  <h3 className="font-display mt-3 text-[length:var(--text-display-md)] font-semibold leading-tight text-ink">
+                    {activeModule.title}
+                  </h3>
+                  <p className="mt-3 max-w-[54ch] leading-relaxed text-ink-muted">
+                    {activeModule.description}
+                  </p>
+
+                  <div className="my-7 rounded-xl border border-hairline bg-obsidian/70 p-5 sm:p-6">
+                    <ModulePreview key={activeModule.id} data={activeModule.previewData} />
+                  </div>
+
+                  <dl className="grid grid-cols-2 gap-6 border-t border-hairline pt-5">
+                    {activeModule.metrics.map((metric) => (
+                      <div key={metric.label}>
+                        <dt className="text-xs text-ink-muted">{metric.label}</dt>
+                        <dd className="font-display mt-1 text-2xl font-semibold text-ink sm:text-3xl">
+                          {metric.value}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+
+                  {onRequestBuild && (
+                    <button
+                      type="button"
+                      onClick={() => onRequestBuild(activeModule.title)}
+                      className="btn-luxury mt-7"
+                    >
+                      Ask us to build this
+                      <ArrowUpRight size={15} aria-hidden="true" />
+                    </button>
+                  )}
+                </m.div>
+              </AnimatePresence>
+            </div>
+          </SpotlightCard>
         </div>
       </div>
     </section>

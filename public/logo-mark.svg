@@ -1,14 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="itk-mark-title">
   <title id="itk-mark-title">Invoke Tech</title>
-  <!-- Invoke Tech mark: slanted kinetic "I" + three ascending chevron-bars (the invoke signal).
-       Shared 1:4 forward slant on every edge. Keep geometry identical to src/components/BrandLogo.tsx -->
   <defs>
     <linearGradient id="itk-mark-signal" x1="20.75" y1="54" x2="56.75" y2="18" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#00E599"/>
-      <stop offset="1" stop-color="#38BDF8"/>
+      <stop offset="0" stop-color="#D4B16A"/>
+      <stop offset="1" stop-color="#EDEAE2"/>
     </linearGradient>
   </defs>
-  <path d="M6.25 54H16.25L27.25 10H17.25Z" fill="#00E599"/>
+  <path d="M6.25 54H16.25L27.25 10H17.25Z" fill="#D4B16A"/>
   <g fill="url(#itk-mark-signal)">
     <path d="M20.75 54H27.75L31.75 38L23.75 42Z"/>
     <path d="M30.75 54H37.75L44.25 28L36.25 32Z"/>
