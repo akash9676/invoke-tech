@@ -1,7 +1,7 @@
-import { useId, useState, type FormEvent } from 'react';
+import { useCallback, useRef, useState, type FormEvent } from 'react';
 import { ArrowUpRight, Check, CheckCircle2 } from 'lucide-react';
-import { AnimatePresence, m } from 'motion/react';
-import { CLIENT_TIERS } from '../data/siteContent';
+import { m, AnimatePresence } from 'motion/react';
+import { useMotionMode } from '../lib/perf';
 import { BrandLogo } from './BrandLogo';
 import type { EstimateSelection } from './RoiEstimator';
 
@@ -12,224 +12,210 @@ export interface ContactSectionProps {
 }
 
 const fields = [
-  { name: 'name', label: 'Name', type: 'text', autoComplete: 'name' },
+  { name: 'name', label: 'Full name', type: 'text', autoComplete: 'name' },
   { name: 'email', label: 'Work email', type: 'email', autoComplete: 'email' },
-  { name: 'organization', label: 'Organization name', type: 'text', autoComplete: 'organization' },
+  { name: 'organisation', label: 'Club, agency, or league', type: 'text', autoComplete: 'organization' },
 ] as const;
-type RequiredField = (typeof fields)[number]['name'] | 'tier';
-type Errors = Partial<Record<RequiredField, string>>;
+const quickPicks = ['Fan Chatbot', 'Sports AI', 'Managed IT', 'Full Suite'];
 const control =
-  'mt-2 min-h-11 w-full rounded-lg border border-hairline-strong bg-obsidian px-3 py-2 text-sm text-ink aria-invalid:border-amber-400';
+  'mt-2 min-h-11 w-full rounded-md border border-[#707c87] bg-pure px-3 py-2 text-base text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text';
 
-function BookingForm({ prefilledEstimate, preselectedTopic, onClearPrefill }: ContactSectionProps) {
-  const id = useId();
-  const [errors, setErrors] = useState<Errors>({});
+function InquiryForm({ prefilledEstimate, preselectedTopic, onClearPrefill }: ContactSectionProps) {
+  const { resolved } = useMotionMode();
+  const restoreFocus = useRef(false);
+  const scope = [preselectedTopic, prefilledEstimate?.selectedModules.join(', ')].filter(Boolean).join(' · ');
+  const [notes, setNotes] = useState(scope);
   const [receipt, setReceipt] = useState<{
     name: string;
     email: string;
-    organization: string;
-    tier: string;
-    notes: string;
+    organisation: string;
+    project: string;
+    scope: string;
   } | null>(null);
-  const context = JSON.stringify([prefilledEstimate, preselectedTopic]);
-  const [dismissedContext, setDismissedContext] = useState<string | null>(null);
-  const estimate = dismissedContext === context ? null : prefilledEstimate;
-  const topic = dismissedContext === context ? null : preselectedTopic;
-  const defaultTier = estimate?.tierId ?? CLIENT_TIERS.find((tier) => topic?.includes(tier.label))?.id ?? '';
-  const defaultNotes = [topic, estimate?.selectedModules.join(', ')].filter(Boolean).join('\n');
-  const [overrides, setOverrides] = useState<{ tier?: string; notes?: string }>({});
+  const [showPrefill, setShowPrefill] = useState(true);
+  const context = JSON.stringify([preselectedTopic, prefilledEstimate]);
   const [previousContext, setPreviousContext] = useState(context);
   if (previousContext !== context) {
     setPreviousContext(context);
-    setDismissedContext(null);
+    setShowPrefill(true);
     if (prefilledEstimate || preselectedTopic) {
-      setOverrides({});
-      setErrors({});
+      setNotes(scope);
       setReceipt(null);
     }
   }
 
-  function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const data = new FormData(form);
-    const read = (field: string) => String(data.get(field) ?? '').trim();
-    const name = read('name');
-    const email = read('email');
-    const organization = read('organization');
-    const tier = CLIENT_TIERS.find((item) => item.id === read('tier'));
-    const invalid: Errors = {};
-    if (!name) invalid.name = 'Enter your name.';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
-      invalid.email = 'Enter a work email such as name@club.org.';
-    if (!organization) invalid.organization = 'Enter your organization name.';
-    if (!tier) invalid.tier = 'Choose an organization tier.';
-    setErrors(invalid);
-    const first = Object.keys(invalid)[0];
-    if (first || !tier) {
-      form.querySelector<HTMLElement>('[name="' + first + '"]')?.focus();
-      return;
+  const focusFormHeading = useCallback((heading: HTMLHeadingElement | null) => {
+    if (heading && restoreFocus.current) {
+      heading.focus();
+      restoreFocus.current = false;
     }
-    setReceipt({ name, email, organization, tier: tier.label, notes: read('notes') });
-  }
+  }, []);
+  const focusReceipt = useCallback((heading: HTMLHeadingElement | null) => {
+    heading?.focus();
+  }, []);
+
   function clearPrefill() {
-    setDismissedContext(context);
+    setShowPrefill(false);
+    if (notes === scope) setNotes('');
     onClearPrefill?.();
   }
-  const errorFor = (field: RequiredField) =>
-    errors[field] && (
-      <span id={id + field + '-error'} className="mt-1 block text-xs text-accent-amber">
-        {errors[field]}
-      </span>
-    );
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const project = event.currentTarget.elements.namedItem('project');
+    if (project instanceof HTMLTextAreaElement && !project.value.trim()) {
+      project.setCustomValidity('Describe your project.');
+      project.reportValidity();
+      project.setCustomValidity('');
+      return;
+    }
+    const data = new FormData(event.currentTarget);
+    const read = (field: string) => String(data.get(field) ?? '').trim();
+    setReceipt({
+      name: read('name'),
+      email: read('email'),
+      organisation: read('organisation'),
+      project: read('project'),
+      scope: showPrefill ? estimateSummary : '',
+    });
+  }
+
+  const estimateSummary = prefilledEstimate
+    ? [
+        prefilledEstimate.tierLabel,
+        prefilledEstimate.monthlyFans.toLocaleString('en-GB') + ' fans per month',
+        prefilledEstimate.selectedModules.join(', '),
+        prefilledEstimate.estimatedQueriesAutomated.toLocaleString('en-GB') +
+          ' inquiries automated per month',
+        prefilledEstimate.estimatedHoursSaved.toLocaleString('en-GB') + ' team hours saved per month',
+        prefilledEstimate.deploymentTimeline,
+      ].join(' · ')
+    : (preselectedTopic ?? '');
+
   return (
-    <div className="tactical-surface min-w-0 p-5 sm:p-8">
+    <div className="min-w-0 rounded-xl border border-hairline-strong bg-pure p-5 sm:p-8">
       <AnimatePresence mode="wait" initial={false}>
         {receipt ? (
           <m.div
             key="receipt"
-            initial={{ opacity: 0, y: 6 }}
+            initial={resolved === 'lite' ? false : { opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            ref={(node) => {
-              node?.focus();
-            }}
-            tabIndex={-1}
+            transition={resolved === 'lite' ? { duration: 0 } : { duration: 0.18 }}
           >
-            <CheckCircle2 className="text-accent-text" size={32} />
-            <h3 className="font-display mt-4 text-3xl font-semibold">Your inquiry receipt</h3>
-            <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-              {receipt.name}, your demo brief for {receipt.organization} is ready. This preview generated the
-              receipt locally.
+            <CheckCircle2 size={30} aria-hidden="true" className="text-accent-text" />
+            <h3 ref={focusReceipt} tabIndex={-1} className="font-display mt-4 text-2xl font-semibold">
+              Your inquiry receipt
+            </h3>
+            <p className="mt-3 leading-relaxed text-ink-muted">
+              {receipt.name}, your project brief for {receipt.organisation} is ready. This preview generated
+              your receipt locally.
             </p>
-            <dl className="my-5 grid gap-3 border-y border-hairline py-4 text-sm">
+            <dl className="my-5 grid gap-4 border-y border-hairline py-5 text-sm">
               <div>
-                <dt className="text-xs text-ink-muted">Work email</dt>
-                <dd className="break-words">{receipt.email}</dd>
+                <dt className="font-semibold">Work email</dt>
+                <dd className="mt-1 break-words">{receipt.email}</dd>
               </div>
               <div>
-                <dt className="text-xs text-ink-muted">Organization tier</dt>
-                <dd>{receipt.tier}</dd>
+                <dt className="font-semibold">Project brief</dt>
+                <dd className="mt-1 whitespace-pre-line break-words">{receipt.project}</dd>
               </div>
-              {receipt.notes && (
+              {receipt.scope && (
                 <div>
-                  <dt className="text-xs text-ink-muted">Focus / notes</dt>
-                  <dd className="whitespace-pre-line break-words">{receipt.notes}</dd>
-                </div>
-              )}
-              {estimate && (
-                <div>
-                  <dt className="text-xs text-ink-muted">Locked estimate</dt>
-                  <dd>
-                    {estimate.estimatedQueriesAutomated.toLocaleString('en-US')} queries / month ·{' '}
-                    {estimate.estimatedHoursSaved.toLocaleString('en-US')} hours saved ·{' '}
-                    {estimate.deploymentTimeline}
-                  </dd>
+                  <dt className="font-semibold">Selected scope</dt>
+                  <dd className="mt-1 break-words">{receipt.scope}</dd>
                 </div>
               )}
             </dl>
             <button
+              type="button"
               onClick={() => {
+                restoreFocus.current = true;
                 setReceipt(null);
-                setOverrides({});
                 clearPrefill();
+                setNotes('');
               }}
               className="min-h-11 rounded-lg border border-hairline-strong px-4 text-sm font-semibold"
             >
-              Submit another inquiry
+              Send another inquiry
             </button>
           </m.div>
         ) : (
           <m.form
             key="form"
-            noValidate
             onSubmit={submit}
-            initial={{ opacity: 0 }}
+            initial={resolved === 'lite' ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={resolved === 'lite' ? { duration: 0 } : { duration: 0.18 }}
           >
-            <h3 className="font-display mb-5 text-2xl font-semibold">Book a demo</h3>
-            {(estimate || topic) && (
-              <div className="mb-5 rounded-lg border border-accent-emerald/40 bg-accent-emerald/5 p-4 text-sm">
-                <div className="flex items-start justify-between gap-3">
-                  <strong className="flex items-center gap-2 text-accent-text">
-                    <Check size={16} />
-                    {estimate ? 'Estimate attached' : 'Selected focus'}
+            <h3 ref={focusFormHeading} tabIndex={-1} className="font-display mb-6 text-2xl font-semibold">
+              Your project inquiry
+            </h3>
+            {showPrefill && estimateSummary && (
+              <div className="mb-5 rounded-lg border border-hairline-strong bg-accent-emerald/5 p-4 text-sm">
+                <div className="flex items-center justify-between gap-3">
+                  <strong className="text-accent-text">
+                    {prefilledEstimate ? 'Your project estimate' : 'Your selected focus'}
                   </strong>
-                  <button type="button" onClick={clearPrefill} className="text-xs text-ink-muted underline">
+                  <button type="button" onClick={clearPrefill} className="min-h-8 text-xs underline">
                     Clear
                   </button>
                 </div>
-                {topic && <p className="mt-2">{topic}</p>}
-                {estimate && (
-                  <div className="mt-2 space-y-1">
-                    <p>
-                      {estimate.tierLabel} · {estimate.monthlyFans.toLocaleString('en-US')} fans / month
-                    </p>
-                    <p>{estimate.selectedModules.join(', ')}</p>
-                    <p className="text-xs leading-relaxed text-ink-muted">
-                      {estimate.estimatedQueriesAutomated.toLocaleString('en-US')} queries automated / month ·{' '}
-                      {estimate.estimatedHoursSaved.toLocaleString('en-US')} hours saved / month ·{' '}
-                      {estimate.deploymentTimeline}
-                    </p>
-                  </div>
-                )}
+                <p className="mt-1 leading-relaxed">{estimateSummary}</p>
               </div>
             )}
             <div className="grid gap-4 sm:grid-cols-2">
               {fields.map((field) => (
-                <label key={field.name} className="block text-sm">
+                <label
+                  key={field.name}
+                  className={
+                    'min-w-0 text-sm font-medium ' + (field.name === 'organisation' ? 'sm:col-span-2' : '')
+                  }
+                >
                   {field.label}
                   <input
                     required
                     name={field.name}
                     type={field.type}
                     autoComplete={field.autoComplete}
+                    pattern={field.type === 'text' ? '.*\\S.*' : undefined}
                     className={control}
-                    aria-invalid={Boolean(errors[field.name])}
-                    aria-describedby={errors[field.name] ? id + field.name + '-error' : undefined}
                   />
-                  {errorFor(field.name)}
                 </label>
               ))}
-              <label className="block text-sm">
-                Organization tier
-                <select
-                  required
-                  name="tier"
-                  value={overrides.tier ?? defaultTier}
-                  onChange={(event) => setOverrides({ ...overrides, tier: event.target.value })}
-                  className={control}
-                  aria-invalid={Boolean(errors.tier)}
-                  aria-describedby={errors.tier ? id + 'tier-error' : undefined}
-                >
-                  <option value="">Select a tier</option>
-                  {CLIENT_TIERS.map((item) => (
-                    <option key={item.id} value={item.id}>
-                      {item.label}
-                    </option>
-                  ))}
-                </select>
-                {errorFor('tier')}
-              </label>
-              <label className="block text-sm sm:col-span-2">
-                Selected focus / notes <span className="text-xs text-ink-muted">(optional)</span>
+              <label className="min-w-0 text-sm font-medium sm:col-span-2">
+                What would you like to build?
                 <textarea
-                  name="notes"
-                  value={overrides.notes ?? defaultNotes}
-                  onChange={(event) => setOverrides({ ...overrides, notes: event.target.value })}
+                  required
                   rows={3}
+                  name="project"
+                  value={notes}
+                  onChange={(event) => setNotes(event.target.value)}
                   className={control + ' resize-y'}
                 />
               </label>
             </div>
+            <div role="group" aria-label="Add a project focus" className="mt-3 flex flex-wrap gap-2">
+              {quickPicks.map((pick) => (
+                <button
+                  type="button"
+                  key={pick}
+                  onClick={() => setNotes((value) => (value.trim() ? value.trimEnd() + '\n' + pick : pick))}
+                  disabled={notes.split('\n').includes(pick)}
+                  className="min-h-8 rounded-full border border-hairline-strong px-3 text-xs disabled:bg-accent-emerald/10"
+                >
+                  {pick}
+                </button>
+              ))}
+            </div>
             <button
               type="submit"
-              className="mt-5 inline-flex items-center gap-3 rounded-lg bg-accent-emerald px-5 py-3 text-sm font-semibold text-on-accent hover:bg-accent-emerald-hover"
+              className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-lg bg-ink-deep px-5 text-sm font-semibold text-white"
             >
-              Prepare demo inquiry <ArrowUpRight size={17} />
+              Send Inquiry <ArrowUpRight size={16} aria-hidden="true" />
             </button>
-            <p className="mt-3 text-xs text-ink-muted">Preview form · generates a local receipt.</p>
+            <p className="mt-3 text-xs text-ink-muted">Preview form · generates a local receipt only.</p>
           </m.form>
         )}
       </AnimatePresence>
@@ -239,22 +225,34 @@ function BookingForm({ prefilledEstimate, preselectedTopic, onClearPrefill }: Co
 
 export function ContactSection(props: ContactSectionProps) {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="cv-auto bg-obsidian text-ink">
-      <div className="mx-auto grid max-w-[var(--container-max)] items-start gap-8 px-[var(--gutter)] py-[var(--section-y)] lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+    <section id="contact" aria-labelledby="contact-title" className="light-editorial-band bg-pure">
+      <div className="mx-auto grid max-w-[var(--container-max)] items-start gap-9 px-[var(--gutter)] py-[var(--section-y)] lg:grid-cols-2 lg:gap-16">
         <div>
-          <BrandLogo variant="mark" size="lg" />
-          <p className="eyebrow mb-3 mt-7">Talk to Invoke Tech</p>
+          <BrandLogo variant="mark" theme="light" size="md" />
           <h2
             id="contact-title"
-            className="font-display max-w-[15ch] text-[length:var(--text-display-lg)] font-bold leading-none"
+            className="font-display mt-7 max-w-[15ch] text-[length:var(--text-display-lg)] font-semibold leading-[1.04]"
           >
-            Plan your next matchday<span className="text-accent-text">.</span>
+            Tell us what you want to build.
           </h2>
-          <p className="mt-5 max-w-[44ch] leading-relaxed text-ink-muted">
-            Tell us about your organization, the systems you run today and where your team needs support.
+          <p className="mt-5 max-w-[48ch] leading-relaxed text-ink-muted">
+            Share your goals — whether it’s a club fan chatbot, custom sports AI, or managed matchday IT — and
+            our engineering team will respond with a tailored plan.
           </p>
+          <ul className="mt-7 space-y-3 text-sm">
+            {[
+              'Built around your existing tools',
+              'Response within 1 business day',
+              'Tailored for clubs, agencies & leagues',
+            ].map((point) => (
+              <li key={point} className="flex items-center gap-3">
+                <Check size={16} aria-hidden="true" className="shrink-0 text-accent-text" />
+                {point}
+              </li>
+            ))}
+          </ul>
         </div>
-        <BookingForm {...props} />
+        <InquiryForm {...props} />
       </div>
     </section>
   );

@@ -1,8 +1,10 @@
 import { useId, useRef, useState, type KeyboardEvent } from 'react';
-import { ArrowUpRight, Check, Clock3, ShieldCheck } from 'lucide-react';
-import { m } from 'motion/react';
+import { ArrowUpRight } from 'lucide-react';
+import { m, AnimatePresence } from 'motion/react';
 import { CLIENT_TIERS, type ClientTierId } from '../data/siteContent';
 import { SPRING_SNAPPY } from '../lib/motionPresets';
+
+import { useMotionMode } from '../lib/perf';
 
 export interface TierShowcaseProps {
   onSelectTier?: (tierId: ClientTierId) => void;
@@ -14,13 +16,16 @@ export function TierShowcase({
   const [index, setIndex] = useState(0);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const id = useId();
+  const { resolved } = useMotionMode();
   const tier = CLIENT_TIERS[index];
   function navigateTabs(event: KeyboardEvent<HTMLButtonElement>, current: number) {
     let target: number;
     switch (event.key) {
+      case 'ArrowDown':
       case 'ArrowRight':
         target = (current + 1) % CLIENT_TIERS.length;
         break;
+      case 'ArrowUp':
       case 'ArrowLeft':
         target = (current - 1 + CLIENT_TIERS.length) % CLIENT_TIERS.length;
         break;
@@ -38,26 +43,23 @@ export function TierShowcase({
     tabRefs.current[target]?.focus();
   }
   return (
-    <section id="tiers" aria-labelledby="tiers-title" className="light-editorial-band cv-auto">
+    <section id="tiers" aria-labelledby="tiers-title" className="light-editorial-band bg-pure">
       <div className="mx-auto max-w-[var(--container-max)] px-[var(--gutter)] py-[var(--section-y)]">
-        <p className="eyebrow mb-3">Deployment tiers</p>
+        <p className="eyebrow mb-3">Ways to work together</p>
         <h2
           id="tiers-title"
-          className="font-display text-[length:var(--text-display-lg)] font-bold leading-none"
+          className="font-display text-[length:var(--text-display-lg)] font-semibold leading-tight"
         >
-          Built for your level<span className="text-accent-text">.</span>
+          A brief shaped around your team.
         </h2>
-        <div
-          role="tablist"
-          aria-label="Organization tier"
-          className="mt-8 flex flex-wrap gap-1 border-b border-hairline-strong pb-2"
-        >
+        <div role="tablist" aria-label="Choose your organisation" className="mt-8 grid gap-2 sm:grid-cols-3">
           {CLIENT_TIERS.map((item, i) => (
             <button
+              type="button"
               key={item.id}
               id={id + item.id}
-              ref={(el) => {
-                tabRefs.current[i] = el;
+              ref={(node) => {
+                tabRefs.current[i] = node;
               }}
               role="tab"
               aria-selected={i === index}
@@ -66,87 +68,72 @@ export function TierShowcase({
               onKeyDown={(event) => navigateTabs(event, i)}
               onClick={() => setIndex(i)}
               className={
-                'relative rounded-lg px-3 py-3 text-left text-sm font-semibold sm:px-5 ' +
-                (index === i ? 'text-white' : 'text-ink-muted')
+                'relative min-w-0 rounded-lg border border-hairline-strong p-4 text-left sm:p-5 ' +
+                (index === i ? 'text-white' : 'text-ink')
               }
             >
-              <span className="relative z-10">{item.label}</span>
               {index === i && (
                 <m.span
+                  aria-hidden="true"
                   layoutId="tier-tab"
-                  transition={SPRING_SNAPPY}
+                  transition={resolved === 'lite' ? { duration: 0 } : SPRING_SNAPPY}
                   className="absolute inset-0 rounded-lg bg-ink-deep"
                 />
               )}
+              <span className="relative block font-semibold">{item.label}</span>
+              <span
+                className={
+                  'relative mt-1 block text-xs leading-relaxed ' +
+                  (i === index ? 'text-white/85' : 'text-ink-muted')
+                }
+              >
+                {item.engagementModel} · {item.launchTime}
+              </span>
             </button>
           ))}
         </div>
-        <article
+        <div
           role="tabpanel"
-          tabIndex={0}
           id={id + '-panel'}
           aria-labelledby={id + tier.id}
-          className="tactical-card tactical-card--static mt-5 grid gap-8 p-5 sm:p-8 lg:grid-cols-[0.85fr_1.15fr] lg:p-10"
+          tabIndex={0}
+          className="mt-8 border-t border-hairline pt-8"
         >
-          <div>
-            <p className="font-mono-tech text-xs uppercase tracking-widest text-accent-text">
-              Tier {String(index + 1).padStart(2, '0')} / 03
-            </p>
-            <h3 className="font-display mt-4 max-w-[18ch] text-[length:var(--text-display-md)] font-semibold leading-tight">
-              {tier.headline}
-            </h3>
-            <p className="mt-4 text-sm leading-relaxed text-ink-muted">{tier.summary}</p>
-            <div className="mt-6 border-l-2 border-accent-emerald-deep pl-4">
-              <p className="font-mono-tech text-3xl font-semibold">{tier.highlightMetric.value}</p>
-              <p className="text-xs text-ink-muted">{tier.highlightMetric.label}</p>
-            </div>
-            <button
-              onClick={() => onSelectTier(tier.id)}
-              className="mt-6 inline-flex items-center gap-3 rounded-lg bg-accent-emerald px-4 py-3 text-sm font-semibold text-on-accent hover:bg-accent-emerald-hover"
+          <AnimatePresence mode="wait" initial={false}>
+            <m.div
+              key={tier.id}
+              initial={resolved === 'lite' ? false : { opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={resolved === 'lite' ? { duration: 0 } : { duration: 0.16 }}
+              className="grid gap-8 lg:grid-cols-2 lg:gap-16"
             >
-              Configure This Tier <ArrowUpRight size={16} />
-            </button>
-          </div>
-          <div>
-            <dl className="divide-y divide-[var(--border-subtle)] border-y border-hairline">
-              {tier.deliverables.map((item) => (
-                <div key={item.category} className="grid gap-1 py-3 sm:grid-cols-[9rem_1fr]">
-                  <dt className="flex items-start gap-2 text-sm font-semibold">
-                    <Check className="mt-0.5 shrink-0 text-accent-text" size={16} />
-                    {item.category}
-                  </dt>
-                  <dd className="text-sm leading-relaxed text-ink-muted">{item.detail}</dd>
-                </div>
-              ))}
-            </dl>
-            <h4 className="font-mono-tech mt-5 text-xs uppercase tracking-wide text-ink-muted">
-              Architecture stack
-            </h4>
-            <ul className="mt-2 flex flex-wrap gap-1.5">
-              {tier.architectureStack.map((item) => (
-                <li key={item} className="rounded border border-hairline-strong px-2 py-1 text-xs">
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-5 flex items-center gap-2 text-sm">
-              <Clock3 size={16} className="shrink-0 text-accent-text" />
-              Launch in {tier.launchTime}
-            </p>
-            <p className="mt-2 flex items-center gap-2 text-sm">
-              <ShieldCheck size={16} className="shrink-0 text-accent-text" />
-              {tier.sla}
-            </p>
-          </div>
-        </article>
-        <div className="mt-6 grid gap-4 border-t border-hairline-strong pt-5 sm:grid-cols-3">
-          {CLIENT_TIERS.map((item) => (
-            <div key={item.id} className="border-l-2 border-hairline-strong pl-3">
-              <h4 className="text-sm font-semibold">{item.label}</h4>
-              <p className="font-mono-tech my-1 text-sm text-accent-text">{item.startingPrice}</p>
-              <p className="text-xs text-ink-muted">{item.launchTime} to launch</p>
-            </div>
-          ))}
+              <div>
+                <h3 className="font-display max-w-[21ch] text-3xl font-semibold leading-tight sm:text-4xl">
+                  {tier.headline}
+                </h3>
+                <p className="mt-4 max-w-[48ch] leading-relaxed text-ink-muted">{tier.summary}</p>
+                <button
+                  type="button"
+                  onClick={() => onSelectTier?.(tier.id)}
+                  className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-lg bg-ink-deep px-5 text-sm font-semibold text-white"
+                >
+                  Start a Conversation <ArrowUpRight aria-hidden="true" size={16} />
+                </button>
+              </div>
+              <dl className="divide-y divide-hairline">
+                {tier.deliverables.map((item) => (
+                  <div
+                    key={item.category}
+                    className="grid gap-1 py-4 first:pt-0 sm:grid-cols-[7rem_1fr] sm:gap-4"
+                  >
+                    <dt className="font-semibold">{item.category}</dt>
+                    <dd className="text-sm leading-relaxed text-ink-muted">{item.detail}</dd>
+                  </div>
+                ))}
+              </dl>
+            </m.div>
+          </AnimatePresence>
         </div>
       </div>
     </section>

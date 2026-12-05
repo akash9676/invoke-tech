@@ -11,10 +11,10 @@ export interface WorkPageProps {
 export function WorkPage({ navigate, onSelectEstimate }: WorkPageProps) {
   return (
     <>
-      <header className="editorial-grid-bg bg-obsidian text-ink">
+      <header className="bg-obsidian text-ink">
         <div className="relative mx-auto max-w-[var(--container-max)] px-[var(--gutter)] py-[var(--section-y)]">
-          <p className="eyebrow mb-4">Work / Deployment reports</p>
-          <h1 className="font-display max-w-[17ch] text-[length:var(--text-display-xl)] font-bold leading-[0.98]">
+          <p className="eyebrow mb-4">Our work</p>
+          <h1 className="font-display max-w-[17ch] text-[length:min(var(--text-display-xl),11vw)] font-semibold leading-[0.98]">
             Matchday operations <span className="text-accent-text">in practice.</span>
           </h1>
           <p className="mt-5 max-w-[60ch] text-lg leading-relaxed text-ink-muted">
@@ -22,10 +22,11 @@ export function WorkPage({ navigate, onSelectEstimate }: WorkPageProps) {
             phone footage into tactical clips.
           </p>
           <button
+            type="button"
             onClick={() => navigate('/work', 'work')}
             className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-lg border border-hairline-strong px-4 text-sm font-semibold"
           >
-            Read the case studies <ArrowDown size={16} />
+            Explore the outcomes <ArrowDown size={16} aria-hidden="true" />
           </button>
         </div>
       </header>
@@ -34,13 +35,14 @@ export function WorkPage({ navigate, onSelectEstimate }: WorkPageProps) {
       <section className="cv-auto bg-obsidian text-ink">
         <div className="mx-auto flex max-w-[var(--container-max)] flex-wrap items-center justify-between gap-6 px-[var(--gutter)] py-16">
           <h2 className="font-display text-[length:var(--text-display-md)] font-semibold leading-tight">
-            Plan your matchday strategy.
+            What would make a difference on your next matchday?
           </h2>
           <button
+            type="button"
             onClick={() => navigate('/', 'contact')}
             className="inline-flex items-center gap-3 rounded-lg bg-accent-emerald px-5 py-3 text-sm font-semibold text-on-accent"
           >
-            Talk strategy <ArrowUpRight size={17} />
+            Start a Project <ArrowUpRight size={17} aria-hidden="true" />
           </button>
         </div>
       </section>

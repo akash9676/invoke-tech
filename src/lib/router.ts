@@ -4,14 +4,22 @@ export type AppRoute = '/' | '/solutions' | '/work' | '/company';
 
 const listeners = new Set<() => void>();
 let cancelPendingScroll: (() => void) | undefined;
+let currentRoute: AppRoute = '/';
+
+function parseRoute(hash: string): AppRoute | undefined {
+  if (hash === '' || hash === '#/') return '/';
+  if (!hash.startsWith('#/')) return;
+
+  switch (hash.slice(2).split(/[/?#]/, 1)[0]) {
+    case 'solutions': return '/solutions';
+    case 'work': return '/work';
+    case 'company': return '/company';
+  }
+}
 
 function getRoute(): AppRoute {
-  switch (window.location.hash) {
-    case '#/solutions': return '/solutions';
-    case '#/work': return '/work';
-    case '#/company': return '/company';
-    default: return '/';
-  }
+  currentRoute = parseRoute(window.location.hash) ?? currentRoute;
+  return currentRoute;
 }
 
 function getServerRoute(): AppRoute {
@@ -22,13 +30,17 @@ function notifyRouteChange() {
   listeners.forEach((listener) => listener());
 }
 
+function handleHashChange() {
+  if (parseRoute(window.location.hash)) notifyRouteChange();
+}
+
 function subscribe(listener: () => void) {
   listeners.add(listener);
-  if (listeners.size === 1) window.addEventListener('hashchange', notifyRouteChange);
+  if (listeners.size === 1) window.addEventListener('hashchange', handleHashChange);
 
   return () => {
     listeners.delete(listener);
-    if (listeners.size === 0) window.removeEventListener('hashchange', notifyRouteChange);
+    if (listeners.size === 0) window.removeEventListener('hashchange', handleHashChange);
   };
 }
 

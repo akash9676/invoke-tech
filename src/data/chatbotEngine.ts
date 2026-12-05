@@ -1,10 +1,5 @@
 /**
- * Invoke Live AI Console - a deterministic, zero-network chat engine.
- *
- * Four personas share one keyword router. Every starter prompt, common
- * cross-cutting question (pricing, hardware, integration, security) and
- * fallback returns a structured card plus clickable follow-ups so the demo
- * always feels alive without calling a model or the network.
+ * The interactive example uses illustrative data and local responses.
  */
 
 /* -------------------------------------------------------------------------- */
@@ -35,7 +30,7 @@ export type RichChatCard =
       type: 'video-analysis';
       title: string;
       sourceFeed: string;
-      hardwareRequired: string;
+      deliveryMode: string;
       eventsTagged: number;
       clips: { minute: string; event: string; xgDelta: string }[];
     }
@@ -178,9 +173,9 @@ const SPONSOR_CARD: SponsorRoiCard = {
 
 const VIDEO_CARD: VideoAnalysisCard = {
   type: 'video-analysis',
-  title: 'Matchday Event Timeline - Existing Broadcast Feed',
-  sourceFeed: 'HLS broadcast feed (no new camera)',
-  hardwareRequired: '0 cameras / 0 wearables',
+  title: 'Match event timeline',
+  sourceFeed: 'Northbridge FC vs Vale Athletic',
+  deliveryMode: 'Existing broadcast feed · Cloud pipeline',
   eventsTagged: 1240,
   clips: [
     { minute: "12'", event: 'High press won in final third', xgDelta: '+0.08' },
@@ -204,7 +199,7 @@ const SCOUTING_CARD: ScoutingCard = {
 
 const IT_STATUS_CARD: ItStatusCard = {
   type: 'it-status',
-  title: 'Matchday Cloud Health - Live',
+  title: 'Matchday cloud health',
   uptime: '99.99% (30-day)',
   edgeLatency: '38 ms p95',
   activeUsers: '3,240 concurrent',
@@ -233,7 +228,7 @@ const RECAP_CARD: VideoAnalysisCard = {
   type: 'video-analysis',
   title: 'Auto-Recap - Last Weekend',
   sourceFeed: 'Smartphone uploads + club photo library',
-  hardwareRequired: '0 cameras / 0 editing suites',
+  deliveryMode: 'Uploaded match footage · Cloud processing',
   eventsTagged: 312,
   clips: [
     { minute: "U14 78'", event: 'Winning header from the far post', xgDelta: '+0.22' },
@@ -336,14 +331,8 @@ const GRASSROOTS_RECAP_FOLLOW_UPS = [
   'Add photo captions',
 ];
 
-const HARDWARE_FOLLOW_UPS = [
-  'How does integration work?',
-  'How long is setup?',
-  'Is our data secure?',
-];
-
 const INTEGRATION_FOLLOW_UPS = [
-  'Do we need new hardware?',
+  'Can you connect to our existing systems?',
   'How fast can we go live?',
   'Which APIs do you support?',
 ];
@@ -362,14 +351,14 @@ const SECURITY_FOLLOW_UPS = [
 
 const UPTIME_FOLLOW_UPS = [
   'Run a load test',
-  'Show the SLA by tier',
+  'How do we define a service level?',
   'What happens during a ticket drop?',
 ];
 
 const PRICING_FOLLOW_UPS = [
-  "What's included at my tier?",
-  'Do you charge for hardware?',
-  'How long is setup?',
+  'How do you scope a project?',
+  'Is ongoing support available?',
+  'How long does integration take?',
 ];
 
 /* -------------------------------------------------------------------------- */
@@ -653,33 +642,6 @@ const GRASSROOTS_RECAP_TERMS = [
   'captions',
 ];
 
-const HARDWARE_TERMS = [
-  'hardware',
-  'camera',
-  'cameras',
-  'wearable',
-  'wearables',
-  'sensor',
-  'sensors',
-  'beacon',
-  'beacons',
-  'kiosk',
-  'kiosks',
-  'retrofit',
-  'device',
-  'devices',
-  'equipment',
-  'install',
-  'installs',
-  'installed',
-  'installing',
-  'installation',
-  'installations',
-  'gps vest',
-  'tracking pod',
-  'tracking pods',
-];
-
 const INTEGRATION_TERMS = [
   'integration',
   'integrations',
@@ -698,6 +660,8 @@ const INTEGRATION_TERMS = [
   'connects',
   'connected',
   'connection',
+  'existing systems',
+  'existing footage',
   'setup',
   'set up',
   'onboarding',
@@ -775,6 +739,9 @@ const PRICING_TERMS = [
   'tiers',
   'subscription',
   'quote',
+  'project scope',
+  'scope a project',
+  'ongoing support',
   'included',
   'charge',
   'charges',
@@ -792,7 +759,7 @@ export const CHAT_PERSONAS: PersonaConfig[] = [
     badge: 'Matchday Concierge',
     welcomeMessage:
       "Hi - I'm the Invoke fan concierge for Northbridge FC. I can help with tickets, hospitality, travel and matchday questions in 20+ languages. What do you need?",
-    placeholder: 'Ask about tickets, hospitality or matchday travel...',
+    placeholder: 'Ask about tickets or matchday travel',
     starterPrompts: [
       "Are tickets still available for Saturday's fixture?",
       "What's the best way to reach the stadium on matchday?",
@@ -807,7 +774,7 @@ export const CHAT_PERSONAS: PersonaConfig[] = [
     badge: 'Commercial Intelligence',
     welcomeMessage:
       "I'm your commercial AI. I can price sponsor exposure, retrieve contract clauses, compare campaign ROI and assemble pitch-deck evidence.",
-    placeholder: 'Ask about sponsor EMV, contract clauses or campaign ROI...',
+    placeholder: 'Ask about sponsor value or contracts',
     starterPrompts: [
       'How much EMV did our shirt sponsor earn last month?',
       'Pull the renewal clause from the main sponsorship contract.',
@@ -818,26 +785,26 @@ export const CHAT_PERSONAS: PersonaConfig[] = [
   {
     id: 'scouting-vision',
     label: 'Scouting & Video AI',
-    shortLabel: 'Scouting AI',
-    badge: 'Zero-Hardware Vision',
+    shortLabel: 'Video & Scouting',
+    badge: 'Match Analysis',
     welcomeMessage:
-      "I'm your scouting and video AI. I tag existing broadcast or phone footage, build recruitment shortlists and produce opposition briefs - no cameras required.",
-    placeholder: 'Ask me to tag a feed, build a shortlist or brief the opposition...',
+      'Explore event tagging on existing footage, recruitment shortlists and opposition briefs.',
+    placeholder: 'Ask about match footage or recruitment',
     starterPrompts: [
       'Tag every pressing event from the latest broadcast feed.',
       'Build a shortlist of left-footed centre-backs under 23.',
       "Summarise the opposition's build-up shape.",
-      'Do we need to install cameras at the academy?',
+      'Can you work with our existing footage?',
     ],
   },
   {
     id: 'grassroots-club',
-    label: 'Grassroots Ops & ITaaS',
-    shortLabel: 'Grassroots Ops',
+    label: 'Club Operations',
+    shortLabel: 'Club Ops',
     badge: 'Club Operations',
     welcomeMessage:
       "I'm your club ops assistant. I handle registration, volunteer alerts, fixture comms and matchday cloud IT checks.",
-    placeholder: 'Ask about registration, volunteers or cloud IT health...',
+    placeholder: 'Ask about registration or matchday IT',
     starterPrompts: [
       'How do I register my child for the U11 programme?',
       'Send volunteers the fixture and pitch reminder.',
@@ -853,25 +820,25 @@ export const CHAT_PERSONAS: PersonaConfig[] = [
 
 const PERSONA_FALLBACKS: Record<PersonaId, IntentResult> = {
   'fan-chatbot': {
-    text: "I'm your matchday concierge - I can help with tickets, hospitality, travel, accessibility and fixture questions in 20+ languages. Here's what's live for Saturday:",
+    text: 'A club chatbot can answer questions about tickets, hospitality, travel and accessibility. Here is an example of a fixture listing.',
     intentTag: 'fan.general',
     card: TICKETS_CARD,
     followUps: FAN_TICKET_FOLLOW_UPS,
   },
   'agency-ai': {
-    text: "I'm your commercial AI - I can price sponsor exposure, retrieve contract clauses, compare campaign ROI and assemble pitch-deck evidence. Here's the latest brand snapshot:",
+    text: 'A custom agency assistant can summarise sponsor exposure, retrieve contract clauses and compare campaign returns. Here is a sample sponsorship report.',
     intentTag: 'agency.general',
     card: SPONSOR_CARD,
     followUps: AGENCY_EMV_FOLLOW_UPS,
   },
   'scouting-vision': {
-    text: "I'm your scouting and video AI - I can tag existing footage, build recruitment shortlists and produce opposition briefs without a single new camera. Here's the latest tagged match:",
+    text: 'A tailored scouting assistant can tag match footage, build recruitment shortlists and prepare opposition briefs. Here is an example match timeline.',
     intentTag: 'scouting.general',
     card: VIDEO_CARD,
     followUps: SCOUTING_VIDEO_FOLLOW_UPS,
   },
   'grassroots-club': {
-    text: "I'm your club ops assistant - I can handle registration, volunteer alerts, fixture comms and matchday cloud IT checks. Here's what's open right now:",
+    text: 'A club operations assistant can answer registration questions, prepare volunteer reminders and report on matchday IT. Here is an example registration listing.',
     intentTag: 'grassroots.general',
     card: REGISTRATION_CARD,
     followUps: GRASSROOTS_REGISTRATION_FOLLOW_UPS,
@@ -910,7 +877,7 @@ function respondToFan(text: string): IntentResult | null {
 
   if (hasAny(text, FAN_TICKET_TERMS)) {
     return {
-      text: "Yes - Saturday's fixture is on sale now. I can see 1,240 seats across the Riverside and Family Stand, with hospitality packages still open.\n\nI can hold a block for 10 minutes while you decide. Want me to find two seats together under £60?",
+      text: 'Yes. For Saturday’s fixture, 1,240 seats are available across the Riverside and Family stands. Hospitality packages are also available.',
       intentTag: 'fan.tickets',
       card: TICKETS_CARD,
       followUps: FAN_TICKET_FOLLOW_UPS,
@@ -939,7 +906,7 @@ function respondToAgency(text: string): IntentResult | null {
 
   if (hasAny(text, AGENCY_EMV_TERMS)) {
     return {
-      text: 'NordVolt earned an estimated £4.8m in media value last month across 18,420 seconds of exposure - 42% share of voice in its category.\n\nBroadcast and stream overlays drove 76% of value, with shirt-front placements over-indexing in live match windows. I can break this down by fixture, region or asset.',
+      text: 'NordVolt earned an estimated £4.8m in media value last month. Broadcast and stream overlays accounted for 76% of that value.',
       intentTag: 'agency.sponsor-emv',
       card: SPONSOR_CARD,
       followUps: AGENCY_EMV_FOLLOW_UPS,
@@ -979,7 +946,7 @@ function respondToScouting(text: string): IntentResult | null {
 
   if (hasAny(text, SCOUTING_VIDEO_TERMS)) {
     return {
-      text: "Done - I tagged 1,240 events from the existing broadcast feed and cut 38 tactical clips. The high press at 12' produced the biggest momentum swing (+0.08 xG), and the 74' second-phase corner added +0.31 xG.\n\nNo cameras or wearables were used; this ran entirely on the feed you already broadcast.",
+      text: 'The broadcast analysis tagged 1,240 events and identified 38 clips for review. The pressing sequence in the 12th minute is included below.',
       intentTag: 'scouting.video-tagging',
       card: VIDEO_CARD,
       followUps: SCOUTING_VIDEO_FOLLOW_UPS,
@@ -992,7 +959,7 @@ function respondToScouting(text: string): IntentResult | null {
 function respondToGrassroots(text: string): IntentResult | null {
   if (hasAny(text, GRASSROOTS_REGISTRATION_TERMS)) {
     return {
-      text: "Registration is open for the U11 Development Programme - 7 spots left at £120 for the season. You will need proof of age, a parent/guardian consent form, the FA safeguarding acknowledgement and payment via Stripe or GoCardless.\n\nI can reserve a spot now and email the forms, or answer any safeguarding questions first.",
+      text: 'Registration is open for the U11 Development Programme. There are seven places available. Have the proof of age and consent forms below ready when you register.',
       intentTag: 'grassroots.registration',
       card: REGISTRATION_CARD,
       followUps: GRASSROOTS_REGISTRATION_FOLLOW_UPS,
@@ -1001,7 +968,7 @@ function respondToGrassroots(text: string): IntentResult | null {
 
   if (hasAny(text, GRASSROOTS_ALERTS_TERMS)) {
     return {
-      text: 'Done - I have queued fixture and pitch reminders for 46 volunteers across 12 teams. Messages go out 48 hours and 3 hours before kickoff, with pitch allocation and weather notes included.\n\nWant me to add a car-share prompt or escalate unconfirmed volunteers to the club secretary?',
+      text: 'For this fixture, the workflow would remind 46 volunteers across 12 teams, 48 hours and again three hours before kickoff. Each message includes the pitch allocation and weather notes.',
       intentTag: 'grassroots.volunteer-alerts',
       followUps: GRASSROOTS_ALERTS_FOLLOW_UPS,
     };
@@ -1041,57 +1008,38 @@ const PERSONA_RESPONDERS: Record<PersonaId, (text: string) => IntentResult | nul
 
 const PRICING_TEXT: Record<PersonaId, string> = {
   'fan-chatbot':
-    "Tickets run £18-£64, with hospitality from £145 per person. If you are asking about the club's Invoke plan: fan chatbots start at £249/mo at grassroots, £1,450/mo for agencies and from £6,900/mo for premier programmes - monthly, with no hardware line item.",
+    'We scope fan chatbot projects around the club’s website, supporter coverage, ticketing integrations and ongoing support. Contact us for a project estimate.',
   'agency-ai':
-    'Agency and rights-holder deployments start at £1,450/mo, scoped to broadcast volume, brands monitored and modules. Premier league and federation programmes start at £6,900/mo. No hardware line item, monthly terms.',
+    'We scope agency projects around the data sources, broadcast volume, brands monitored and reporting requirements. Contact us for a project estimate.',
   'scouting-vision':
-    'Scouting intelligence is bundled into AIaaS: from £1,450/mo for agency and academy networks, and from £6,900/mo for premier programmes, scoped to footage volume and analyst seats. Zero cameras, zero wearables.',
+    'We scope video and scouting projects around match footage volume, the events analysts need to tag and where the results are delivered. Contact us for a project estimate.',
   'grassroots-club':
-    'Grassroots plans start at £249/mo and include the registration chatbot, smartphone match tagging and managed cloud IT. No setup hardware, monthly terms, cancel anytime.',
-};
-
-const HARDWARE_TEXT: Record<PersonaId, string> = {
-  'fan-chatbot':
-    "Nothing for you to install - the concierge runs on the club's existing website, so it works in your phone browser with no app, kiosk or download.",
-  'agency-ai':
-    'Zero hardware. We read broadcast logs, stream metadata and existing media files; nothing is fitted in venues or on kits.',
-  'scouting-vision':
-    'Zero cameras, wearables or tracking pods. We ingest existing broadcast feeds and smartphone uploads, then deliver clips to your scouting database and coach app.',
-  'grassroots-club':
-    'No hardware at all. The registration chatbot and cloud IT run on your existing club website and payment stack - no cameras, scanners or venue kit.',
+    'We scope club operations projects around the workflows, integrations and IT support the club needs. Contact us for a project estimate.',
 };
 
 const INTEGRATION_TEXT: Record<PersonaId, string> = {
   'fan-chatbot':
-    'There is nothing for fans to install. The club embeds a <18KB widget on its current site and connects it to ticketing, fixtures and CRM behind the scenes.',
+    'We build the assistant into your existing club site and connect it to approved fixture, ticketing and CRM data.',
   'agency-ai':
-    'We connect through APIs to your broadcast logs, contract repository, sponsorship CRM and BI layer. Typical agency integration is 2-4 weeks with no change to your existing vendors.',
+    'We scope integrations with your broadcast data, contract repository, sponsorship CRM and reporting tools.',
   'scouting-vision':
-    'We ingest HLS/RTMP feeds and phone uploads, then push tagged events and clips into your scouting database, coach app or BI tool. No venue hardware and no new camera contract.',
+    'We can process existing broadcasts and match uploads, then deliver tagged events and clips into the tools your analysts and coaches use.',
   'grassroots-club':
-    'We plug into WordPress, Squarespace or Wix, Stripe or GoCardless, and your league registration forms. Most grassroots launches go live in 5-10 business days.',
+    'We can connect registration to your club website, payment provider and league forms. We agree the scope and timeline with your team.',
 };
 
 const UPTIME_TEXT: Record<PersonaId, string> = {
   'fan-chatbot':
-    "Matchday infrastructure runs at 99.99% uptime with edge latency under 40ms, so the concierge stays up through ticket drops and kickoff spikes. Here's the live status:",
+    'We can build monitoring around ticket drops and kickoff peaks. This sample report shows the metrics a club can track.',
   'agency-ai':
-    'The commercial platform runs at 99.99% uptime with edge latency under 40ms, including during major broadcast windows. Here is the live status:',
+    'We can set availability targets for major broadcast windows and monitor them with a report such as this one.',
   'scouting-vision':
-    'Video ingestion and clip delivery run at 99.99% uptime with edge latency under 40ms, even on busy matchdays. Here is the live status:',
+    'We can monitor video ingestion and clip delivery during fixture peaks. This sample report shows how availability and load can be presented.',
   'grassroots-club':
-    'Your cloud edge runs at 99.99% uptime with latency under 40ms, including registration weekend and matchday peaks. Here is the live status:',
+    'We can monitor registration weekends and matchday peaks. This sample report shows uptime, response time and regional load.',
 };
 
 function respondToCrossCutting(personaId: PersonaId, text: string): IntentResult | null {
-  if (hasAny(text, HARDWARE_TERMS)) {
-    return {
-      text: HARDWARE_TEXT[personaId],
-      intentTag: 'capability.zero-hardware',
-      followUps: HARDWARE_FOLLOW_UPS,
-    };
-  }
-
   if (hasAny(text, INTEGRATION_TERMS)) {
     return {
       text: INTEGRATION_TEXT[personaId],
@@ -1102,7 +1050,7 @@ function respondToCrossCutting(personaId: PersonaId, text: string): IntentResult
 
   if (hasAny(text, LANGUAGE_TERMS)) {
     return {
-      text: "20+ languages are live, including English, Spanish, Portuguese, French, German, Italian, Arabic, Japanese, Korean and Mandarin. Language is auto-detected from the fan's message, and you can pin a default per region or campaign. The same engine handles matchday FAQs, hospitality and registration.",
+      text: 'We can build multilingual assistants that detect the language of a fan’s message and use defaults by region or campaign. We agree language coverage and test it against your supporter questions.',
       intentTag: 'capability.languages',
       followUps: LANGUAGE_FOLLOW_UPS,
     };
@@ -1110,7 +1058,7 @@ function respondToCrossCutting(personaId: PersonaId, text: string): IntentResult
 
   if (hasAny(text, SECURITY_TERMS)) {
     return {
-      text: 'Fan, player and commercial data stay yours. We run GDPR-aligned processing with UK/EU/US residency options, encryption in transit and at rest, role-based access, configurable retention and full audit logs. We do not resell data or train shared models on it.',
+      text: 'We scope data residency, encryption, role-based access, retention and audit logs around your organisation’s requirements. Fan, player and commercial data stay yours.',
       intentTag: 'trust.data-governance',
       followUps: SECURITY_FOLLOW_UPS,
     };

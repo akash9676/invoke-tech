@@ -1,47 +1,56 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import type { FormEvent, KeyboardEvent, ReactNode } from 'react';
-import { ArrowUp, ArrowUpRight, RotateCcw, Terminal } from 'lucide-react';
-import { m, AnimatePresence, LayoutGroup } from 'motion/react';
+import { ArrowUp, RotateCcw } from 'lucide-react';
+import { m, AnimatePresence } from 'motion/react';
 import { CHAT_PERSONAS, generateBotReply } from '../data/chatbotEngine';
 import type { ChatReply, PersonaId, RichChatCard } from '../data/chatbotEngine';
-import { SPRING_SNAPPY, SPRING_SOFT } from '../lib/motionPresets';
+import { SPRING_SNAPPY } from '../lib/motionPresets';
 import { useMotionMode } from '../lib/perf';
 
 export interface ChatbotSandboxProps {
   initialPersona?: PersonaId;
+  externalPrompt?: { personaId: PersonaId; prompt: string; nonce: number } | null;
   compact?: boolean;
   className?: string;
 }
 
-type Message = { id: number; kind: 'user'; text: string } | { id: number; kind: 'reply'; reply: ChatReply };
-
-interface Stream {
-  id: number;
-  length: number;
-  visible: number;
+interface Turn {
+  question: string;
+  reply: ChatReply;
 }
 
-interface TelemetryCardProps {
-  category: string;
+interface Conversation {
+  personaId: PersonaId;
+  example: Turn;
+  turns: (Turn & { id: number })[];
+}
+
+function getPersona(personaId: PersonaId) {
+  return CHAT_PERSONAS.find(({ id }) => id === personaId) ?? CHAT_PERSONAS[0];
+}
+
+function createConversation(personaId: PersonaId, prompt?: string): Conversation {
+  const question = prompt?.trim() || getPersona(personaId).starterPrompts[0];
+  return { personaId, example: { question, reply: generateBotReply(personaId, question) }, turns: [] };
+}
+
+interface CardSummaryProps {
   title: string;
   context?: string;
   metrics: readonly { label: string; value: string | number }[];
   children?: ReactNode;
 }
 
-function TelemetryCard({ category, title, context, metrics, children }: TelemetryCardProps) {
+function CardSummary({ title, context, metrics, children }: CardSummaryProps) {
   return (
-    <div className="tactical-card tactical-card--static mt-3 overflow-hidden">
-      <div className="px-3 pt-3 pb-2.5">
-        <p className="eyebrow mb-2 text-[10px] tracking-wide">{category}</p>
-        <p className="font-display text-sm leading-tight font-semibold text-ink">{title}</p>
-        {context && <p className="mt-1 text-[11px] leading-snug text-ink-muted">{context}</p>}
-      </div>
-      <dl className="grid auto-cols-fr grid-flow-col divide-x divide-hairline border-y border-hairline bg-surface-panel">
+    <div className="mt-3 rounded-[var(--radius-control)] border border-hairline bg-surface-card px-3 py-3">
+      <p className="text-sm leading-snug font-semibold text-ink">{title}</p>
+      {context && <p className="mt-1 text-xs leading-snug text-ink-muted">{context}</p>}
+      <dl className="mt-3 flex flex-wrap gap-x-5 gap-y-2 border-t border-hairline pt-3">
         {metrics.map(({ label, value }) => (
-          <div key={label} className="min-w-0 px-2 py-2 sm:px-3">
-            <dt className="text-[10px] leading-tight text-ink-muted">{label}</dt>
-            <dd className="font-mono-tech mt-1 text-[11px] leading-tight font-semibold break-words text-accent-text sm:text-xs">{value}</dd>
+          <div key={label} className="min-w-0">
+            <dt className="text-[11px] leading-snug text-ink-muted">{label}</dt>
+            <dd className="tabular mt-0.5 text-xs leading-snug font-semibold text-ink">{value}</dd>
           </div>
         ))}
       </dl>
@@ -50,16 +59,16 @@ function TelemetryCard({ category, title, context, metrics, children }: Telemetr
   );
 }
 
-function TelemetryRows({ rows }: { rows: readonly { label: string; detail: string; value: string }[] }) {
+function CardRows({ rows }: { rows: readonly { label: string; detail: string; value: string }[] }) {
   return (
-    <ul className="divide-y divide-hairline px-3" role="list">
+    <ul className="mt-2 divide-y divide-hairline border-t border-hairline">
       {rows.map(({ label, detail, value }) => (
-        <li key={`${label}-${detail}`} className="grid grid-cols-[1fr_auto] items-center gap-2 py-2 leading-snug">
-          <div>
+        <li key={label + detail} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 py-2 leading-snug last:pb-0">
+          <span>
             <span className="block text-xs font-medium text-ink">{label}</span>
-            <span className="block text-[10px] text-ink-muted">{detail}</span>
-          </div>
-          <span className="font-mono-tech rounded-[var(--radius-chip)] border border-accent-cyan/20 bg-accent-cyan/10 px-1.5 py-0.5 text-[10px] text-accent-cyan">{value}</span>
+            <span className="block text-[11px] text-ink-muted">{detail}</span>
+          </span>
+          <span className="tabular text-xs font-medium text-ink-muted">{value}</span>
         </li>
       ))}
     </ul>
@@ -70,16 +79,16 @@ function ReplyCard({ card }: { card: RichChatCard }) {
   switch (card.type) {
     case 'tickets':
       return (
-        <TelemetryCard title={card.title} category="Ticketing" context={card.fixture} metrics={[
+        <CardSummary title={card.title} context={card.fixture} metrics={[
           { label: 'Availability', value: card.availability },
           { label: 'Price range', value: card.priceRange },
         ]}>
-          <TelemetryRows rows={card.sections.map(({ name, status, price }) => ({ label: name, detail: status, value: price }))} />
-        </TelemetryCard>
+          <CardRows rows={card.sections.map(({ name, status, price }) => ({ label: name, detail: status, value: price }))} />
+        </CardSummary>
       );
     case 'sponsor-roi':
       return (
-        <TelemetryCard title={card.title} category="Sponsor exposure" context={`Leading channel · ${card.topChannel}`} metrics={[
+        <CardSummary title={card.title} context={`Leading channel · ${card.topChannel}`} metrics={[
           { label: 'Earned media value', value: card.emv },
           { label: 'Exposure', value: card.exposureSec },
           { label: 'Share of voice', value: card.shareOfVoice },
@@ -87,108 +96,88 @@ function ReplyCard({ card }: { card: RichChatCard }) {
       );
     case 'video-analysis':
       return (
-        <TelemetryCard title={card.title} category="Video events" context={card.sourceFeed} metrics={[
+        <CardSummary title={card.title} context={card.sourceFeed} metrics={[
           { label: 'Events tagged', value: card.eventsTagged.toLocaleString('en-GB') },
-          { label: 'Hardware required', value: card.hardwareRequired },
+          { label: 'Delivery', value: card.deliveryMode },
         ]}>
-          <TelemetryRows rows={card.clips.map(({ minute, event, xgDelta }) => ({ label: event, detail: minute, value: `${xgDelta} xG` }))} />
-        </TelemetryCard>
+          <CardRows rows={card.clips.map(({ minute, event, xgDelta }) => ({ label: event, detail: minute, value: `${xgDelta} xG` }))} />
+        </CardSummary>
       );
     case 'scouting':
       return (
-        <TelemetryCard title={card.title} category="Scouting shortlist" context={card.roleQuery} metrics={[
+        <CardSummary title={card.title} context={card.roleQuery} metrics={[
           { label: 'Pool scanned', value: card.poolScanned },
           { label: 'Candidates shown', value: card.candidates.length },
         ]}>
-          <TelemetryRows rows={card.candidates.map(({ name, league, fitScore, trait }) => ({ label: name, detail: `${league} · ${trait}`, value: `${fitScore} fit` }))} />
-        </TelemetryCard>
+          <CardRows rows={card.candidates.map(({ name, league, fitScore, trait }) => ({ label: name, detail: `${league} · ${trait}`, value: `${fitScore} fit` }))} />
+        </CardSummary>
       );
     case 'it-status':
       return (
-        <TelemetryCard title={card.title} category="Cloud status" metrics={[
+        <CardSummary title={card.title} metrics={[
           { label: 'Uptime', value: card.uptime },
           { label: 'Edge latency', value: card.edgeLatency },
           { label: 'Active users', value: card.activeUsers },
         ]}>
-          <TelemetryRows rows={card.regions.map(({ name, load, status }) => ({ label: name, detail: status, value: `${load} load` }))} />
-        </TelemetryCard>
+          <CardRows rows={card.regions.map(({ name, load, status }) => ({ label: name, detail: status, value: `${load} load` }))} />
+        </CardSummary>
       );
     case 'registration':
       return (
-        <TelemetryCard title={card.title} category="Club registration" metrics={[
+        <CardSummary title={card.title} metrics={[
           { label: 'Spots left', value: card.spotsLeft },
           { label: 'Fee', value: card.fee },
         ]}>
-          <ul className="list-disc space-y-1 py-2 pr-3 pl-7 text-[11px] leading-snug text-ink-muted marker:text-accent-text">
+          <ul className="mt-3 list-disc space-y-1 border-t border-hairline pt-3 pl-4 text-xs leading-snug text-ink-muted">
             {card.requirements.map((requirement) => <li key={requirement}>{requirement}</li>)}
           </ul>
-        </TelemetryCard>
+        </CardSummary>
       );
   }
 }
 
-export function ChatbotSandbox({ initialPersona = 'fan-chatbot', compact = false, className = '' }: ChatbotSandboxProps) {
-  const [personaId, setPersonaId] = useState(initialPersona);
-  const [messages, setMessages] = useState<Message[]>([]);
+export function ChatbotSandbox({
+  initialPersona = 'fan-chatbot',
+  externalPrompt,
+  compact = false,
+  className = '',
+}: ChatbotSandboxProps) {
+  const [conversation, setConversation] = useState(() =>
+    createConversation(externalPrompt?.personaId ?? initialPersona, externalPrompt?.prompt),
+  );
   const [draft, setDraft] = useState('');
-  const [stream, setStream] = useState<Stream | null>(null);
   const { resolved } = useMotionMode();
   const id = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const logRef = useRef<HTMLDivElement>(null);
-  const promptRef = useRef<HTMLDivElement>(null);
+  const latestTurnRef = useRef<HTMLDivElement>(null);
   const nextId = useRef(1);
-  const pinnedToBottom = useRef(true);
-  const persona = CHAT_PERSONAS.find(({ id: candidate }) => candidate === personaId) ?? CHAT_PERSONAS[0];
+  const lastExternalNonce = useRef(externalPrompt?.nonce);
+  const { personaId, example, turns } = conversation;
+  const persona = getPersona(personaId);
+  const latestReply = turns[turns.length - 1]?.reply;
+  const prompts = latestReply?.followUps.length
+    ? latestReply.followUps
+    : persona.starterPrompts.filter((prompt) => prompt !== example.question);
+  const visibleTurns = turns.length ? turns : [{ ...example, id: `example-${personaId}-${example.question}` }];
   const lite = resolved === 'lite';
-  const activeStream = lite ? null : stream;
-  const streamId = stream?.id;
-  const streamLength = stream?.length;
-  const lastMessage = messages[messages.length - 1];
-  const hasFollowUps = !activeStream && lastMessage?.kind === 'reply' && lastMessage.reply.followUps.length > 0;
-  const prompts = hasFollowUps ? lastMessage.reply.followUps : persona.starterPrompts;
 
   useEffect(() => {
-    if (streamId === undefined || streamLength === undefined) return;
-    if (lite) {
-      setStream((current) => current?.id === streamId ? null : current);
-      return;
-    }
-
-    const charactersPerTick = Math.max(4, Math.ceil(streamLength / 27));
-    let visible = 0;
-    const timer = window.setInterval(() => {
-      visible += charactersPerTick;
-      if (visible >= streamLength) window.clearInterval(timer);
-      setStream((current) => {
-        if (current?.id !== streamId) return current;
-        return visible >= streamLength ? null : { ...current, visible };
-      });
-    }, 28);
-
-    return () => window.clearInterval(timer);
-  }, [streamId, streamLength, lite]);
+    if (!externalPrompt || lastExternalNonce.current === externalPrompt.nonce) return;
+    lastExternalNonce.current = externalPrompt.nonce;
+    setConversation(createConversation(externalPrompt.personaId, externalPrompt.prompt));
+    setDraft('');
+  }, [externalPrompt]);
 
   useLayoutEffect(() => {
     const log = logRef.current;
-    if (log && pinnedToBottom.current) log.scrollTop = log.scrollHeight;
-  }, [messages, activeStream, personaId]);
+    const latestTurn = latestTurnRef.current;
+    if (log) log.scrollTop = turns.length > 1 && latestTurn ? latestTurn.offsetTop : 0;
+  }, [conversation]);
 
-  useLayoutEffect(() => {
-    if (promptRef.current) promptRef.current.scrollTop = 0;
-  }, [prompts]);
-
-  function reset() {
-    pinnedToBottom.current = true;
-    setMessages([]);
+  function reset(nextPersona: PersonaId) {
+    setConversation(createConversation(nextPersona));
     setDraft('');
-    setStream(null);
-  }
-
-  function selectPersona(nextPersona: PersonaId) {
-    if (nextPersona === personaId) return;
-    reset();
-    setPersonaId(nextPersona);
   }
 
   function handleTabKey(event: KeyboardEvent<HTMLButtonElement>, index: number) {
@@ -205,31 +194,23 @@ export function ChatbotSandbox({ initialPersona = 'fan-chatbot', compact = false
 
     event.preventDefault();
     const nextPersona = CHAT_PERSONAS[nextIndex].id;
-    selectPersona(nextPersona);
+    if (nextPersona !== personaId) reset(nextPersona);
     document.getElementById(`${id}-${nextPersona}`)?.focus();
   }
 
   function send(text: string) {
-    const message = text.trim();
-    if (!message || activeStream) return;
+    const question = text.trim();
+    if (!question) return;
 
-    const reply = generateBotReply(personaId, message);
-    const messageId = nextId.current;
-    const replyId = messageId + 1;
-    nextId.current += 2;
-    pinnedToBottom.current = true;
-
-    setMessages((current) => [...current,
-      { id: messageId, kind: 'user', text: message },
-      { id: replyId, kind: 'reply', reply },
-    ]);
-    setStream(lite ? null : { id: replyId, length: reply.text.length, visible: 0 });
+    const turn = { id: nextId.current++, question, reply: generateBotReply(personaId, question) };
+    setConversation((current) => ({ ...current, turns: [...current.turns, turn] }));
     setDraft('');
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     send(draft);
+    inputRef.current?.focus({ preventScroll: true });
   }
 
   return (
@@ -237,149 +218,129 @@ export function ChatbotSandbox({ initialPersona = 'fan-chatbot', compact = false
       id={compact ? undefined : 'live-console'}
       tabIndex={compact ? undefined : -1}
       aria-labelledby={`${id}-title`}
-      className={`tactical-surface min-w-0 scroll-mt-24 ${className}`}
+      className={`tactical-surface min-w-0 ${className}`}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline px-3 py-3 sm:px-4">
-        <div className="flex min-w-0 items-center gap-2">
-          <Terminal size={17} strokeWidth={1.75} className="shrink-0 text-accent-cyan" aria-hidden="true" />
-          <h2 id={`${id}-title`} className="font-display text-base font-semibold text-ink">Invoke Live AI Console</h2>
+      <div className="flex items-center justify-between gap-2 border-b border-hairline px-4 py-2.5 sm:px-5">
+        <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1.5">
+          <h2 id={`${id}-title`} className="text-sm font-semibold text-ink">Interactive Example</h2>
+          <span className="rounded-full border border-hairline px-2 py-0.5 text-[11px] font-medium text-ink-muted">
+            What We Can Build
+          </span>
         </div>
-        <p className="font-mono-tech flex items-center gap-1.5 text-[10px] tracking-tight text-ink-muted">
-          <span className="pitch-pulse size-1.5 shrink-0 bg-accent-emerald" aria-hidden="true" />
-          <span className="text-accent-text">LIVE EDGE</span> · 0 HARDWARE · &lt;40ms
-        </p>
+        <button
+          type="button"
+          aria-label="Reset conversation"
+          title="Reset conversation"
+          onClick={() => reset(personaId)}
+          className="grid size-11 shrink-0 place-items-center rounded-[var(--radius-control)] text-ink-muted hover:bg-elevated hover:text-ink"
+        >
+          <RotateCcw size={16} aria-hidden="true" />
+        </button>
       </div>
 
-      <LayoutGroup id={id}>
-        <div role="tablist" aria-label="AI persona" className="grid grid-cols-4 gap-1 border-b border-hairline p-2">
-          {CHAT_PERSONAS.map((tab, index) => (
+      <div role="tablist" aria-label="Example services" className="grid grid-cols-4 gap-1 border-b border-hairline px-2 py-2 sm:px-3">
+        {CHAT_PERSONAS.map((tab, index) => {
+          const active = tab.id === personaId;
+          return (
             <button
               key={tab.id}
               id={`${id}-${tab.id}`}
               type="button"
               role="tab"
-              aria-selected={tab.id === personaId}
+              aria-selected={active}
               aria-controls={`${id}-panel`}
-              tabIndex={tab.id === personaId ? 0 : -1}
-              onClick={() => selectPersona(tab.id)}
+              tabIndex={active ? 0 : -1}
+              onClick={() => {
+                if (!active) reset(tab.id);
+              }}
               onKeyDown={(event) => handleTabKey(event, index)}
-              className="relative isolate min-h-10 rounded-[var(--radius-control)] px-1 py-1.5 text-[11px] leading-tight font-semibold text-ink-muted hover:text-ink aria-selected:text-accent-text sm:px-2 sm:text-xs"
+              className={`relative isolate min-h-11 rounded-[var(--radius-control)] px-1 text-[11px] leading-tight font-medium text-ink-muted hover:text-ink aria-selected:text-ink sm:text-xs ${active && lite ? 'bg-elevated' : ''}`}
             >
-              {tab.id === personaId && (
+              {active && !lite && (
                 <m.span
+                  aria-hidden="true"
                   layoutId="console-persona-pill"
                   transition={SPRING_SNAPPY}
-                  className="pointer-events-none absolute inset-0 -z-10 rounded-[var(--radius-control)] border border-accent-emerald/30 bg-accent-emerald/10"
+                  className="pointer-events-none absolute inset-0 -z-10 rounded-[var(--radius-control)] bg-elevated"
                 />
               )}
-              {tab.id === 'scouting-vision' ? 'Scouting & Video' : tab.shortLabel}
+              {tab.shortLabel}
             </button>
-          ))}
-        </div>
-      </LayoutGroup>
+          );
+        })}
+      </div>
 
       <div role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-${personaId}`}>
         <div
           ref={logRef}
           role="log"
-          aria-label="Conversation"
+          aria-label="Example conversation"
           aria-live="polite"
-          aria-busy={Boolean(activeStream)}
           tabIndex={0}
-          onScroll={(event) => {
-            const log = event.currentTarget;
-            pinnedToBottom.current = log.scrollHeight - log.clientHeight - log.scrollTop <= 24;
-          }}
-          className={`${compact ? 'h-48' : 'h-64 lg:h-72'} space-y-2.5 overflow-y-auto overscroll-contain [scrollbar-gutter:stable] bg-obsidian/35 px-3 py-3 focus-visible:outline-offset-[-2px] sm:px-4`}
+          className={`${compact ? 'h-64' : 'h-[19rem] sm:h-[21rem]'} relative space-y-5 overflow-y-auto overscroll-contain bg-obsidian/35 p-4 [scrollbar-gutter:stable] focus-visible:outline-offset-[-2px] sm:px-5`}
         >
-          <div className="max-w-[94%] rounded-[var(--radius-card)] border border-hairline bg-surface-card px-3 py-2.5 text-xs leading-relaxed text-ink">
-            <p className="eyebrow mb-1.5 text-[10px] tracking-wide">{persona.badge}</p>
-            <p>{persona.welcomeMessage}</p>
-          </div>
-
           <AnimatePresence initial={false}>
-            {messages.map((message) => {
-              const isUser = message.kind === 'user';
-              const isStreaming = message.id === activeStream?.id;
-              const text = isUser ? message.text : isStreaming ? message.reply.text.slice(0, activeStream.visible) : message.reply.text;
-
-              return (
-                <m.div
-                  key={message.id}
-                  initial={lite ? false : { opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={lite ? undefined : { opacity: 0 }}
-                  transition={SPRING_SOFT}
-                  className={`max-w-[94%] rounded-[var(--radius-card)] border px-3 py-2.5 text-xs leading-relaxed text-ink ${
-                    isUser ? 'ml-auto w-fit border-accent-emerald/25 bg-accent-emerald/10' : 'border-hairline bg-surface-card'
-                  }`}
-                >
-                  <span className="sr-only">{isUser ? 'You: ' : 'Invoke AI: '}</span>
-                  <p className="whitespace-pre-wrap wrap-anywhere">
-                    {text}
-                    {isStreaming && <span className="caret-blink ml-0.5 inline-block h-3 w-1 bg-accent-emerald align-middle" aria-hidden="true" />}
-                  </p>
-                  {message.kind === 'reply' && !isStreaming && message.reply.card && <ReplyCard card={message.reply.card} />}
-                </m.div>
-              );
-            })}
+            {visibleTurns.map(({ id: turnId, question, reply }, index) => (
+              <m.div
+                key={turnId}
+                ref={index === visibleTurns.length - 1 ? latestTurnRef : undefined}
+                initial={resolved === 'lite' ? false : { opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: resolved === 'lite' ? 0 : 0.18 }}
+                className="space-y-3 text-sm leading-relaxed"
+              >
+                <p className="ml-auto w-fit max-w-[94%] rounded-[var(--radius-card)] bg-elevated px-3 py-2 wrap-anywhere text-ink">
+                  <span className="sr-only">Question: </span>
+                  {question}
+                </p>
+                <div className="max-w-[96%] text-ink-muted">
+                  {turns.length === 0 && <p className="mb-1 text-[11px] font-semibold text-accent-text">Example build</p>}
+                  <p className="whitespace-pre-wrap wrap-anywhere">{reply.text}</p>
+                  {reply.card && <ReplyCard card={reply.card} />}
+                </div>
+              </m.div>
+            ))}
           </AnimatePresence>
         </div>
 
-        <div className="border-t border-hairline px-3 pt-2.5 sm:px-4">
-          <p className="eyebrow mb-2 text-[10px] tracking-wide">{hasFollowUps ? 'Follow-up questions' : 'Try asking'}</p>
-          <div ref={promptRef} className="grid h-[6.5rem] auto-rows-[3rem] grid-cols-2 gap-1.5 overflow-y-auto overscroll-contain px-0.5 py-0.5 sm:h-[5.5rem] sm:auto-rows-[2.5rem]">
-            {prompts.map((prompt) => (
+        <div className="border-t border-hairline p-4 sm:px-5">
+          <div className="grid grid-cols-2 gap-2" aria-label={latestReply ? 'Follow-up questions' : 'Suggested questions'} role="group">
+            {prompts.slice(0, 2).map((prompt) => (
               <button
                 key={prompt}
                 type="button"
-                title={prompt}
-                disabled={Boolean(activeStream)}
                 onClick={() => {
                   send(prompt);
                   inputRef.current?.focus({ preventScroll: true });
                 }}
-                className="flex min-w-0 items-center justify-between gap-1.5 rounded-[var(--radius-control)] border border-hairline px-2 text-left text-[11px] leading-tight text-ink-muted hover:border-accent-emerald/40 hover:text-ink focus-visible:outline-offset-[-2px] disabled:opacity-55 sm:px-2.5"
+                className="min-h-11 min-w-0 rounded-[var(--radius-control)] border border-hairline px-2 py-1.5 text-left text-xs leading-snug text-ink-muted hover:bg-elevated hover:text-ink sm:px-3"
               >
-                <span className="line-clamp-3 sm:line-clamp-2">{prompt}</span>
-                <ArrowUpRight size={12} className="shrink-0 text-accent-cyan" aria-hidden="true" />
+                {prompt}
               </button>
             ))}
           </div>
-        </div>
 
-        <form onSubmit={handleSubmit} className="flex min-w-0 gap-2 px-3 pt-2.5 pb-3 sm:px-4">
-          <input
-            ref={inputRef}
-            value={draft}
-            onChange={(event) => setDraft(event.currentTarget.value)}
-            placeholder={persona.placeholder}
-            aria-label={`Message ${persona.label}`}
-            maxLength={600}
-            autoComplete="off"
-            className="h-10 min-w-0 flex-1 rounded-[var(--radius-control)] border border-hairline-strong bg-obsidian px-2.5 text-xs text-ink placeholder:text-ink-muted"
-          />
-          <button
-            type="submit"
-            aria-label="Send message"
-            disabled={!draft.trim() || Boolean(activeStream)}
-            className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-[var(--radius-control)] bg-accent-emerald px-2.5 text-xs font-semibold text-on-accent hover:bg-accent-emerald-hover disabled:opacity-55"
-          >
-            Send <ArrowUp size={14} aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            aria-label="Reset conversation"
-            title="Reset conversation"
-            onClick={() => {
-              reset();
-              inputRef.current?.focus({ preventScroll: true });
-            }}
-            className="grid size-10 shrink-0 place-items-center rounded-[var(--radius-control)] border border-hairline text-ink-muted hover:border-hairline-strong hover:text-ink"
-          >
-            <RotateCcw size={15} strokeWidth={1.75} aria-hidden="true" />
-          </button>
-        </form>
+          <form onSubmit={handleSubmit} className="mt-3 flex min-w-0 gap-2">
+            <input
+              ref={inputRef}
+              value={draft}
+              onChange={(event) => setDraft(event.currentTarget.value)}
+              placeholder={persona.placeholder}
+              aria-label={`Message ${persona.label}`}
+              maxLength={600}
+              autoComplete="off"
+              className="min-h-11 min-w-0 flex-1 rounded-[var(--radius-control)] border border-input-border bg-surface-panel px-3 text-base text-ink placeholder:text-ink-muted sm:text-sm"
+            />
+            <button
+              type="submit"
+              aria-label="Send message"
+              disabled={!draft.trim()}
+              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-[var(--radius-control)] bg-accent-emerald px-3 text-sm font-semibold text-on-accent hover:enabled:bg-accent-emerald-hover disabled:opacity-55"
+            >
+              Send <ArrowUp size={14} aria-hidden="true" />
+            </button>
+          </form>
+        </div>
       </div>
     </section>
   );

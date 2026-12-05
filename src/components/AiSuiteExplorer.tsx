@@ -1,9 +1,6 @@
 import { useId, useRef, useState, type KeyboardEvent } from 'react';
 import {
-  ArrowDown,
-  ArrowRight,
   ArrowUpRight,
-  Braces,
   ChartNoAxesColumn,
   ChevronRight,
   Film,
@@ -14,6 +11,7 @@ import {
 } from 'lucide-react';
 import { AnimatePresence, m } from 'motion/react';
 import { AI_CATALOG_MODULES, type AiPreviewData } from '../data/siteContent';
+import { useMotionMode } from '../lib/perf';
 import { SPRING_SNAPPY } from '../lib/motionPresets';
 
 export interface AiSuiteExplorerProps {
@@ -28,7 +26,6 @@ const icons = {
   shortlist: Search,
   sparkline: Ticket,
 };
-const chip = 'rounded border border-hairline-strong bg-surface-card px-2.5 py-1 text-xs text-ink-muted';
 
 function PreviewControls({
   labels,
@@ -45,6 +42,7 @@ function PreviewControls({
     <div role="group" aria-label={name} className="flex flex-wrap gap-2">
       {labels.map((label, i) => (
         <button
+          type="button"
           key={label}
           aria-pressed={i === index}
           onClick={() => select(i)}
@@ -68,7 +66,7 @@ function ModulePreview({ data }: { data: AiPreviewData }) {
       return (
         <div>
           <ol className="grid gap-3" aria-live="polite">
-            {data.lines.slice(0, end).map((line, i) => (
+            {data.lines.slice(Math.max(0, end - 2), end).map((line, i) => (
               <li
                 key={i}
                 className={
@@ -78,7 +76,7 @@ function ModulePreview({ data }: { data: AiPreviewData }) {
                     : 'border-accent-emerald/30 bg-accent-emerald/5')
                 }
               >
-                <span className="font-mono-tech mb-1 block text-[10px] uppercase text-ink-muted">
+                <span className="font-mono-tech mb-1 block text-[11px] uppercase text-ink-muted">
                   {line.role === 'fan' ? 'Supporter' : 'Fan concierge'}
                 </span>
                 {line.text}
@@ -86,6 +84,7 @@ function ModulePreview({ data }: { data: AiPreviewData }) {
             ))}
           </ol>
           <button
+            type="button"
             onClick={() => select(end === data.lines.length ? 0 : index + 1)}
             className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-accent-text"
           >
@@ -120,11 +119,12 @@ function ModulePreview({ data }: { data: AiPreviewData }) {
           <div className="grid gap-2" role="group" aria-label="Exposure by placement">
             {data.series.map((item, i) => (
               <button
+                type="button"
                 key={item.label}
                 aria-pressed={index === i}
                 onClick={() => select(i)}
                 className={
-                  'grid min-h-9 grid-cols-[7rem_1fr_3rem] items-center gap-2 rounded px-2 text-left text-xs ' +
+                  'grid min-h-9 grid-cols-[minmax(0,6rem)_minmax(1rem,1fr)_2.25rem] items-center gap-2 rounded px-2 text-left text-xs ' +
                   (i === index ? 'bg-elevated text-ink' : 'text-ink-muted')
                 }
               >
@@ -159,8 +159,8 @@ function ModulePreview({ data }: { data: AiPreviewData }) {
             <Languages className="text-accent-cyan" size={36} strokeWidth={1.3} />
             <div>
               <p className="font-display text-2xl">{language.language}</p>
-              <p className="font-mono-tech text-xs text-ink-muted">
-                {language.reach} · {language.coverage}
+              <p lang={language.lang} className="mt-1 text-sm leading-relaxed text-ink-muted">
+                {language.recap}
               </p>
             </div>
           </div>
@@ -230,6 +230,7 @@ function ModulePreview({ data }: { data: AiPreviewData }) {
 export function AiSuiteExplorer({
   onBookDemo = () => document.getElementById('contact')?.scrollIntoView(),
 }: AiSuiteExplorerProps) {
+  const { resolved } = useMotionMode();
   const [active, setActive] = useState(AI_CATALOG_MODULES[0]);
   const id = useId();
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -258,128 +259,100 @@ export function AiSuiteExplorer({
     tabRefs.current[target]?.focus();
   }
   return (
-    <section id="ai-suite" aria-labelledby="ai-suite-title" className="cv-auto bg-carbon text-ink">
+    <section id="ai-suite" aria-labelledby="ai-suite-title" className="bg-obsidian text-ink">
       <div className="mx-auto max-w-[var(--container-max)] px-[var(--gutter)] py-[var(--section-y)]">
-        <p className="eyebrow mb-4 inline-flex items-center gap-2 rounded border border-accent-cyan/40 px-3 py-1.5">
-          <Braces size={14} />
-          ZERO HARDWARE LOCK-IN
-        </p>
         <h2
           id="ai-suite-title"
-          className="font-display text-[length:var(--text-display-lg)] font-bold leading-none"
+          className="font-display max-w-[23ch] text-[length:var(--text-display-lg)] font-semibold leading-[1.04]"
         >
-          Explore the AI suite<span className="text-accent-text">.</span>
+          Custom sports AI, tailored to your goals.
         </h2>
-        <div className="mt-9 grid items-start gap-4 lg:grid-cols-[minmax(190px,0.27fr)_1fr]">
+        <p className="mt-4 leading-relaxed text-ink-muted">
+          Explore what we can build with your match footage, supporter data and club systems.
+        </p>
+        <div className="mt-9 grid items-start gap-6 lg:grid-cols-[minmax(13rem,0.42fr)_minmax(0,1fr)] lg:gap-12">
           <div
             role="tablist"
-            aria-label="AI modules"
-            className="grid grid-cols-2 gap-1 rounded-xl border border-hairline bg-obsidian p-2 lg:grid-cols-1"
+            aria-label="Sports AI capabilities"
+            className="grid grid-cols-2 gap-1 lg:grid-cols-1"
           >
             {AI_CATALOG_MODULES.map((module, i) => {
               const Icon = icons[module.previewData.kind];
+              const selected = module.id === active.id;
               return (
                 <button
+                  type="button"
                   key={module.id}
                   id={id + module.id}
                   ref={(node) => {
                     tabRefs.current[i] = node;
                   }}
                   role="tab"
-                  aria-selected={module.id === active.id}
+                  aria-selected={selected}
                   aria-controls={id + '-panel'}
-                  tabIndex={module.id === active.id ? 0 : -1}
+                  tabIndex={selected ? 0 : -1}
                   onKeyDown={(event) => moveTab(event, i)}
                   onClick={() => setActive(module)}
                   className={
-                    'relative flex min-h-12 items-center gap-2 rounded-md px-3 py-2 text-left text-sm ' +
-                    (module.id === active.id ? 'text-ink' : 'text-ink-muted')
+                    'relative flex min-h-12 items-center gap-2 rounded-lg px-3 py-3 text-left text-sm ' +
+                    (selected ? 'text-ink' : 'text-ink-muted')
                   }
                 >
-                  <Icon size={16} className="relative z-10 shrink-0" />
-                  <span className="relative z-10">{module.shortTitle}</span>
-                  {module.id === active.id && (
+                  {selected && (
                     <m.span
+                      aria-hidden="true"
                       layoutId="ai-module-tab"
-                      transition={SPRING_SNAPPY}
-                      className="absolute inset-0 rounded-md border border-accent-emerald/40 bg-accent-emerald/10"
+                      transition={resolved === 'lite' ? { duration: 0 } : SPRING_SNAPPY}
+                      className="absolute inset-0 rounded-lg border border-accent-emerald/30 bg-accent-emerald/10"
                     />
                   )}
+                  <Icon aria-hidden="true" size={17} className="relative shrink-0" />
+                  <span className="relative">{module.shortTitle}</span>
                 </button>
               );
             })}
           </div>
-          <AnimatePresence mode="wait" initial={false}>
-            <m.article
-              key={active.id}
-              id={id + '-panel'}
-              role="tabpanel"
-              aria-labelledby={id + active.id}
-              tabIndex={0}
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.15 }}
-              className="tactical-card tactical-card--static min-w-0 p-5 sm:p-8"
-            >
-              <p className="eyebrow">{active.badge}</p>
-              <h3 className="font-display mt-2 text-3xl font-semibold leading-tight">{active.title}</h3>
-              <p className="mt-3 text-base">{active.tagline}</p>
-              <p className="mt-2 text-sm leading-relaxed text-ink-muted">{active.description}</p>
-              <div className="mt-6 rounded-lg border border-hairline bg-obsidian p-4 sm:p-6">
-                <h4 className="mb-4 flex items-center gap-2 text-sm font-semibold">
-                  <span className="size-2 rounded-full bg-accent-cyan" />
-                  {active.previewData.title}
-                </h4>
-                <ModulePreview data={active.previewData} />
-                <dl className="mt-5 flex flex-wrap gap-x-6 gap-y-2 border-t border-hairline pt-3">
-                  {active.previewData.meta.map((stat) => (
-                    <div key={stat.label}>
-                      <dt className="text-[11px] text-ink-muted">{stat.label}</dt>
-                      <dd className="font-mono-tech text-xs">{stat.value}</dd>
+          <div
+            role="tabpanel"
+            tabIndex={0}
+            id={id + '-panel'}
+            aria-labelledby={id + active.id}
+            className="min-w-0 rounded-xl border border-hairline bg-carbon p-5 sm:p-8 lg:p-10"
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              <m.article
+                key={active.id}
+                initial={resolved === 'lite' ? false : { opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={resolved === 'lite' ? { duration: 0 } : { duration: 0.18 }}
+              >
+                <h3 className="font-display text-2xl font-semibold leading-tight sm:text-3xl">
+                  {active.title}
+                </h3>
+                <p className="mt-3 max-w-[59ch] leading-relaxed text-ink-muted">{active.description}</p>
+                <figure className="my-7 rounded-lg border border-hairline bg-obsidian p-4 sm:p-6">
+                  <figcaption className="mb-5 text-sm font-medium">{active.previewData.title}</figcaption>
+                  <ModulePreview data={active.previewData} />
+                </figure>
+                <dl className="mb-6 grid grid-cols-2 gap-4">
+                  {active.metrics.map((stat) => (
+                    <div className="flex flex-col-reverse" key={stat.label}>
+                      <dt className="mt-1 text-xs text-ink-muted">{stat.label}</dt>
+                      <dd className="font-display text-3xl font-semibold">{stat.value}</dd>
                     </div>
                   ))}
                 </dl>
-              </div>
-              <div className="my-6 grid items-start gap-4 md:grid-cols-[1fr_auto_1fr]">
-                {[
-                  { label: 'Inputs', items: active.inputs },
-                  { label: 'Outputs', items: active.outputs },
-                ].map(({ label, items }, i) => (
-                  <div key={label} className={i ? 'md:col-start-3 md:row-start-1' : ''}>
-                    <h4 className="font-mono-tech mb-2 text-xs uppercase text-ink-muted">{label}</h4>
-                    <ul className="flex flex-wrap gap-1.5">
-                      {items.map((item) => (
-                        <li key={item} className={chip}>
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                    {!i && <ArrowDown className="mt-3 text-accent-cyan md:hidden" size={16} />}
-                  </div>
-                ))}
-                <ArrowRight
-                  className="mt-7 hidden text-accent-cyan md:col-start-2 md:row-start-1 md:block"
-                  size={18}
-                />
-              </div>
-              <dl className="grid grid-cols-2 gap-4 border-y border-hairline py-4 sm:grid-cols-4">
-                {active.metrics.map((stat) => (
-                  <div key={stat.label}>
-                    <dt className="text-xs text-ink-muted">{stat.label}</dt>
-                    <dd className="font-mono-tech mt-1 text-xl">{stat.value}</dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="my-4 text-sm leading-relaxed text-ink-muted">{active.zeroHardwareNote}</p>
-              <button
-                className="inline-flex items-center gap-3 rounded-lg bg-accent-emerald px-4 py-3 text-sm font-semibold text-on-accent hover:bg-accent-emerald-hover"
-                onClick={() => onBookDemo(active.title)}
-              >
-                Request This Module <ArrowUpRight size={16} />
-              </button>
-            </m.article>
-          </AnimatePresence>
+                <button
+                  type="button"
+                  onClick={() => onBookDemo?.(active.title)}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-accent-emerald px-4 text-sm font-semibold text-on-accent"
+                >
+                  Ask us to build this <ArrowUpRight size={16} aria-hidden="true" />
+                </button>
+              </m.article>
+            </AnimatePresence>
+          </div>
         </div>
       </div>
     </section>

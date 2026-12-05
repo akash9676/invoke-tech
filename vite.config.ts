@@ -8,12 +8,24 @@ export default defineConfig({
   build: {
     target: 'es2020',
     cssCodeSplit: true,
+    modulePreload: {
+      polyfill: false,
+    },
     rollupOptions: {
       output: {
-        manualChunks: {
-          react: ['react', 'react-dom'],
-          motion: ['motion', 'motion/react'],
-          icons: ['lucide-react'],
+        manualChunks(id) {
+          const normalized = id.replace(/\\/g, '/');
+          if (!normalized.includes('node_modules')) return undefined;
+          if (normalized.includes('/lucide-react/')) return 'icons';
+          if (
+            normalized.includes('/react-dom/') ||
+            normalized.includes('/react/') ||
+            normalized.includes('/scheduler/')
+          ) {
+            return 'react';
+          }
+          // Deliberately omit motion so src/lib/motionFeatures.ts splits into its own async chunk
+          return undefined;
         },
       },
     },
