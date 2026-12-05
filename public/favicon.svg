@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Invoke Tech</title>
+  <defs>
+    <linearGradient id="itk-fav-signal" x1="20.75" y1="54" x2="56.75" y2="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#00E599"/>
+      <stop offset="1" stop-color="#38BDF8"/>
+    </linearGradient>
+    <radialGradient id="itk-fav-glow" cx="14" cy="58" r="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#00E599" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#00E599" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#07090D"/>
+  <rect width="64" height="64" rx="14" fill="url(#itk-fav-glow)"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" fill="none" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="1.5"/>
+  <g transform="translate(0.5 0)">
+    <path d="M6.25 54H16.25L27.25 10H17.25Z" fill="#00E599"/>
+    <g fill="url(#itk-fav-signal)">
+      <path d="M20.75 54H27.75L31.75 38L23.75 42Z"/>
+      <path d="M30.75 54H37.75L44.25 28L36.25 32Z"/>
+      <path d="M40.75 54H47.75L56.75 18L48.75 22Z"/>
+    </g>
+  </g>
+</svg>
