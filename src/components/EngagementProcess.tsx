@@ -1,12 +1,11 @@
 import { m } from 'motion/react';
 import { ENGAGEMENT_STEPS } from '../data/siteContent';
-import { EASE_OUT_EXPO, VIEWPORT_ONCE } from '../lib/motionPresets';
-import { useMotionMode } from '../lib/perf';
+import { EASE_LUXURY, VIEWPORT_ONCE } from '../lib/motionPresets';
+import { useSmoothMotion } from '../lib/perf';
 import { SpotlightCard } from './SpotlightCard';
 
 export function EngagementProcess() {
-  const { resolved } = useMotionMode();
-  const lite = resolved === 'lite';
+  const { reduced } = useSmoothMotion();
 
   return (
     <section aria-labelledby="process-title" className="cv-auto bg-obsidian text-ink">
@@ -27,10 +26,14 @@ export function EngagementProcess() {
           {ENGAGEMENT_STEPS.map((item, index) => (
             <m.div
               key={item.step}
-              initial={lite ? false : { opacity: 0, y: 18 }}
+              initial={reduced ? false : { opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VIEWPORT_ONCE}
-              transition={{ duration: lite ? 0 : 0.55, delay: lite ? 0 : index * 0.08, ease: EASE_OUT_EXPO }}
+              transition={{
+                duration: reduced ? 0 : 0.54,
+                delay: reduced ? 0 : index * 0.08,
+                ease: EASE_LUXURY,
+              }}
               className="flex min-w-0"
             >
               <SpotlightCard tilt className="w-full bg-carbon p-6 sm:p-8">

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
-import { useMotionMode } from '../lib/perf';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { useSmoothMotion } from '../lib/perf';
 import type { AppRoute } from '../lib/router';
 import { HeroSculpture } from './HeroSculpture';
 
@@ -11,8 +11,8 @@ export interface HeroSectionProps {
 export function HeroSection({ onNavigate }: HeroSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const rafRef = useRef<number | null>(null);
-  const { resolved } = useMotionMode();
-  const smooth = resolved === 'smooth';
+  const { reduced } = useSmoothMotion();
+  const smooth = !reduced;
 
   useEffect(() => {
     return () => {
@@ -40,8 +40,8 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
 
       section.style.setProperty('--hx', `${pctX.toFixed(1)}%`);
       section.style.setProperty('--hy', `${pctY.toFixed(1)}%`);
-      section.style.setProperty('--px', `${(normX * 22).toFixed(1)}px`);
-      section.style.setProperty('--py', `${(normY * 22).toFixed(1)}px`);
+      section.style.setProperty('--px', `${(normX * 20).toFixed(1)}px`);
+      section.style.setProperty('--py', `${(normY * 20).toFixed(1)}px`);
       rafRef.current = null;
     });
   }
@@ -94,11 +94,11 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
             </button>
             <button
               type="button"
-              onClick={() => onNavigate('/', 'services')}
-              className="inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-control)] border border-hairline-strong px-5 text-sm font-semibold text-ink hover:border-accent-gold/50 hover:bg-elevated"
+              onClick={() => onNavigate('/services')}
+              className="btn-outline-luxury"
             >
-              Explore Capabilities
-              <ArrowDown size={15} aria-hidden="true" />
+              Explore Services
+              <ArrowRight size={15} aria-hidden="true" />
             </button>
           </div>
 

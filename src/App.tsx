@@ -1,6 +1,5 @@
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, LazyMotion, MotionConfig, m } from 'motion/react';
-import { AiSuiteExplorer } from './components/AiSuiteExplorer';
 import { ClosingCtaBand } from './components/ClosingCtaBand';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
@@ -9,18 +8,20 @@ import { Navbar } from './components/Navbar';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { ServicePillars } from './components/ServicePillars';
 import { TierShowcase } from './components/TierShowcase';
-import { CLIENT_TIERS } from './data/siteContent';
-import { EASE_OUT_EXPO } from './lib/motionPresets';
-import { useMotionMode } from './lib/perf';
+import { CLIENT_TIERS, type ServicePillar } from './data/siteContent';
+import { EASE_LUXURY } from './lib/motionPresets';
+import { useSmoothMotion } from './lib/perf';
 import { useHashRoute, type AppRoute } from './lib/router';
 
 const loadMotionFeatures = () => import('./lib/motionFeatures').then((mod) => mod.default);
 
+const ServicesPage = lazy(() => import('./pages/ServicesPage'));
 const CompanyPage = lazy(() => import('./pages/CompanyPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 
 const ROUTE_TITLES: Record<AppRoute, string> = {
   '/': 'Invoke Tech — Bespoke Sports AI, Chatbots & Managed IT',
+  '/services': 'Services — Invoke Tech',
   '/about': 'About — Invoke Tech',
   '/contact': 'Contact — Invoke Tech',
 };
@@ -42,7 +43,7 @@ function PageLoader() {
 
 export default function App() {
   const { route, navigate } = useHashRoute();
-  const { resolved } = useMotionMode();
+  const { reduced } = useSmoothMotion();
   const mainRef = useRef<HTMLElement>(null);
   const previousRoute = useRef<AppRoute>(route);
   const [preselectedTopic, setPreselectedTopic] = useState<string | null>(null);
@@ -60,6 +61,13 @@ export default function App() {
     }
     return undefined;
   }, [route]);
+
+  const handleExploreService = useCallback(
+    (serviceId?: ServicePillar['id']) => {
+      navigate('/services', serviceId ? `service-${serviceId}` : undefined);
+    },
+    [navigate]
+  );
 
   const handleSelectTopic = useCallback(
     (topic: string) => {
@@ -81,14 +89,13 @@ export default function App() {
     setPreselectedTopic(null);
   }, []);
 
-  const routeTransition =
-    resolved === 'lite'
-      ? { duration: 0.01 }
-      : { duration: 0.24, ease: EASE_OUT_EXPO };
+  const routeTransition = reduced
+    ? { duration: 0.01 }
+    : { duration: 0.26, ease: EASE_LUXURY };
 
   return (
     <LazyMotion features={loadMotionFeatures} strict>
-      <MotionConfig reducedMotion={resolved === 'lite' ? 'always' : 'user'}>
+      <MotionConfig reducedMotion="user">
         <div className="min-h-screen bg-obsidian text-ink antialiased selection:bg-accent-gold/25 selection:text-ink">
           <a
             href="#main-content"
@@ -96,7 +103,7 @@ export default function App() {
               event.preventDefault();
               mainRef.current?.focus({ preventScroll: true });
               mainRef.current?.scrollIntoView({
-                behavior: resolved === 'lite' ? 'auto' : 'smooth',
+                behavior: reduced ? 'auto' : 'smooth',
               });
             }}
             className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-[var(--radius-control)] focus:bg-cta-bg focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-cta-ink"
@@ -111,30 +118,32 @@ export default function App() {
             <AnimatePresence mode="wait" initial={false}>
               <m.div
                 key={route}
-                initial={resolved === 'lite' ? false : { opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={resolved === 'lite' ? undefined : { opacity: 0 }}
+                initial={reduced ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={reduced ? undefined : { opacity: 0 }}
                 transition={routeTransition}
               >
                 {route === '/' && (
                   <>
                     <HeroSection onNavigate={navigate} />
                     <MarqueeStrip />
-                    <ServicePillars onLearnMore={() => navigate('/about')} />
-                    <AiSuiteExplorer
-                      onRequestBuild={(moduleTitle) =>
-                        handleSelectTopic(moduleTitle ?? 'Custom sports AI project')
-                      }
-                    />
+                    <ServicePillars onExploreService={handleExploreService} />
                     <TierShowcase onSelectTier={handleSelectTier} />
                     <ClosingCtaBand
+                      tone="light"
                       headline="Ready to discuss your next"
                       highlight="season?"
-                      description="Whether you need custom chatbots, sports AI pipelines, or managed matchday IT — start a conversation on our dedicated Contact page."
+                      description="Explore our Services page in detail or start a conversation on our dedicated Contact page."
                       ctaLabel="Go to Contact"
                       onAction={() => navigate('/contact')}
                     />
                   </>
+                )}
+
+                {route === '/services' && (
+                  <Suspense fallback={<PageLoader />}>
+                    <ServicesPage navigate={navigate} onSelectTopic={handleSelectTopic} />
+                  </Suspense>
                 )}
 
                 {route === '/about' && (

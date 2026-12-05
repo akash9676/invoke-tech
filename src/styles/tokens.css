@@ -81,8 +81,8 @@
   --container-max: 1220px;
   --module-gap: clamp(16px, 2vw, 24px);
 
-  /* Curves */
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Weighted luxury easing */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
@@ -209,12 +209,12 @@
   --surface-card: var(--bg-pure);
   --surface-card-hover: #fdfcfb;
   --card-shadow: 0 1px 2px rgba(12, 13, 18, 0.04), 0 12px 32px rgba(12, 13, 18, 0.04);
-  --spotlight-color: rgba(140, 104, 37, 0.09);
-  --spotlight-border: rgba(140, 104, 37, 0.36);
+  --spotlight-color: rgba(127, 93, 30, 0.08);
+  --spotlight-border: rgba(127, 93, 30, 0.36);
 }
 
 .glass-header {
-  background-color: rgba(6, 7, 10, 0.82);
+  background-color: rgba(6, 7, 10, 0.84);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border-subtle);
@@ -226,7 +226,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   Luxury Interactive Motion Classes (Compositor-Only transform & opacity)
+   Silky Luxury Motion Classes (Compositor & Zero-Jump Transitions)
    -------------------------------------------------------------------------- */
 .hero-ambient-glow {
   background-image: radial-gradient(
@@ -243,7 +243,7 @@
   border: 1px solid var(--border-subtle);
   background-color: var(--surface-card);
   box-shadow: var(--card-shadow);
-  transition: transform 280ms var(--ease-out-expo), border-color 280ms var(--ease-out-expo);
+  transition: transform 380ms var(--ease-luxury), border-color 340ms var(--ease-luxury);
 }
 
 .spotlight-card--tilt {
@@ -256,7 +256,7 @@
   border-radius: inherit;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 260ms ease;
+  transition: opacity 320ms ease;
   background: radial-gradient(
     420px circle at var(--mx, 50%) var(--my, 50%),
     var(--spotlight-color),
@@ -273,7 +273,7 @@
   }
 }
 
-/* Luxury Metallic Sheen CTA Button */
+/* Primary & Outline Luxury CTA Buttons */
 .btn-luxury {
   position: relative;
   overflow: hidden;
@@ -289,7 +289,7 @@
   font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: -0.01em;
-  transition: transform 220ms var(--ease-out-expo), background-color 220ms ease;
+  transition: transform 280ms var(--ease-luxury), background-color 260ms ease;
 }
 
 .btn-luxury::after {
@@ -300,7 +300,7 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(212, 177, 106, 0.32),
+    rgba(212, 177, 106, 0.3),
     transparent
   );
   pointer-events: none;
@@ -313,12 +313,56 @@
   }
   .btn-luxury:hover::after {
     transform: translate3d(115%, 0, 0) skewX(-18deg);
-    transition: transform 620ms var(--ease-out-expo);
+    transition: transform 680ms var(--ease-luxury);
   }
 }
 
 .btn-luxury:active {
-  transform: translateY(0) scale(0.985);
+  transform: translateY(0) scale(0.99);
+}
+
+.btn-outline-luxury {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-strong);
+  color: var(--ink-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: border-color 260ms var(--ease-luxury), background-color 260ms ease, color 260ms ease;
+}
+
+@media (hover: hover) {
+  .btn-outline-luxury:hover {
+    border-color: var(--spotlight-border);
+    background-color: var(--surface-card-hover);
+  }
+}
+
+/* Silky CSS Grid Accordion (zero snapping or height-reflow jump) */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 380ms var(--ease-luxury);
+}
+
+.accordion-panel[data-open='true'] {
+  grid-template-rows: 1fr;
+}
+
+.accordion-inner {
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 280ms ease;
+}
+
+.accordion-panel[data-open='true'] .accordion-inner {
+  opacity: 1;
 }
 
 /* Hero line-by-line mask reveal (instant LCP, zero JS blocking) */
@@ -327,7 +371,7 @@
 }
 
 .mask-reveal {
-  animation: mask-slide-up 0.72s var(--ease-out-expo) both;
+  animation: mask-slide-up 0.72s var(--ease-luxury) both;
 }
 
 .mask-reveal--delay-1 {
@@ -345,7 +389,7 @@
 @keyframes mask-slide-up {
   from {
     opacity: 0;
-    transform: translate3d(0, 18px, 0);
+    transform: translate3d(0, 16px, 0);
   }
   to {
     opacity: 1;
@@ -382,7 +426,7 @@
     calc(var(--py, 0px) * var(--depth, 1)),
     0
   );
-  transition: transform 280ms var(--ease-out-expo);
+  transition: transform 320ms var(--ease-luxury);
 }
 
 /* Marquee Ticker */
@@ -394,7 +438,7 @@
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 42s linear infinite;
+  animation: marquee-scroll 46s linear infinite;
 }
 
 .marquee-group {
@@ -420,9 +464,9 @@
   }
 }
 
-/* Brand Logo subtle hover pulse */
+/* Brand Logo subtle hover */
 .brand-logo--animated .brand-logo__bar {
-  transition: transform 240ms var(--ease-out-expo), opacity 240ms ease;
+  transition: transform 280ms var(--ease-luxury), opacity 280ms ease;
 }
 
 @media (hover: hover) {
@@ -440,42 +484,8 @@
 }
 
 /* --------------------------------------------------------------------------
-   Lite / Reduced Motion Kill-Switch
+   OS Reduced-Motion Accessibility Support
    -------------------------------------------------------------------------- */
-html[data-motion='lite'] .glass-header {
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  background-color: rgba(6, 7, 10, 0.98);
-}
-
-html[data-motion='lite'] .mask-reveal,
-html[data-motion='lite'] .orbit-slow,
-html[data-motion='lite'] .orbit-reverse,
-html[data-motion='lite'] .marquee-track,
-html[data-motion='lite'] .spotlight-card,
-html[data-motion='lite'] .spotlight-card__glow,
-html[data-motion='lite'] .parallax-layer,
-html[data-motion='lite'] .btn-luxury::after {
-  animation: none !important;
-  transition: none !important;
-  transform: none !important;
-}
-
-html[data-motion='lite'] .marquee-track {
-  width: 100%;
-  flex-wrap: wrap;
-}
-
-html[data-motion='lite'] .marquee-group {
-  flex-wrap: wrap;
-  gap: 1rem 1.75rem;
-  padding-right: 0;
-}
-
-html[data-motion='lite'] [data-marquee-clone] {
-  display: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .glass-header {
     backdrop-filter: none;
@@ -489,6 +499,8 @@ html[data-motion='lite'] [data-marquee-clone] {
   .spotlight-card,
   .spotlight-card__glow,
   .parallax-layer,
+  .accordion-panel,
+  .accordion-inner,
   .btn-luxury::after {
     animation: none !important;
     transition: none !important;

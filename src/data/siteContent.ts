@@ -18,17 +18,17 @@ export const MARQUEE_ITEMS: string[] = [
   'Multilingual Coverage',
 ];
 
-export type ServicePillarDemo =
-  | { kind: 'channels'; channels: { label: string; resolution: string }[] }
-  | { kind: 'pipeline'; stages: { label: string; detail: string }[] }
-  | { kind: 'surge'; scenarios: { label: string; requests: string; points: number[] }[] };
-
 export interface ServicePillar {
   id: 'ai-chatbots' | 'ai-as-a-service' | 'it-as-a-service';
   title: string;
   description: string;
   metric: KpiStat;
-  demo: ServicePillarDemo;
+  highlights: string[];
+  deepDive: {
+    overview: string;
+    capabilities: string[];
+    integrations: string[];
+  };
 }
 
 export const SERVICE_PILLARS: ServicePillar[] = [
@@ -38,13 +38,17 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     description:
       'Conversational assistants built into your website and messaging channels to automate support, ticket inquiries, and club workflows.',
     metric: { value: '92%', label: 'Routine inquiries resolved' },
-    demo: {
-      kind: 'channels',
-      channels: [
-        { label: 'Website widget', resolution: '94%' },
-        { label: 'Mobile web', resolution: '91%' },
-        { label: 'WhatsApp', resolution: '88%' },
+    highlights: ['Website & WhatsApp', '20+ Languages', 'CRM Synced'],
+    deepDive: {
+      overview:
+        'We engineer domain-trained assistants connected directly to your ticketing, fixture, membership, and hospitality feeds so every inquiry receives an accurate answer around the clock.',
+      capabilities: [
+        '24/7 ticket availability, seating, and hospitality guidance',
+        'Multi-language supporter and media accreditation assistance',
+        'Club registration, academy FAQs, and internal staff ops workflows',
+        'Direct CRM lead capture with graceful handoff to human staff',
       ],
+      integrations: ['Ticketing APIs', 'Club CMS', 'WhatsApp & Web', 'Supporter CRM'],
     },
   },
   {
@@ -53,13 +57,17 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     description:
       'Custom sports AI spanning video analysis, sponsor valuation, match content, scouting intelligence, and commercial forecasting.',
     metric: { value: '6+', label: 'Specialized AI disciplines' },
-    demo: {
-      kind: 'pipeline',
-      stages: [
-        { label: 'Ingest', detail: 'Connect cleanly to the match feeds, archives, and data your team already runs.' },
-        { label: 'Analyze', detail: 'Extract tagged moments, commercial exposure, and structured scouting signals.' },
-        { label: 'Deliver', detail: 'Publish structured briefs directly to coaches, rights teams, and editorial desks.' },
+    highlights: ['Video & Scouting', 'Sponsor Valuation', 'Match Content'],
+    deepDive: {
+      overview:
+        'Modular artificial intelligence services tailored around your existing footage, scouting datasets, and commercial archives — delivered cleanly as workflows your analysts and executives actually use.',
+      capabilities: [
+        'Automated video event tagging, pressing sequences, and clip delivery',
+        'Sponsor logo detection and earned media valuation across broadcasts',
+        'Multilingual match recaps, press notes, and social briefs in minutes',
+        'Natural-language player scouting shortlists and ticketing demand forecasting',
       ],
+      integrations: ['Broadcast & Match Feeds', 'Scouting Databases', 'Editorial CMS', 'BI Dashboards'],
     },
   },
   {
@@ -68,12 +76,17 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     description:
       'Managed cloud infrastructure, security, and API orchestration engineered to stay steady through matchday and ticket-release spikes.',
     metric: { value: '99.99%', label: 'Matchday reliability target' },
-    demo: {
-      kind: 'surge',
-      scenarios: [
-        { label: 'Standard traffic', requests: '4,200', points: [12, 18, 15, 22, 19, 24, 21, 26, 23, 28] },
-        { label: 'Matchday surge', requests: '61,000', points: [12, 16, 24, 36, 58, 84, 74, 67, 58, 52] },
+    highlights: ['Surge Scaling', 'API Orchestration', 'Matchday Security'],
+    deepDive: {
+      overview:
+        'End-to-end cloud engineering, systems integration, and live matchday reliability built specifically for the traffic patterns of ticket drops, transfer deadlines, and live matchdays.',
+      capabilities: [
+        'Auto-scaling cloud hosting tuned for high-concurrency ticket releases',
+        'Unified API middleware connecting CMS, ticketing, merch, and data feeds',
+        'Role-based access governance, SSO, and tenant data isolation',
+        'Proactive observability and dedicated matchday engineering support',
       ],
+      integrations: ['Multi-Region Cloud', 'Single Sign-On', 'Payment & Box Office', 'Data Warehouses'],
     },
   },
 ];
@@ -263,7 +276,7 @@ export const CLIENT_TIERS: ClientTier[] = [
     audience: 'Grassroots & Regional',
     headline: 'Modern digital operations without enterprise overhead.',
     summary:
-      'Designed for ambitious clubs, academies, and community organisations that want reliable automation, coaching clips, and steady IT.',
+      'Designed for ambitious clubs, academies, and community organizations that want reliable automation, coaching clips, and steady IT.',
     engagementModel: 'Focused Build Scope',
     launchTime: '2–3 weeks',
     deliverables: [
@@ -315,7 +328,7 @@ export const COMPANY_PRINCIPLES: CompanyPrinciple[] = [
     id: 'bespoke',
     title: 'Engineered to fit, not forced into templates',
     description:
-      'Every organisation runs a distinct mix of ticketing, CRM, and video workflows. We tailor every build around how your staff already operates.',
+      'Every organization runs a distinct mix of ticketing, CRM, and video workflows. We tailor every build around how your staff already operates.',
   },
   {
     id: 'clarity',
@@ -331,7 +344,7 @@ export const COMPANY_PRINCIPLES: CompanyPrinciple[] = [
   },
   {
     id: 'performance',
-    title: 'Fast for every supporter and device',
+    title: 'Fast for every visitor and device',
     description:
       'From flagship stadiums to fans checking updates on older phones over mobile data, our digital builds remain light, smooth, and resilient.',
   },
@@ -393,7 +406,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'Do we have to replace our existing website or ticketing system?',
     answer:
-      'No. Invoke Tech integrates directly with the website, CMS, CRM, ticketing, and video workflows you already use, minimising disruption to your staff.',
+      'No. Invoke Tech integrates directly with the website, CMS, CRM, ticketing, and video workflows you already use, minimizing disruption to your staff.',
   },
   {
     question: 'Do you only build chatbots, or other sports AI services as well?',

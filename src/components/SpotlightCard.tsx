@@ -1,5 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react';
-import { useMotionMode } from '../lib/perf';
+import { useSmoothMotion } from '../lib/perf';
 
 export interface SpotlightCardProps {
   children: ReactNode;
@@ -8,16 +8,15 @@ export interface SpotlightCardProps {
 }
 
 /**
- * Pointer-tracking specular highlight & subtle 3D tilt wrapper.
+ * Pointer-tracking specular highlight & gentle 3D tilt wrapper.
  * Updates CSS custom properties directly on the DOM node inside a single rAF
- * so mouse movement triggers zero React re-renders and disables cleanly on
- * touch screens or lite/reduced-motion mode.
+ * so mouse movement triggers zero React re-renders.
  */
 export function SpotlightCard({ children, className = '', tilt = false }: SpotlightCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const rafRef = useRef<number | null>(null);
-  const { resolved } = useMotionMode();
-  const interactive = resolved === 'smooth';
+  const { reduced } = useSmoothMotion();
+  const interactive = !reduced;
 
   useEffect(() => {
     return () => {
@@ -45,8 +44,8 @@ export function SpotlightCard({ children, className = '', tilt = false }: Spotli
       if (tilt) {
         const nx = (x / rect.width - 0.5) * 2;
         const ny = (y / rect.height - 0.5) * 2;
-        node.style.setProperty('--rx', `${(nx * 2.4).toFixed(2)}deg`);
-        node.style.setProperty('--ry', `${(-ny * 2.4).toFixed(2)}deg`);
+        node.style.setProperty('--rx', `${(nx * 1.4).toFixed(2)}deg`);
+        node.style.setProperty('--ry', `${(-ny * 1.4).toFixed(2)}deg`);
       }
       rafRef.current = null;
     });

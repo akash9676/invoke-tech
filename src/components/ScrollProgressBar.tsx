@@ -1,16 +1,16 @@
 import { m, useScroll, useSpring } from 'motion/react';
-import { useMotionMode } from '../lib/perf';
+import { useSmoothMotion } from '../lib/perf';
 
 export function ScrollProgressBar() {
-  const { resolved } = useMotionMode();
+  const { reduced } = useSmoothMotion();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 240,
-    damping: 32,
+    stiffness: 160,
+    damping: 30,
     restDelta: 0.001,
   });
 
-  if (resolved === 'lite') return null;
+  if (reduced) return null;
 
   return (
     <m.div

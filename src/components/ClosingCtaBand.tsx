@@ -1,10 +1,11 @@
 import { ArrowUpRight } from 'lucide-react';
 import { m } from 'motion/react';
-import { EASE_OUT_EXPO, VIEWPORT_ONCE } from '../lib/motionPresets';
-import { useMotionMode } from '../lib/perf';
+import { EASE_LUXURY, VIEWPORT_ONCE } from '../lib/motionPresets';
+import { useSmoothMotion } from '../lib/perf';
 import { BrandLogo } from './BrandLogo';
 
 export interface ClosingCtaBandProps {
+  tone?: 'dark' | 'light';
   eyebrow?: string;
   headline: string;
   highlight: string;
@@ -14,6 +15,7 @@ export interface ClosingCtaBandProps {
 }
 
 export function ClosingCtaBand({
+  tone = 'dark',
   eyebrow = 'Start a project',
   headline,
   highlight,
@@ -21,25 +23,29 @@ export function ClosingCtaBand({
   ctaLabel = 'Contact Us',
   onAction,
 }: ClosingCtaBandProps) {
-  const { resolved } = useMotionMode();
-  const lite = resolved === 'lite';
+  const { reduced } = useSmoothMotion();
+  const isLight = tone === 'light';
 
   return (
-    <section className="cv-auto border-t border-hairline bg-obsidian text-ink">
+    <section
+      className={`cv-auto border-t border-hairline ${
+        isLight ? 'light-editorial-band' : 'bg-obsidian text-ink'
+      }`}
+    >
       <div className="mx-auto max-w-[var(--container-max)] px-[var(--gutter)] py-[var(--section-y)]">
         <m.div
-          initial={lite ? false : { opacity: 0, y: 18 }}
+          initial={reduced ? false : { opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={VIEWPORT_ONCE}
-          transition={{ duration: lite ? 0 : 0.6, ease: EASE_OUT_EXPO }}
+          transition={{ duration: reduced ? 0 : 0.56, ease: EASE_LUXURY }}
           className="grid items-end gap-8 lg:grid-cols-[1.3fr_0.7fr]"
         >
           <div>
             <div className="mb-5 flex items-center gap-3">
-              <BrandLogo variant="mark" size="sm" />
+              <BrandLogo variant="mark" theme={isLight ? 'light' : 'dark'} size="sm" />
               <span className="eyebrow">{eyebrow}</span>
             </div>
-            <h2 className="font-display max-w-[18ch] text-[length:var(--text-display-lg)] leading-[1.04] font-semibold">
+            <h2 className="font-display max-w-[18ch] text-[length:var(--text-display-lg)] font-semibold leading-[1.04]">
               {headline}{' '}
               <span className="font-serif-editorial text-accent-text">{highlight}</span>
             </h2>

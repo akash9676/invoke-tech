@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 
-export type AppRoute = '/' | '/about' | '/contact';
+export type AppRoute = '/' | '/services' | '/about' | '/contact';
 
 const listeners = new Set<() => void>();
 let cancelPendingScroll: (() => void) | undefined;
@@ -12,6 +12,9 @@ function parseRoute(hash: string): AppRoute | undefined {
 
   const segment = hash.slice(2).split(/[/?#]/, 1)[0];
   switch (segment) {
+    case 'services':
+    case 'solutions':
+      return '/services';
     case 'about':
     case 'company':
       return '/about';
@@ -96,8 +99,8 @@ function navigate(path: AppRoute, sectionId?: string) {
     const section = document.getElementById(targetId);
     if (!section || section === outgoingSection) return false;
 
-    const lite = document.documentElement.dataset.motion === 'lite';
-    section.scrollIntoView({ behavior: lite ? 'instant' : 'smooth', block: 'start' });
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    section.scrollIntoView({ behavior: prefersReduced ? 'instant' : 'smooth', block: 'start' });
     cleanup();
     return true;
   }

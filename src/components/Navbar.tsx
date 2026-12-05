@@ -1,8 +1,8 @@
 import { useId, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
-import { m, AnimatePresence } from 'motion/react';
-import { SPRING_SNAPPY, SPRING_SOFT } from '../lib/motionPresets';
-import { useMotionMode } from '../lib/perf';
+import { AnimatePresence, m } from 'motion/react';
+import { EASE_LUXURY, SPRING_SMOOTH } from '../lib/motionPresets';
+import { useSmoothMotion } from '../lib/perf';
 import type { AppRoute } from '../lib/router';
 import { BrandLogo } from './BrandLogo';
 
@@ -13,17 +13,17 @@ export interface NavbarProps {
 
 const NAV_ITEMS: readonly { label: string; path: AppRoute }[] = [
   { label: 'Home', path: '/' },
+  { label: 'Services', path: '/services' },
   { label: 'About', path: '/about' },
 ];
 
 export function Navbar({ route, navigate }: NavbarProps) {
-  const { resolved } = useMotionMode();
+  const { reduced } = useSmoothMotion();
   const [menuOpen, setMenuOpen] = useState(false);
   const drawerId = useId();
   const drawerRef = useRef<HTMLDialogElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const contactButton = useRef<HTMLButtonElement>(null);
-  const lite = resolved === 'lite';
 
   useLayoutEffect(() => {
     const drawer = drawerRef.current;
@@ -68,18 +68,18 @@ export function Navbar({ route, navigate }: NavbarProps) {
               key={path}
               href={`#${path}`}
               aria-current={route === path ? 'page' : undefined}
-              className={`relative isolate flex min-h-10 items-center rounded-full px-4 text-sm font-medium text-ink-muted hover:text-ink aria-[current=page]:text-ink ${lite && route === path ? 'border border-accent-gold/30 bg-elevated' : ''}`}
+              className={`relative isolate flex min-h-10 items-center rounded-full px-4 text-sm font-medium text-ink-muted transition-colors hover:text-ink aria-[current=page]:text-ink ${reduced && route === path ? 'border border-accent-gold/30 bg-elevated' : ''}`}
               onClick={(event) => {
                 if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
                 event.preventDefault();
                 navigate(path);
               }}
             >
-              {route === path && !lite && (
+              {route === path && !reduced && (
                 <m.span
                   aria-hidden="true"
                   layoutId="nav-active-pill"
-                  transition={SPRING_SNAPPY}
+                  transition={SPRING_SMOOTH}
                   className="pointer-events-none absolute inset-0 -z-10 rounded-full border border-accent-gold/30 bg-elevated"
                 />
               )}
@@ -120,12 +120,12 @@ export function Navbar({ route, navigate }: NavbarProps) {
         onCancel={(event) => {
           event.preventDefault();
           setMenuOpen(false);
-          if (lite) finishClosing();
+          if (reduced) finishClosing();
         }}
         onClick={(event) => {
           if (event.target === event.currentTarget) {
             setMenuOpen(false);
-            if (lite) finishClosing();
+            if (reduced) finishClosing();
           }
         }}
         className="fixed inset-x-0 top-16 m-0 max-h-[calc(100dvh-4rem)] w-full max-w-none overflow-y-auto border-0 bg-transparent p-0 text-ink backdrop:bg-transparent md:hidden"
@@ -133,10 +133,10 @@ export function Navbar({ route, navigate }: NavbarProps) {
         <AnimatePresence onExitComplete={finishClosing}>
           {menuOpen && (
             <m.div
-              initial={lite ? false : { opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={lite ? undefined : { opacity: 0, y: -6 }}
-              transition={lite ? { duration: 0 } : SPRING_SOFT}
+              initial={reduced ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={reduced ? undefined : { opacity: 0 }}
+              transition={reduced ? { duration: 0 } : { duration: 0.24, ease: EASE_LUXURY }}
               className="border-b border-hairline bg-carbon px-[var(--gutter)] py-4"
             >
               <nav className="grid gap-1" aria-label="Mobile navigation">
@@ -151,7 +151,7 @@ export function Navbar({ route, navigate }: NavbarProps) {
                       event.preventDefault();
                       setMenuOpen(false);
                       navigate(path);
-                      if (lite) finishClosing();
+                      if (reduced) finishClosing();
                     }}
                   >
                     {label}
@@ -165,7 +165,7 @@ export function Navbar({ route, navigate }: NavbarProps) {
                 onClick={() => {
                   setMenuOpen(false);
                   navigate('/contact');
-                  if (lite) finishClosing();
+                  if (reduced) finishClosing();
                 }}
               >
                 Contact Us

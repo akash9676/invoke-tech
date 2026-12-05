@@ -11,8 +11,8 @@ import {
 } from 'lucide-react';
 import { AnimatePresence, m } from 'motion/react';
 import { AI_CATALOG_MODULES, type AiPreviewData } from '../data/siteContent';
-import { EASE_OUT_EXPO, SPRING_SNAPPY } from '../lib/motionPresets';
-import { useMotionMode } from '../lib/perf';
+import { EASE_LUXURY, SPRING_SMOOTH } from '../lib/motionPresets';
+import { useSmoothMotion } from '../lib/perf';
 import { SpotlightCard } from './SpotlightCard';
 
 export interface AiSuiteExplorerProps {
@@ -48,7 +48,7 @@ function PreviewControls({
           aria-pressed={i === index}
           onClick={() => select(i)}
           className={
-            'min-h-9 rounded-md border px-3 text-xs font-medium ' +
+            'min-h-9 rounded-md border px-3 text-xs font-medium transition-colors ' +
             (index === i
               ? 'border-accent-gold bg-accent-gold/10 text-accent-text'
               : 'border-hairline-strong text-ink-muted hover:text-ink')
@@ -188,7 +188,7 @@ function ModulePreview({ data }: { data: AiPreviewData }) {
                 aria-pressed={index === i}
                 onClick={() => select(i)}
                 className={
-                  'flex w-full items-center justify-between gap-4 rounded-lg border px-3.5 py-2.5 text-left text-sm ' +
+                  'flex w-full items-center justify-between gap-4 rounded-lg border px-3.5 py-2.5 text-left text-sm transition-colors ' +
                   (i === index
                     ? 'border-accent-gold/60 bg-accent-gold/10 text-ink'
                     : 'border-hairline bg-carbon/50 text-ink-muted hover:text-ink')
@@ -246,8 +246,7 @@ function ModulePreview({ data }: { data: AiPreviewData }) {
 
 export function AiSuiteExplorer({ onRequestBuild }: AiSuiteExplorerProps) {
   const [index, setIndex] = useState(0);
-  const { resolved } = useMotionMode();
-  const lite = resolved === 'lite';
+  const { reduced } = useSmoothMotion();
   const id = useId();
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const activeModule = AI_CATALOG_MODULES[index];
@@ -280,7 +279,7 @@ export function AiSuiteExplorer({ onRequestBuild }: AiSuiteExplorerProps) {
   return (
     <section id="ai-suite" aria-labelledby="ai-suite-title" className="cv-auto bg-obsidian text-ink">
       <div className="mx-auto max-w-[var(--container-max)] px-[var(--gutter)] py-[var(--section-y)]">
-        <p className="eyebrow mb-3">Tailored capabilities</p>
+        <p className="eyebrow mb-3">AI capability explorer</p>
         <h2
           id="ai-suite-title"
           className="font-display max-w-[22ch] text-[length:var(--text-display-lg)] font-semibold leading-[1.04]"
@@ -289,7 +288,7 @@ export function AiSuiteExplorer({ onRequestBuild }: AiSuiteExplorerProps) {
           <span className="font-serif-editorial text-accent-text">built around your goals.</span>
         </h2>
         <p className="mt-3 max-w-[58ch] leading-relaxed text-ink-muted">
-          Every module integrates seamlessly with your existing websites, match footage, and commercial workflows.
+          Explore the AI modules we integrate directly with your existing websites, match footage, and commercial workflows.
         </p>
 
         <div className="mt-10 grid items-start gap-[var(--module-gap)] lg:grid-cols-[0.38fr_0.62fr]">
@@ -312,14 +311,14 @@ export function AiSuiteExplorer({ onRequestBuild }: AiSuiteExplorerProps) {
                   onKeyDown={(event) => handleKeyDown(event, i)}
                   onClick={() => setIndex(i)}
                   className={
-                    'relative isolate flex min-h-12 items-center gap-3.5 rounded-[var(--radius-control)] px-4 py-3 text-left text-sm font-medium ' +
+                    'relative isolate flex min-h-12 items-center gap-3.5 rounded-[var(--radius-control)] px-4 py-3 text-left text-sm font-medium transition-colors ' +
                     (active
                       ? 'text-ink'
                       : 'text-ink-muted hover:text-ink')
                   }
                 >
                   {active && (
-                    lite ? (
+                    reduced ? (
                       <span
                         aria-hidden="true"
                         className="pointer-events-none absolute inset-0 -z-10 rounded-[var(--radius-control)] border border-accent-gold/35 bg-elevated"
@@ -328,7 +327,7 @@ export function AiSuiteExplorer({ onRequestBuild }: AiSuiteExplorerProps) {
                       <m.span
                         aria-hidden="true"
                         layoutId="ai-module-tab"
-                        transition={SPRING_SNAPPY}
+                        transition={SPRING_SMOOTH}
                         className="pointer-events-none absolute inset-0 -z-10 rounded-[var(--radius-control)] border border-accent-gold/35 bg-elevated"
                       />
                     )
@@ -344,7 +343,7 @@ export function AiSuiteExplorer({ onRequestBuild }: AiSuiteExplorerProps) {
             })}
           </div>
 
-          <SpotlightCard className="bg-carbon p-6 sm:p-8 lg:p-10">
+          <SpotlightCard className="min-h-[460px] bg-carbon p-6 sm:p-8 lg:p-10">
             <div
               role="tabpanel"
               tabIndex={0}
@@ -354,10 +353,10 @@ export function AiSuiteExplorer({ onRequestBuild }: AiSuiteExplorerProps) {
               <AnimatePresence mode="wait">
                 <m.div
                   key={activeModule.id}
-                  initial={lite ? false : { opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={lite ? undefined : { opacity: 0 }}
-                  transition={lite ? { duration: 0 } : { duration: 0.2, ease: EASE_OUT_EXPO }}
+                  initial={reduced ? false : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={reduced ? undefined : { opacity: 0 }}
+                  transition={reduced ? { duration: 0 } : { duration: 0.24, ease: EASE_LUXURY }}
                 >
                   <p className="eyebrow">{activeModule.integrationNote}</p>
                   <h3 className="font-display mt-3 text-[length:var(--text-display-md)] font-semibold leading-tight text-ink">
@@ -367,7 +366,7 @@ export function AiSuiteExplorer({ onRequestBuild }: AiSuiteExplorerProps) {
                     {activeModule.description}
                   </p>
 
-                  <div className="my-7 rounded-xl border border-hairline bg-obsidian/70 p-5 sm:p-6">
+                  <div className="my-7 flex min-h-[220px] flex-col justify-center rounded-xl border border-hairline bg-obsidian/70 p-5 sm:p-6">
                     <ModulePreview key={activeModule.id} data={activeModule.previewData} />
                   </div>
 

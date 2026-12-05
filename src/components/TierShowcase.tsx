@@ -2,8 +2,8 @@ import { useId, useRef, useState, type KeyboardEvent } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { AnimatePresence, m } from 'motion/react';
 import { CLIENT_TIERS, type ClientTierId } from '../data/siteContent';
-import { EASE_OUT_EXPO, SPRING_SNAPPY } from '../lib/motionPresets';
-import { useMotionMode } from '../lib/perf';
+import { EASE_LUXURY, SPRING_SMOOTH } from '../lib/motionPresets';
+import { useSmoothMotion } from '../lib/perf';
 import { SpotlightCard } from './SpotlightCard';
 
 export interface TierShowcaseProps {
@@ -14,8 +14,7 @@ export function TierShowcase({ onSelectTier }: TierShowcaseProps) {
   const [index, setIndex] = useState(0);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const id = useId();
-  const { resolved } = useMotionMode();
-  const lite = resolved === 'lite';
+  const { reduced } = useSmoothMotion();
   const tier = CLIENT_TIERS[index];
 
   function navigateTabs(event: KeyboardEvent<HTMLButtonElement>, current: number) {
@@ -44,7 +43,7 @@ export function TierShowcase({ onSelectTier }: TierShowcaseProps) {
   }
 
   return (
-    <section id="tiers" aria-labelledby="tiers-title" className="light-editorial-band cv-auto">
+    <section id="tiers" aria-labelledby="tiers-title" className="cv-auto bg-obsidian text-ink">
       <div className="mx-auto max-w-[var(--container-max)] px-[var(--gutter)] py-[var(--section-y)]">
         <p className="eyebrow mb-3">Partner tiers</p>
         <h2
@@ -57,7 +56,7 @@ export function TierShowcase({ onSelectTier }: TierShowcaseProps) {
 
         <div
           role="tablist"
-          aria-label="Organisation level"
+          aria-label="Organization level"
           className="mt-9 grid gap-3 sm:grid-cols-3"
         >
           {CLIENT_TIERS.map((item, i) => {
@@ -77,29 +76,29 @@ export function TierShowcase({ onSelectTier }: TierShowcaseProps) {
                 onKeyDown={(event) => navigateTabs(event, i)}
                 onClick={() => setIndex(i)}
                 className={
-                  'relative isolate min-h-14 rounded-xl border px-5 py-4 text-left ' +
+                  'relative isolate min-h-14 rounded-xl border px-5 py-4 text-left transition-colors ' +
                   (active
-                    ? 'border-ink-deep text-pure'
-                    : 'border-hairline-strong bg-pure text-ink hover:border-accent-gold-deep')
+                    ? 'border-accent-gold/45 text-ink'
+                    : 'border-hairline bg-carbon/60 text-ink-muted hover:border-hairline-strong hover:text-ink')
                 }
               >
                 {active && (
-                  lite ? (
+                  reduced ? (
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 -z-10 rounded-xl bg-ink-deep"
+                      className="pointer-events-none absolute inset-0 -z-10 rounded-xl bg-elevated"
                     />
                   ) : (
                     <m.span
                       aria-hidden="true"
                       layoutId="tier-tab"
-                      transition={SPRING_SNAPPY}
-                      className="pointer-events-none absolute inset-0 -z-10 rounded-xl bg-ink-deep"
+                      transition={SPRING_SMOOTH}
+                      className="pointer-events-none absolute inset-0 -z-10 rounded-xl bg-elevated"
                     />
                   )
                 )}
                 <span className="block text-base font-semibold">{item.label}</span>
-                <span className={'mt-1 block text-xs ' + (active ? 'text-accent-gold' : 'text-ink-muted')}>
+                <span className={'mt-1 block text-xs ' + (active ? 'text-accent-text' : 'text-ink-muted')}>
                   {item.engagementModel} · {item.launchTime}
                 </span>
               </button>
@@ -107,20 +106,21 @@ export function TierShowcase({ onSelectTier }: TierShowcaseProps) {
           })}
         </div>
 
-        <SpotlightCard className="mt-5 p-6 sm:p-8 lg:p-10">
+        <SpotlightCard className="mt-5 bg-carbon p-6 sm:p-8 lg:p-10">
           <div
             role="tabpanel"
             tabIndex={0}
             id={id + '-panel'}
             aria-labelledby={id + tier.id}
+            className="min-h-[260px]"
           >
             <AnimatePresence mode="wait">
               <m.div
                 key={tier.id}
-                initial={lite ? false : { opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={lite ? undefined : { opacity: 0 }}
-                transition={lite ? { duration: 0 } : { duration: 0.2, ease: EASE_OUT_EXPO }}
+                initial={reduced ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={reduced ? undefined : { opacity: 0 }}
+                transition={reduced ? { duration: 0 } : { duration: 0.24, ease: EASE_LUXURY }}
                 className="grid gap-8 lg:grid-cols-[0.88fr_1.12fr]"
               >
                 <div>

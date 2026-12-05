@@ -1,7 +1,8 @@
 import { useCallback, useRef, useState, type FormEvent } from 'react';
 import { ArrowUpRight, Check, CheckCircle2 } from 'lucide-react';
 import { AnimatePresence, m } from 'motion/react';
-import { useMotionMode } from '../lib/perf';
+import { EASE_LUXURY } from '../lib/motionPresets';
+import { useSmoothMotion } from '../lib/perf';
 import { BrandLogo } from './BrandLogo';
 import { SpotlightCard } from './SpotlightCard';
 
@@ -13,7 +14,7 @@ export interface ContactSectionProps {
 const FIELDS = [
   { name: 'name', label: 'Full name', type: 'text', autoComplete: 'name' },
   { name: 'email', label: 'Work email', type: 'email', autoComplete: 'email' },
-  { name: 'organisation', label: 'Club, agency, or league', type: 'text', autoComplete: 'organization' },
+  { name: 'organization', label: 'Club, agency, or league', type: 'text', autoComplete: 'organization' },
 ] as const;
 
 const QUICK_PICKS = ['Chatbots', 'Sports AI', 'Managed IT', 'Full Partnership'] as const;
@@ -22,15 +23,14 @@ const controlClass =
   'mt-2 min-h-11 w-full rounded-[var(--radius-control)] border border-input-border bg-obsidian px-3.5 py-2 text-base text-ink placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text';
 
 export function ContactSection({ preselectedTopic, onClearPrefill }: ContactSectionProps) {
-  const { resolved } = useMotionMode();
-  const lite = resolved === 'lite';
+  const { reduced } = useSmoothMotion();
   const restoreFocus = useRef(false);
   const [notes, setNotes] = useState(preselectedTopic ?? '');
   const [previousTopic, setPreviousTopic] = useState(preselectedTopic);
   const [receipt, setReceipt] = useState<{
     name: string;
     email: string;
-    organisation: string;
+    organization: string;
     project: string;
   } | null>(null);
 
@@ -68,7 +68,7 @@ export function ContactSection({ preselectedTopic, onClearPrefill }: ContactSect
     setReceipt({
       name: read('name'),
       email: read('email'),
-      organisation: read('organisation'),
+      organization: read('organization'),
       project: read('project'),
     });
   }
@@ -107,10 +107,10 @@ export function ContactSection({ preselectedTopic, onClearPrefill }: ContactSect
             {receipt ? (
               <m.div
                 key="receipt"
-                initial={lite ? false : { opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={lite ? undefined : { opacity: 0 }}
-                transition={lite ? { duration: 0 } : { duration: 0.22 }}
+                initial={reduced ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={reduced ? undefined : { opacity: 0 }}
+                transition={reduced ? { duration: 0 } : { duration: 0.24, ease: EASE_LUXURY }}
                 className="py-4"
               >
                 <div className="flex items-center gap-3 text-accent-text">
@@ -121,7 +121,7 @@ export function ContactSection({ preselectedTopic, onClearPrefill }: ContactSect
                 </div>
                 <p className="mt-3 text-sm leading-relaxed text-ink-muted">
                   Thank you, {receipt.name || 'there'}. A summary of your inquiry for{' '}
-                  <strong className="font-medium text-ink">{receipt.organisation || 'your organisation'}</strong>{' '}
+                  <strong className="font-medium text-ink">{receipt.organization || 'your organization'}</strong>{' '}
                   is shown below.
                 </p>
 
@@ -142,7 +142,7 @@ export function ContactSection({ preselectedTopic, onClearPrefill }: ContactSect
                     restoreFocus.current = true;
                     setReceipt(null);
                   }}
-                  className="mt-6 inline-flex min-h-11 items-center rounded-[var(--radius-control)] border border-hairline-strong px-4 text-sm font-semibold text-ink hover:border-accent-gold/50"
+                  className="btn-outline-luxury mt-6"
                 >
                   Send another inquiry
                 </button>
@@ -151,10 +151,10 @@ export function ContactSection({ preselectedTopic, onClearPrefill }: ContactSect
               <m.form
                 key="form"
                 onSubmit={handleSubmit}
-                initial={lite ? false : { opacity: 0 }}
+                initial={reduced ? false : { opacity: 0 }}
                 animate={{ opacity: 1 }}
-                exit={lite ? undefined : { opacity: 0 }}
-                transition={lite ? { duration: 0 } : { duration: 0.2 }}
+                exit={reduced ? undefined : { opacity: 0 }}
+                transition={reduced ? { duration: 0 } : { duration: 0.24, ease: EASE_LUXURY }}
                 className="space-y-5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -208,7 +208,7 @@ export function ContactSection({ preselectedTopic, onClearPrefill }: ContactSect
                             )
                           }
                           className={
-                            'min-h-9 rounded-full border px-3.5 text-xs font-medium ' +
+                            'min-h-9 rounded-full border px-3.5 text-xs font-medium transition-colors ' +
                             (active
                               ? 'border-accent-gold bg-accent-gold/15 text-accent-text'
                               : 'border-hairline-strong text-ink-muted hover:text-ink')

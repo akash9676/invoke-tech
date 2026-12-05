@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { ArrowDown, Braces, Cable, Globe2, Minus, Plus, ShieldCheck, Sparkles, Users } from 'lucide-react';
-import { AnimatePresence, m } from 'motion/react';
+import { m } from 'motion/react';
 import { ClosingCtaBand } from '../components/ClosingCtaBand';
 import { EngagementProcess } from '../components/EngagementProcess';
 import { SpotlightCard } from '../components/SpotlightCard';
 import { COMPANY_PRINCIPLES, FAQ_ITEMS } from '../data/siteContent';
-import { EASE_OUT_EXPO, VIEWPORT_ONCE } from '../lib/motionPresets';
-import { useMotionMode } from '../lib/perf';
+import { EASE_LUXURY, VIEWPORT_ONCE } from '../lib/motionPresets';
+import { useSmoothMotion } from '../lib/perf';
 import type { AppRoute } from '../lib/router';
 
 export interface CompanyPageProps {
@@ -16,8 +16,7 @@ export interface CompanyPageProps {
 const principleIcons = [Cable, Braces, Users, Sparkles, ShieldCheck, Globe2];
 
 export function CompanyPage({ navigate }: CompanyPageProps) {
-  const { resolved } = useMotionMode();
-  const lite = resolved === 'lite';
+  const { reduced } = useSmoothMotion();
   const [openQuestion, setOpenQuestion] = useState<number | null>(0);
 
   return (
@@ -35,7 +34,7 @@ export function CompanyPage({ navigate }: CompanyPageProps) {
           <button
             type="button"
             onClick={() => navigate('/about', 'principles')}
-            className="mt-7 inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-control)] border border-hairline-strong px-5 text-sm font-semibold text-ink hover:border-accent-gold/50 hover:bg-elevated"
+            className="btn-outline-luxury mt-7"
           >
             Our principles
             <ArrowDown size={15} aria-hidden="true" />
@@ -60,10 +59,14 @@ export function CompanyPage({ navigate }: CompanyPageProps) {
               return (
                 <m.div
                   key={principle.id}
-                  initial={lite ? false : { opacity: 0, y: 16 }}
+                  initial={reduced ? false : { opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={VIEWPORT_ONCE}
-                  transition={{ duration: lite ? 0 : 0.5, delay: lite ? 0 : i * 0.05, ease: EASE_OUT_EXPO }}
+                  transition={{
+                    duration: reduced ? 0 : 0.5,
+                    delay: reduced ? 0 : i * 0.05,
+                    ease: EASE_LUXURY,
+                  }}
                   className="flex min-w-0"
                 >
                   <SpotlightCard tilt className="w-full p-6 sm:p-7">
@@ -98,49 +101,47 @@ export function CompanyPage({ navigate }: CompanyPageProps) {
           </div>
 
           <div className="divide-y divide-[var(--border-subtle)] border-y border-hairline">
-            {FAQ_ITEMS.map((item, i) => (
-              <div key={item.question}>
-                <h3>
-                  <button
-                    type="button"
-                    aria-expanded={openQuestion === i}
-                    aria-controls={'faq-answer-' + i}
-                    onClick={() => setOpenQuestion(openQuestion === i ? null : i)}
-                    className="flex w-full items-center justify-between gap-4 py-5 text-left font-semibold text-ink"
+            {FAQ_ITEMS.map((item, i) => {
+              const open = openQuestion === i;
+              return (
+                <div key={item.question}>
+                  <h3>
+                    <button
+                      type="button"
+                      aria-expanded={open}
+                      aria-controls={'faq-answer-' + i}
+                      onClick={() => setOpenQuestion(open ? null : i)}
+                      className="flex w-full items-center justify-between gap-4 py-5 text-left font-semibold text-ink transition-colors hover:text-accent-text"
+                    >
+                      <span>{item.question}</span>
+                      {open ? (
+                        <Minus className="shrink-0 text-accent-text" size={17} aria-hidden="true" />
+                      ) : (
+                        <Plus className="shrink-0 text-ink-muted" size={17} aria-hidden="true" />
+                      )}
+                    </button>
+                  </h3>
+                  <div
+                    id={'faq-answer-' + i}
+                    data-open={open ? 'true' : 'false'}
+                    className="accordion-panel"
                   >
-                    <span>{item.question}</span>
-                    {openQuestion === i ? (
-                      <Minus className="shrink-0 text-accent-text" size={17} aria-hidden="true" />
-                    ) : (
-                      <Plus className="shrink-0 text-ink-muted" size={17} aria-hidden="true" />
-                    )}
-                  </button>
-                </h3>
-                <div id={'faq-answer-' + i}>
-                  <AnimatePresence initial={false}>
-                    {openQuestion === i && (
-                      <m.p
-                        initial={lite ? false : { opacity: 0, y: -4 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={lite ? undefined : { opacity: 0, y: -4 }}
-                        transition={lite ? { duration: 0 } : { duration: 0.18, ease: EASE_OUT_EXPO }}
-                        className="text-sm leading-relaxed text-ink-muted"
-                      >
-                        <span className="block pb-5">{item.answer}</span>
-                      </m.p>
-                    )}
-                  </AnimatePresence>
+                    <div className="accordion-inner">
+                      <p className="pb-5 text-sm leading-relaxed text-ink-muted">{item.answer}</p>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
 
       <ClosingCtaBand
+        tone="dark"
         headline="Have a project in"
         highlight="mind?"
-        description="Speak directly with our engineering team about building custom chatbots, AI tools, or matchday IT for your organisation."
+        description="Speak directly with our engineering team about building custom chatbots, AI tools, or matchday IT for your organization."
         ctaLabel="Contact Us"
         onAction={() => navigate('/contact')}
       />
