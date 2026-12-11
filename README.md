@@ -1,36 +1,25 @@
 # Invoke Tech
 
-Bespoke **Chatbots**, **Sports AI Services**, and **Managed Matchday IT** tailored for grassroots clubs, sports agencies, and premier leagues.
+Invoke Tech builds chatbots, sports AI tools, and managed IT for organizations in every sport, with a focus on tennis, pickleball, and other racket sports.
 
-- **Live Website (GitHub Pages):** https://akash9676.github.io/invoke-tech/
-- **Repository:** https://github.com/akash9676/invoke-tech
+[Live website](https://akash9676.github.io/invoke-tech/) · [Design guide](docs/design-system.md)
 
 ## Pages
 
-- **Home (`#/`):** Pointer-reactive Hero (`HeroSculpture`), Services Overview (`Chatbots`, `AI as a Service`, `IT as a Service`), Partner Tiers (`Clubs & Academies`, `Sports Agencies`, `Leagues & Federations`), and closing CTA.
-- **Services (`#/services`):** Full architectural breakdown of each service discipline plus the interactive 6-module Sports AI Capability Explorer.
-- **About (`#/about`):** Engineering principles, 3-step delivery model (`How We Work Together`), and FAQ.
-- **Contact (`#/contact`):** Dedicated consultation and custom project inquiry page.
+- **Home** (`#/`) features the sports gallery, service categories, and organization selector.
+- **Services** (`#/services`) covers chatbots, sports AI, and managed IT, with six interactive AI examples.
+- **About** (`#/about`) explains the team's approach, delivery process, and FAQs.
+- **Contact** (`#/contact`) creates a downloadable project brief in the browser. The static site has no submission endpoint and sends no personal details.
 
-## Brand Identity
+## Development
 
-Custom geometric SVG assets in Champagne Gold & Brushed Platinum are stored in `public/` and rendered via [`src/components/BrandLogo.tsx`](src/components/BrandLogo.tsx):
-
-- [`public/favicon.svg`](public/favicon.svg)
-- [`public/logo-mark.svg`](public/logo-mark.svg)
-- [`public/logo-lockup.svg`](public/logo-lockup.svg)
-
-## Architecture & Performance
-
-- **Framework:** React 19 + TypeScript + Vite 6 + Tailwind CSS v4
-- **Animation:** [`motion`](https://motion.dev/) (`LazyMotion` strict mode with async `motionFeatures` chunk, `m.*` compositor-only animations, scroll progress bar, `AnimatePresence`, and `<MotionConfig reducedMotion="user">`) plus rAF-throttled CSS custom-property pointer spotlights & micro-3D tilt (`SpotlightCard`, `HeroSculpture`) and zero-jump CSS Grid accordions.
-
-## Local Development & Deployment
+The site uses React 19, TypeScript, Vite 6, Tailwind CSS 4, and Motion. Use Node 22 and pnpm 12 to match the deployment workflow.
 
 ```powershell
-pnpm install
+pnpm install --frozen-lockfile
 pnpm dev
 pnpm run build
+pnpm preview
 ```
 
-Every push to `main` triggers [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) to build and deploy `dist/` directly to GitHub Pages.
+Every push to `main` triggers the [GitHub Pages workflow](.github/workflows/deploy.yml) to build and deploy `dist/`. Hash routes and relative asset paths keep the site usable at the repository subpath.

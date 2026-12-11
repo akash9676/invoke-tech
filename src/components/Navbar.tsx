@@ -1,7 +1,7 @@
 import { useId, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { AnimatePresence, m } from 'motion/react';
-import { EASE_LUXURY, SPRING_SMOOTH } from '../lib/motionPresets';
+import { EASE_LUXURY } from '../lib/motionPresets';
 import { useSmoothMotion } from '../lib/perf';
 import type { AppRoute } from '../lib/router';
 import { BrandLogo } from './BrandLogo';
@@ -11,9 +11,10 @@ export interface NavbarProps {
   navigate: (path: AppRoute, sectionId?: string) => void;
 }
 
-const NAV_ITEMS: readonly { label: string; path: AppRoute }[] = [
+const NAV_ITEMS: readonly { label: string; path: AppRoute; section?: string }[] = [
   { label: 'Home', path: '/' },
   { label: 'Services', path: '/services' },
+  { label: 'Who we serve', path: '/', section: 'tiers' },
   { label: 'About', path: '/about' },
 ];
 
@@ -48,7 +49,7 @@ export function Navbar({ route, navigate }: NavbarProps) {
 
   return (
     <header className="glass-header sticky top-0 z-50">
-      <div className="mx-auto flex min-h-16 max-w-[var(--container-max)] items-center justify-between gap-2 px-[var(--gutter)] md:grid md:grid-cols-[1fr_auto_1fr] md:gap-4">
+      <div className="mx-auto flex min-h-16 md:min-h-20 max-w-[var(--container-max)] items-center justify-between gap-2 px-[var(--gutter)] md:grid md:grid-cols-[1fr_auto_1fr] md:gap-4">
         <a
           href="#/"
           aria-label="Invoke Tech home"
@@ -63,26 +64,18 @@ export function Navbar({ route, navigate }: NavbarProps) {
         </a>
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="Main navigation">
-          {NAV_ITEMS.map(({ path, label }) => (
+          {NAV_ITEMS.map(({ path, label, section }) => (
             <a
-              key={path}
-              href={`#${path}`}
-              aria-current={route === path ? 'page' : undefined}
-              className={`relative isolate flex min-h-10 items-center rounded-full px-4 text-sm font-medium text-ink-muted transition-colors hover:text-ink aria-[current=page]:text-ink ${reduced && route === path ? 'border border-accent-gold/30 bg-elevated' : ''}`}
+              key={label}
+              href={section ? `#/?section=${section}` : `#${path}`}
+              aria-current={!section && route === path ? 'page' : undefined}
+              className="nav-link"
               onClick={(event) => {
                 if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
                 event.preventDefault();
-                navigate(path);
+                navigate(path, section);
               }}
             >
-              {route === path && !reduced && (
-                <m.span
-                  aria-hidden="true"
-                  layoutId="nav-active-pill"
-                  transition={SPRING_SMOOTH}
-                  className="pointer-events-none absolute inset-0 -z-10 rounded-full border border-accent-gold/30 bg-elevated"
-                />
-              )}
               {label}
             </a>
           ))}
@@ -93,16 +86,16 @@ export function Navbar({ route, navigate }: NavbarProps) {
             ref={contactButton}
             type="button"
             aria-current={route === '/contact' ? 'page' : undefined}
-            className="btn-luxury hidden min-h-10 md:inline-flex"
+            className="btn-primary nav-contact"
             onClick={() => navigate('/contact')}
           >
-            Contact Us
-            <ArrowUpRight size={15} aria-hidden="true" />
+            Get in touch
+            <ArrowUpRight size={18} aria-hidden="true" />
           </button>
           <button
             ref={menuButton}
             type="button"
-            className="grid size-11 shrink-0 place-items-center rounded-[var(--radius-control)] border border-hairline text-ink hover:border-accent-gold/40 md:hidden"
+            className="grid size-11 shrink-0 place-items-center rounded-[var(--radius-control)] border border-hairline text-ink hover:border-accent-lime/40 md:hidden"
             aria-controls={drawerId}
             aria-expanded={menuOpen}
             aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
@@ -140,17 +133,17 @@ export function Navbar({ route, navigate }: NavbarProps) {
               className="border-b border-hairline bg-carbon px-[var(--gutter)] py-4"
             >
               <nav className="grid gap-1" aria-label="Mobile navigation">
-                {NAV_ITEMS.map(({ path, label }) => (
+                {NAV_ITEMS.map(({ path, label, section }) => (
                   <a
-                    key={path}
-                    href={`#${path}`}
-                    aria-current={route === path ? 'page' : undefined}
+                    key={label}
+                    href={section ? `#/?section=${section}` : `#${path}`}
+                    aria-current={!section && route === path ? 'page' : undefined}
                     className="flex min-h-11 items-center rounded-[var(--radius-control)] px-3 text-base font-medium text-ink-muted hover:bg-elevated hover:text-ink aria-[current=page]:bg-elevated aria-[current=page]:text-accent-text"
                     onClick={(event) => {
                       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
                       event.preventDefault();
                       setMenuOpen(false);
-                      navigate(path);
+                      navigate(path, section);
                       if (reduced) finishClosing();
                     }}
                   >
@@ -161,14 +154,14 @@ export function Navbar({ route, navigate }: NavbarProps) {
 
               <button
                 type="button"
-                className="btn-luxury mt-3 w-full"
+                className="btn-primary mt-3 w-full"
                 onClick={() => {
                   setMenuOpen(false);
                   navigate('/contact');
                   if (reduced) finishClosing();
                 }}
               >
-                Contact Us
+                Get in touch
                 <ArrowUpRight size={15} aria-hidden="true" />
               </button>
             </m.div>

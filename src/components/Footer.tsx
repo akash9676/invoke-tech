@@ -21,7 +21,7 @@ export function Footer({ route, navigate }: FooterProps) {
           <div>
             <BrandLogo variant="lockup" size="sm" />
             <p className="mt-4 max-w-[42ch] text-sm leading-relaxed text-ink-muted">
-              Bespoke chatbots, sports AI services, and managed IT engineered for clubs, sports agencies, and leagues.
+              Custom chatbots, sports AI, and managed IT for clubs, agencies, and leagues.
             </p>
           </div>
 
@@ -50,7 +50,7 @@ export function Footer({ route, navigate }: FooterProps) {
           <div>
             <p className="eyebrow mb-3">Focus</p>
             <p className="max-w-[30ch] text-sm leading-relaxed text-ink-muted">
-              Tailored software built to complement the ticketing, media, and matchday tools you already trust.
+              Specialists in tennis, pickleball, and other racket sports. Serving all sports.
             </p>
           </div>
         </div>

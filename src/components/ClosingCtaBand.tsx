@@ -2,7 +2,6 @@ import { ArrowUpRight } from 'lucide-react';
 import { m } from 'motion/react';
 import { EASE_LUXURY, VIEWPORT_ONCE } from '../lib/motionPresets';
 import { useSmoothMotion } from '../lib/perf';
-import { BrandLogo } from './BrandLogo';
 
 export interface ClosingCtaBandProps {
   tone?: 'dark' | 'light';
@@ -41,20 +40,17 @@ export function ClosingCtaBand({
           className="grid items-end gap-8 lg:grid-cols-[1.3fr_0.7fr]"
         >
           <div>
-            <div className="mb-5 flex items-center gap-3">
-              <BrandLogo variant="mark" theme={isLight ? 'light' : 'dark'} size="sm" />
-              <span className="eyebrow">{eyebrow}</span>
-            </div>
+            <p className="eyebrow mb-5">{eyebrow}</p>
             <h2 className="font-display max-w-[18ch] text-[length:var(--text-display-lg)] font-semibold leading-[1.04]">
               {headline}{' '}
-              <span className="font-serif-editorial text-accent-text">{highlight}</span>
+              <span className="text-accent-text">{highlight}</span>
             </h2>
             <p className="mt-4 max-w-[52ch] text-base leading-relaxed text-ink-muted">
               {description}
             </p>
           </div>
           <div className="flex lg:justify-end">
-            <button type="button" onClick={onAction} className="btn-luxury">
+            <button type="button" onClick={onAction} className="btn-primary">
               {ctaLabel}
               <ArrowUpRight size={16} aria-hidden="true" />
             </button>

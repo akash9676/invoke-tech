@@ -50,7 +50,7 @@ function PreviewControls({
           className={
             'min-h-9 rounded-md border px-3 text-xs font-medium transition-colors ' +
             (index === i
-              ? 'border-accent-gold bg-accent-gold/10 text-accent-text'
+              ? 'border-accent-lime bg-accent-lime/10 text-accent-text'
               : 'border-hairline-strong text-ink-muted hover:text-ink')
           }
         >
@@ -77,7 +77,7 @@ function ModulePreview({ data }: { data: AiPreviewData }) {
                   'max-w-[90%] rounded-lg border px-4 py-3 text-sm ' +
                   (line.role === 'user'
                     ? 'justify-self-end border-hairline-strong bg-carbon text-ink'
-                    : 'border-accent-gold/30 bg-accent-gold/5 text-ink')
+                    : 'border-accent-lime/30 bg-accent-lime/5 text-ink')
                 }
               >
                 <span className="font-mono-tech mb-1 block text-[11px] uppercase text-ink-muted">
@@ -110,7 +110,7 @@ function ModulePreview({ data }: { data: AiPreviewData }) {
             index={index}
             select={select}
           />
-          <div aria-live="polite" className="mt-5 border-l-2 border-accent-gold pl-4">
+          <div aria-live="polite" className="mt-5 border-l-2 border-accent-lime pl-4">
             <p className="text-xs font-medium tracking-wide text-accent-text uppercase">{event.type}</p>
             <p className="font-display my-1 text-xl font-semibold text-ink">{event.label}</p>
             <p className="font-mono-tech text-sm text-ink-muted">Δ xG {event.xgDelta}</p>
@@ -140,7 +140,7 @@ function ModulePreview({ data }: { data: AiPreviewData }) {
                     style={{ width: item.value + '%' }}
                     className={
                       'block h-full rounded-full ' +
-                      (i === index ? 'bg-accent-gold' : 'bg-accent-platinum/70')
+                      (i === index ? 'bg-accent-lime' : 'bg-accent-silver/70')
                     }
                   />
                 </span>
@@ -190,7 +190,7 @@ function ModulePreview({ data }: { data: AiPreviewData }) {
                 className={
                   'flex w-full items-center justify-between gap-4 rounded-lg border px-3.5 py-2.5 text-left text-sm transition-colors ' +
                   (i === index
-                    ? 'border-accent-gold/60 bg-accent-gold/10 text-ink'
+                    ? 'border-accent-lime/60 bg-accent-lime/10 text-ink'
                     : 'border-hairline bg-carbon/50 text-ink-muted hover:text-ink')
                 }
               >
@@ -285,7 +285,7 @@ export function AiSuiteExplorer({ onRequestBuild }: AiSuiteExplorerProps) {
           className="font-display max-w-[22ch] text-[length:var(--text-display-lg)] font-semibold leading-[1.04]"
         >
           Custom sports AI,{' '}
-          <span className="font-serif-editorial text-accent-text">built around your goals.</span>
+          <span className="text-accent-text">built around your goals.</span>
         </h2>
         <p className="mt-3 max-w-[58ch] leading-relaxed text-ink-muted">
           Explore the AI modules we integrate directly with your existing websites, match footage, and commercial workflows.
@@ -321,14 +321,14 @@ export function AiSuiteExplorer({ onRequestBuild }: AiSuiteExplorerProps) {
                     reduced ? (
                       <span
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 -z-10 rounded-[var(--radius-control)] border border-accent-gold/35 bg-elevated"
+                        className="pointer-events-none absolute inset-0 -z-10 rounded-[var(--radius-control)] border border-accent-lime/35 bg-elevated"
                       />
                     ) : (
                       <m.span
                         aria-hidden="true"
                         layoutId="ai-module-tab"
                         transition={SPRING_SMOOTH}
-                        className="pointer-events-none absolute inset-0 -z-10 rounded-[var(--radius-control)] border border-accent-gold/35 bg-elevated"
+                        className="pointer-events-none absolute inset-0 -z-10 rounded-[var(--radius-control)] border border-accent-lime/35 bg-elevated"
                       />
                     )
                   )}
@@ -366,7 +366,7 @@ export function AiSuiteExplorer({ onRequestBuild }: AiSuiteExplorerProps) {
                     {activeModule.description}
                   </p>
 
-                  <div className="my-7 flex min-h-[220px] flex-col justify-center rounded-xl border border-hairline bg-obsidian/70 p-5 sm:p-6">
+                  <div className="my-7 flex min-h-[220px] flex-col justify-center rounded-[var(--radius-card)] border border-hairline bg-obsidian/70 p-5 sm:p-6">
                     <ModulePreview key={activeModule.id} data={activeModule.previewData} />
                   </div>
 
@@ -385,7 +385,7 @@ export function AiSuiteExplorer({ onRequestBuild }: AiSuiteExplorerProps) {
                     <button
                       type="button"
                       onClick={() => onRequestBuild(activeModule.title)}
-                      className="btn-luxury mt-7"
+                      className="btn-primary mt-7"
                     >
                       Ask us to build this
                       <ArrowUpRight size={15} aria-hidden="true" />

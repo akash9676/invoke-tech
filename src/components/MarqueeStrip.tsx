@@ -1,33 +1,26 @@
+import { useState } from 'react';
+import { Pause, Play } from 'lucide-react';
 import { MARQUEE_ITEMS } from '../data/siteContent';
 
-function MarqueeGroup({ clone = false }: { clone?: boolean }) {
-  return (
-    <div
-      className="marquee-group"
-      data-marquee-clone={clone ? '' : undefined}
-      aria-hidden={clone || undefined}
-    >
-      {MARQUEE_ITEMS.map((item) => (
-        <span key={item} className="inline-flex items-center gap-5 whitespace-nowrap">
-          <span className="text-xs font-medium tracking-wider text-ink-muted uppercase">{item}</span>
-          <span className="size-1 rounded-full bg-accent-gold/70" aria-hidden="true" />
-        </span>
-      ))}
-    </div>
-  );
-}
-
 export function MarqueeStrip() {
+  const [paused, setPaused] = useState(false);
+
   return (
-    <div className="border-y border-hairline bg-carbon">
-      <div className="marquee py-4">
-        <div className="marquee-track">
-          <MarqueeGroup />
-          <MarqueeGroup clone />
-        </div>
+    <div className="marquee">
+      <div className="marquee-track" style={{ animationPlayState: paused ? 'paused' : undefined }}>
+        {[0, 1].map((copy) => (
+          <div className="marquee-group" key={copy} aria-hidden={copy === 1}>
+            {MARQUEE_ITEMS.map((item) => <span key={item}>{item}</span>)}
+          </div>
+        ))}
       </div>
+      <button
+        type="button"
+        onClick={() => setPaused(!paused)}
+        aria-label={paused ? 'Play ticker' : 'Pause ticker'}
+      >
+        {paused ? <Play size={16} /> : <Pause size={16} />}
+      </button>
     </div>
   );
 }
-
-export default MarqueeStrip;

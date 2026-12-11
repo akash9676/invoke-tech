@@ -16,7 +16,7 @@ export function EngagementProcess() {
           className="font-display max-w-[20ch] text-[length:var(--text-display-lg)] font-semibold leading-[1.04]"
         >
           How we work{' '}
-          <span className="font-serif-editorial text-accent-text">together.</span>
+          <span className="text-accent-text">together.</span>
         </h2>
         <p className="mt-4 max-w-[56ch] leading-relaxed text-ink-muted">
           A straightforward consultancy process from initial scoping to live matchday support.

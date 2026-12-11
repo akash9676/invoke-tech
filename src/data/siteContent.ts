@@ -4,18 +4,16 @@ export interface KpiStat {
 }
 
 export const MARQUEE_ITEMS: string[] = [
-  'Clubs & Academies',
-  'Sports Agencies & Rights Holders',
-  'Leagues & Federations',
-  'Chatbots',
+  'AI Chatbots',
+  'Court Booking',
+  'Video Analysis',
   'Sponsor Valuation',
   'Match Content',
-  'Scouting Plans',
-  'Video Analysis',
+  'Managed IT',
+  'Scouting',
   'Dynamic Ticketing',
-  'Managed Matchday IT',
-  'CRM & API Integration',
-  'Multilingual Coverage',
+  'Player Registration',
+  'API Integration',
 ];
 
 export interface ServicePillar {
@@ -23,7 +21,6 @@ export interface ServicePillar {
   title: string;
   description: string;
   metric: KpiStat;
-  highlights: string[];
   deepDive: {
     overview: string;
     capabilities: string[];
@@ -36,14 +33,13 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     id: 'ai-chatbots',
     title: 'Chatbots',
     description:
-      'Conversational assistants built into your website and messaging channels to automate support, ticket inquiries, and club workflows.',
+      'Answer questions about court availability, lessons, memberships, and tickets on your website or WhatsApp.',
     metric: { value: '92%', label: 'Routine inquiries resolved' },
-    highlights: ['Website & WhatsApp', '20+ Languages', 'CRM Synced'],
-    deepDive: {
+      deepDive: {
       overview:
-        'We engineer domain-trained assistants connected directly to your ticketing, fixture, membership, and hospitality feeds so every inquiry receives an accurate answer around the clock.',
+        'Connect a chatbot to your booking, ticketing, and membership systems so players and fans can check schedules and availability around the clock.',
       capabilities: [
-        '24/7 ticket availability, seating, and hospitality guidance',
+        '24/7 court availability, class schedules, and ticket information',
         'Multi-language supporter and media accreditation assistance',
         'Club registration, academy FAQs, and internal staff ops workflows',
         'Direct CRM lead capture with graceful handoff to human staff',
@@ -55,14 +51,13 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     id: 'ai-as-a-service',
     title: 'AI as a Service',
     description:
-      'Custom sports AI spanning video analysis, sponsor valuation, match content, scouting intelligence, and commercial forecasting.',
+      'Tag rallies in match footage, find key moments for coaches, and measure sponsor exposure across broadcasts.',
     metric: { value: '6+', label: 'Specialized AI disciplines' },
-    highlights: ['Video & Scouting', 'Sponsor Valuation', 'Match Content'],
-    deepDive: {
+      deepDive: {
       overview:
-        'Modular artificial intelligence services tailored around your existing footage, scouting datasets, and commercial archives — delivered cleanly as workflows your analysts and executives actually use.',
+        'Coaches can review every break point in a tennis match. Commercial teams can track how long a sponsor appears on screen. We build each tool around your footage and data.',
       capabilities: [
-        'Automated video event tagging, pressing sequences, and clip delivery',
+        'Video tagging for serves, rallies, set pieces, and other key moments',
         'Sponsor logo detection and earned media valuation across broadcasts',
         'Multilingual match recaps, press notes, and social briefs in minutes',
         'Natural-language player scouting shortlists and ticketing demand forecasting',
@@ -74,14 +69,13 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     id: 'it-as-a-service',
     title: 'IT as a Service',
     description:
-      'Managed cloud infrastructure, security, and API orchestration engineered to stay steady through matchday and ticket-release spikes.',
+      'Keep booking systems, ticket sales, and matchday sites running smoothly when demand peaks.',
     metric: { value: '99.99%', label: 'Matchday reliability target' },
-    highlights: ['Surge Scaling', 'API Orchestration', 'Matchday Security'],
-    deepDive: {
+      deepDive: {
       overview:
-        'End-to-end cloud engineering, systems integration, and live matchday reliability built specifically for the traffic patterns of ticket drops, transfer deadlines, and live matchdays.',
+        'We connect your booking, payment, and content systems and monitor them during busy periods like registration deadlines and live matches.',
       capabilities: [
-        'Auto-scaling cloud hosting tuned for high-concurrency ticket releases',
+        'Cloud hosting that scales for tournament sign-ups and ticket releases',
         'Unified API middleware connecting CMS, ticketing, merch, and data feeds',
         'Role-based access governance, SSO, and tenant data isolation',
         'Proactive observability and dedicated matchday engineering support',
@@ -138,10 +132,10 @@ export const AI_CATALOG_MODULES: AiCatalogModule[] = [
       kind: 'chat',
       title: 'Conversation workflow',
       lines: [
-        { role: 'user', text: 'Are executive lounge passes available for Saturday?' },
-        { role: 'assistant', text: 'Yes — four seats remain in East Lounge Row B at £185 each.' },
-        { role: 'user', text: 'Can I reserve two and transfer digital passes?' },
-        { role: 'assistant', text: 'Reserved for 12 minutes. Digital pass links issue upon checkout.' },
+        { role: 'user', text: 'Can I book a pickleball court on Saturday morning?' },
+        { role: 'assistant', text: 'Court 3 is free at 9 and 11. Both slots are 60 minutes.' },
+        { role: 'user', text: 'Can I take the 9 am slot and rent two paddles?' },
+        { role: 'assistant', text: 'I’ve held Court 3 for 10 minutes and added two paddles. Confirm your booking at checkout.' },
       ],
     },
   },
@@ -150,7 +144,7 @@ export const AI_CATALOG_MODULES: AiCatalogModule[] = [
     title: 'Video & Tactical Analysis',
     shortTitle: 'Video Analysis',
     description:
-      'Automated tagging of key phases, pressing triggers, set pieces, and shot sequences directly from broadcast or touchline match footage.',
+      'Find serves, rallies, and shot sequences in court footage, or track pressing and set pieces in a football match.',
     integrationNote: 'Compatible with existing MP4 archives and live stream feeds.',
     metrics: [
       { value: '12 min', label: 'Post-match turnaround' },
@@ -274,13 +268,13 @@ export const CLIENT_TIERS: ClientTier[] = [
     id: 'grassroots',
     label: 'Clubs & Academies',
     audience: 'Grassroots & Regional',
-    headline: 'Modern digital operations without enterprise overhead.',
+    headline: 'More time on the court or field.',
     summary:
-      'Designed for ambitious clubs, academies, and community organizations that want reliable automation, coaching clips, and steady IT.',
+      'Tennis and pickleball clubs can connect court schedules, registrations, and coaching footage. We adapt the same tools for teams and academies in any sport.',
     engagementModel: 'Focused Build Scope',
     launchTime: '2–3 weeks',
     deliverables: [
-      { category: 'Chatbots', detail: 'Website & messaging assistant for fixtures, registration, and supporter FAQs.' },
+      { category: 'Chatbots', detail: 'Website and messaging assistant for court bookings, fixtures, and registration.' },
       { category: 'AI Services', detail: 'Automated match clip tagging and concise post-match editorial recaps.' },
       { category: 'Managed IT', detail: 'Reliable cloud hosting, backups, and matchday traffic protection.' },
     ],
@@ -326,13 +320,13 @@ export interface CompanyPrinciple {
 export const COMPANY_PRINCIPLES: CompanyPrinciple[] = [
   {
     id: 'bespoke',
-    title: 'Engineered to fit, not forced into templates',
+    title: 'Built around your workflow',
     description:
       'Every organization runs a distinct mix of ticketing, CRM, and video workflows. We tailor every build around how your staff already operates.',
   },
   {
     id: 'clarity',
-    title: 'Clear deliverables without black-box hype',
+    title: 'Clear goals and ownership',
     description:
       'Every chatbot, AI pipeline, and cloud architecture comes with transparent documentation, ownership clarity, and measurable service targets.',
   },
@@ -404,6 +398,11 @@ export interface FaqItem {
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
+    question: 'Do you only work with racket sports?',
+    answer:
+      'We specialize in racket sports, especially tennis and pickleball. We also build chatbots, AI tools, and managed IT for clubs, agencies, and leagues in every sport.',
+  },
+  {
     question: 'Do we have to replace our existing website or ticketing system?',
     answer:
       'No. Invoke Tech integrates directly with the website, CMS, CRM, ticketing, and video workflows you already use, minimizing disruption to your staff.',
@@ -421,6 +420,6 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'How do we get started on a custom build?',
     answer:
-      'Visit our Contact page and tell us briefly about your club, agency, or league and what you want to build. We reply within one business day with practical next steps.',
+      'Use the Contact page to prepare a project brief. Include your sport, current tools, and goals, then download the file to share with our team.',
   },
 ];

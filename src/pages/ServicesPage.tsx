@@ -24,15 +24,15 @@ export function ServicesPage({ navigate, onSelectTopic }: ServicesPageProps) {
 
   return (
     <>
-      <header className="bg-obsidian text-ink">
+      <header className="page-intro services-intro">
         <div className="mx-auto max-w-[var(--container-max)] px-[var(--gutter)] py-[var(--section-y)]">
           <p className="eyebrow mb-4">Services &amp; Capabilities</p>
           <h1 className="font-display max-w-[19ch] text-[length:min(var(--text-display-xl),11vw)] font-semibold leading-[1.02]">
             Custom chatbots, sports AI &amp;{' '}
-            <span className="font-serif-editorial text-accent-text">managed IT.</span>
+            <span className="text-accent-text">managed IT.</span>
           </h1>
           <p className="mt-5 max-w-[58ch] text-base leading-relaxed text-ink-muted sm:text-lg">
-            Every engagement is architected around your club, sports agency, or league systems — from conversational assistants to match analysis and resilient matchday cloud infrastructure.
+            From court bookings at a pickleball club to ticket releases for a major league, we build on the systems your team already uses.
           </p>
 
           <div className="mt-7 flex flex-wrap gap-3">
@@ -41,7 +41,7 @@ export function ServicesPage({ navigate, onSelectTopic }: ServicesPageProps) {
                 key={pillar.id}
                 type="button"
                 onClick={() => navigate('/services', `service-${pillar.id}`)}
-                className="btn-outline-luxury"
+                className="btn-outline"
               >
                 {pillar.title}
                 <ArrowDown size={14} aria-hidden="true" />
@@ -53,13 +53,13 @@ export function ServicesPage({ navigate, onSelectTopic }: ServicesPageProps) {
 
       <section aria-labelledby="service-blueprints-title" className="light-editorial-band cv-auto">
         <div className="mx-auto max-w-[var(--container-max)] px-[var(--gutter)] py-[var(--section-y)]">
-          <p className="eyebrow mb-3">Service architecture</p>
+          <p className="eyebrow mb-3">Our services</p>
           <h2
             id="service-blueprints-title"
             className="font-display mb-10 max-w-[20ch] text-[length:var(--text-display-lg)] font-semibold leading-[1.04]"
           >
-            Built around your{' '}
-            <span className="font-serif-editorial text-accent-text">matchday stack.</span>
+            Tools for your{' '}
+            <span className="text-accent-text">team.</span>
           </h2>
 
           <div className="grid gap-6">
@@ -98,7 +98,7 @@ export function ServicesPage({ navigate, onSelectTopic }: ServicesPageProps) {
                         <button
                           type="button"
                           onClick={() => onSelectTopic(pillar.title)}
-                          className="btn-luxury mt-7"
+                          className="btn-primary mt-7"
                         >
                           Discuss {pillar.title}
                           <ArrowUpRight size={15} aria-hidden="true" />

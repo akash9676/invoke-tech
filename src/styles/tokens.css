@@ -1,88 +1,45 @@
-/* ==========================================================================
-   Invoke Tech: Luxury Obsidian & Champagne Gold Design Tokens
-   Imported by src/index.css after `@import "tailwindcss";`
-   ========================================================================== */
-
 :root {
   color-scheme: dark;
-
-  /* Luxury dark architectural canvas */
-  --bg-obsidian: #06070a;
-  --bg-carbon: #0c0e14;
-  --bg-elevated: #12151e;
-  --bg-elevated-hover: #181c27;
-
-  /* Warm editorial stone light bands */
-  --bg-light: #f5f3ee;
-  --bg-pure: #ffffff;
-  --ink-deep: #0c0d12;
-  --ink-slate: #525560;
-
-  /* Semantic ink (re-scoped cleanly inside .light-editorial-band) */
-  --ink-primary: #f4f3ef;
-  --ink-muted: #9a9ca8;
-  --ink-subtle: #787c8a;
-
-  /* Precious accents: Champagne Gold & Brushed Platinum */
-  --accent-gold: #d4b16a;
-  --accent-gold-hover: #e5c785;
-  --accent-gold-deep: #7f5d1e; /* >= 5.4:1 contrast on #F5F3EE & #FFFFFF */
-  --accent-platinum: #cbd2e0;
-  --accent-text: var(--accent-gold);
-
-  /* Luxury primary CTA surfaces */
-  --cta-bg: #f4f3ef;
-  --cta-ink: #06070a;
-  --cta-hover-bg: #ffffff;
-
-  /* Architectural hairlines & accessible input borders */
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.24);
-  --input-border: rgba(255, 255, 255, 0.36);
-
-  /* Surfaces */
+  --bg-obsidian: #080808;
+  --bg-carbon: #111210;
+  --bg-elevated: #191a18;
+  --bg-elevated-hover: #232520;
+  --bg-light: #f4f5f1;
+  --bg-pure: #fff;
+  --ink-deep: #10110e;
+  --ink-slate: #51554e;
+  --ink-primary: #fff;
+  --ink-muted: #b7bab3;
+  --ink-subtle: #92958f;
+  --accent-lime: #c1fa38;
+  --accent-lime-hover: #d3ff72;
+  --accent-lime-deep: #476407;
+  --accent-silver: #cbd1c4;
+  --accent-text: var(--accent-lime);
+  --cta-bg: var(--accent-lime);
+  --cta-ink: var(--ink-deep);
+  --cta-hover-bg: var(--accent-lime-hover);
+  --border-subtle: rgb(255 255 255 / .14);
+  --border-strong: rgb(255 255 255 / .4);
+  --input-border: rgb(255 255 255 / .38);
   --surface-panel: var(--bg-carbon);
   --surface-card: var(--bg-elevated);
-  --surface-card-hover: var(--bg-elevated-hover);
-  --card-shadow: none;
-  --spotlight-color: rgba(212, 177, 106, 0.14);
-  --spotlight-border: rgba(212, 177, 106, 0.42);
-
-  /* Typography */
-  --font-family-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-family-ui: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-family-serif: 'Instrument Serif', Georgia, Cambria, 'Times New Roman', serif;
-  --font-family-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-
-  /* Type scale */
-  --text-display-xl: clamp(2.5rem, 1.5rem + 4.2vw, 4.75rem);
-  --text-display-lg: clamp(2rem, 1.35rem + 2.6vw, 3.375rem);
-  --text-display-md: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
-  --text-display-sm: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
-  --text-body-lg: 1.125rem;
-  --text-body: 1rem;
-  --text-body-sm: 0.875rem;
-  --text-eyebrow: 0.6875rem;
-
-  --tracking-display: -0.03em;
-  --tracking-tight: -0.015em;
-  --tracking-eyebrow: 0.16em;
-
-  /* Precision radii */
-  --radius-chip: 4px;
-  --radius-control: 8px;
-  --radius-card: 14px;
-  --radius-panel: 20px;
-  --radius-pill: 999px;
-
-  /* Generous breathing room */
-  --section-y: clamp(76px, 8.8vw, 128px);
-  --gutter: clamp(18px, 4vw, 36px);
-  --container-max: 1220px;
-  --module-gap: clamp(16px, 2vw, 24px);
-
-  /* Weighted luxury easing */
-  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --spotlight-color: rgb(193 250 56 / .06);
+  --spotlight-border: rgb(193 250 56 / .55);
+  --font-family-display: Anton, Impact, sans-serif;
+  --font-family-ui: 'Inter Variable', Arial, sans-serif;
+  --font-family-mono: ui-monospace, Consolas, monospace;
+  --text-display-xl: clamp(3rem, 6vw, 6.5rem);
+  --text-display-lg: clamp(2.5rem, 4.7vw, 5rem);
+  --text-display-md: clamp(1.5rem, 2.15vw, 2.25rem);
+  --radius-control: 6px;
+  --radius-card: 8px;
+  --radius-panel: 10px;
+  --section-y: clamp(54px, 6vw, 108px);
+  --gutter: clamp(20px, 6vw, 96px);
+  --container-max: 1600px;
+  --module-gap: clamp(16px, 1.5vw, 24px);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
@@ -98,10 +55,10 @@
   --color-ink-slate: var(--ink-slate);
   --color-surface-panel: var(--surface-panel);
   --color-surface-card: var(--surface-card);
-  --color-accent-gold: var(--accent-gold);
-  --color-accent-gold-hover: var(--accent-gold-hover);
-  --color-accent-gold-deep: var(--accent-gold-deep);
-  --color-accent-platinum: var(--accent-platinum);
+  --color-accent-lime: var(--accent-lime);
+  --color-accent-lime-hover: var(--accent-lime-hover);
+  --color-accent-lime-deep: var(--accent-lime-deep);
+  --color-accent-silver: var(--accent-silver);
   --color-accent-text: var(--accent-text);
   --color-cta-bg: var(--cta-bg);
   --color-cta-ink: var(--cta-ink);
@@ -110,9 +67,8 @@
   --color-hairline-strong: var(--border-strong);
   --color-input-border: var(--input-border);
 
-  --font-display: var(--font-family-display);
+  --font-display: var(--font-family-ui);
   --font-sans: var(--font-family-ui);
-  --font-serif-editorial: var(--font-family-serif);
   --font-mono: var(--font-family-mono);
 }
 
@@ -138,8 +94,9 @@
 
   :target,
   section[id],
+  [id^='service-'],
   [id^='faq-answer'] {
-    scroll-margin-top: 5rem;
+    scroll-margin-top: 5.5rem;
   }
 
   :focus-visible {
@@ -154,19 +111,17 @@
   }
 }
 
-/* --------------------------------------------------------------------------
-   Typography Helpers
-   -------------------------------------------------------------------------- */
 .font-display {
-  font-family: var(--font-family-display);
-  letter-spacing: var(--tracking-display);
+  letter-spacing: -.035em;
 }
 
-.font-serif-editorial {
-  font-family: var(--font-family-serif);
-  font-style: italic;
+.headline, h1.font-display, h2.font-display {
+  font-family: var(--font-family-display);
   font-weight: 400;
-  letter-spacing: -0.01em;
+  letter-spacing: -.01em;
+  text-transform: uppercase;
+  line-height: 1.08;
+  text-wrap: balance;
 }
 
 .font-mono-tech {
@@ -174,67 +129,126 @@
   font-variant-numeric: tabular-nums;
 }
 
-.tabular {
-  font-variant-numeric: tabular-nums;
-}
-
 .eyebrow {
-  font-family: var(--font-family-mono);
-  font-size: var(--text-eyebrow);
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: var(--tracking-eyebrow);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 650 12px/1.3 var(--font-family-ui);
+  letter-spacing: .14em;
   text-transform: uppercase;
   color: var(--accent-text);
 }
 
-/* --------------------------------------------------------------------------
-   Surfaces & Warm Editorial Stone Bands
-   -------------------------------------------------------------------------- */
+.eyebrow::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  margin-left: 3px;
+  border-inline: 5px solid;
+  transform: skew(-22deg);
+}
+
 .light-editorial-band {
   color-scheme: light;
-  background-color: var(--bg-light);
+  background: var(--bg-light);
   color: var(--ink-deep);
   --ink-primary: var(--ink-deep);
   --ink-muted: var(--ink-slate);
-  --ink-subtle: #475569;
-  --accent-text: var(--accent-gold-deep);
-  --cta-bg: #0c0d12;
-  --cta-ink: #f4f3ef;
-  --cta-hover-bg: #1e212b;
-  --border-subtle: rgba(12, 13, 18, 0.08);
-  --border-strong: rgba(12, 13, 18, 0.2);
-  --input-border: rgba(12, 13, 18, 0.34);
-  --surface-panel: var(--bg-pure);
-  --surface-card: var(--bg-pure);
-  --surface-card-hover: #fdfcfb;
-  --card-shadow: 0 1px 2px rgba(12, 13, 18, 0.04), 0 12px 32px rgba(12, 13, 18, 0.04);
-  --spotlight-color: rgba(127, 93, 30, 0.08);
-  --spotlight-border: rgba(127, 93, 30, 0.36);
+  --ink-subtle: #535650;
+  --accent-text: var(--accent-lime-deep);
+  --cta-bg: var(--ink-deep);
+  --cta-ink: white;
+  --cta-hover-bg: #30312f;
+  --border-subtle: rgb(0 0 0 / .15);
+  --border-strong: rgb(0 0 0 / .35);
+  --surface-panel: white;
+  --surface-card: white;
+  --spotlight-color: rgb(134 175 45 / .06);
+  --spotlight-border: rgb(0 0 0 / .45);
 }
 
 .glass-header {
-  background-color: rgba(6, 7, 10, 0.84);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgb(8 8 8 / .96);
   border-bottom: 1px solid var(--border-subtle);
 }
+
+.nav-link {
+  position: relative;
+  padding: 14px clamp(10px, 1.5vw, 26px);
+  color: #cecece;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.nav-link:hover, .nav-link[aria-current] { color: white; }
+.nav-link[aria-current]::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 22px;
+  height: 2px;
+  background: var(--accent-lime);
+  transform: translateX(-50%);
+}
+
+.btn-primary, .btn-outline, .text-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  gap: 18px;
+  padding: 0 22px;
+  border-radius: var(--radius-control);
+  font-size: 14px;
+  letter-spacing: -.015em;
+  font-weight: 600;
+  transition: background-color .2s, border-color .2s;
+}
+
+.btn-primary { background: var(--cta-bg); color: var(--cta-ink); }
+.btn-primary:hover { background: var(--cta-hover-bg); }
+.btn-outline { border: 1px solid var(--border-strong); }
+.btn-outline:hover { border-color: currentColor; }
+.nav-contact { min-height: 44px; padding-inline: 19px; }
+.text-link { padding-inline: 0; gap: 12px; }
+.text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+:is(.btn-primary, .btn-outline, .text-link) svg { transition: transform .2s; }
+:is(.btn-primary, .btn-outline, .text-link):hover svg { transform: translateX(3px); }
 
 .cv-auto {
   content-visibility: auto;
   contain-intrinsic-size: auto 640px;
 }
 
-/* --------------------------------------------------------------------------
-   Silky Luxury Motion Classes (Compositor & Zero-Jump Transitions)
-   -------------------------------------------------------------------------- */
-.hero-ambient-glow {
-  background-image: radial-gradient(
-    640px circle at var(--hx, 74%) var(--hy, 38%),
-    rgba(212, 177, 106, 0.11),
-    rgba(203, 210, 224, 0.04) 40%,
-    transparent 70%
-  );
+.page-intro {
+  background: linear-gradient(90deg, #080808 24%, rgb(8 8 8 / .86) 44%, transparent 85%),
+    var(--photo) center 25% / cover;
+}
+
+.page-intro h1 { max-width: 55vw; }
+.page-intro p { max-width: min(45vw, 36rem); }
+.about-intro { --photo: url('/pickleball.webp'); }
+.services-intro { --photo: url('/tennis.webp'); }
+
+@media (max-width: 62rem) {
+  .glass-header > div { padding-inline: 20px; }
+  .glass-header .brand-logo { width: 146px; }
+}
+
+@media (max-width: 47.99rem) {
+  .nav-contact { display: none; }
+  .page-intro .btn-outline { font-size: 13px; padding-inline: 14px; gap: 8px; min-height: 44px; }
+  .page-intro {
+    padding-top: 44vw;
+    background: linear-gradient(0deg, #080808 0%, transparent 70%) no-repeat top / 100% 66vw,
+      var(--photo) top right / 116% auto no-repeat;
+  }
+  .page-intro h1, .page-intro p { max-width: 100%; }
+  .page-intro > div { padding-top: 0; }
+  .eyebrow { font-size: 11px; }
 }
 
 .spotlight-card {
@@ -242,8 +256,7 @@
   border-radius: var(--radius-card);
   border: 1px solid var(--border-subtle);
   background-color: var(--surface-card);
-  box-shadow: var(--card-shadow);
-  transition: transform 380ms var(--ease-luxury), border-color 340ms var(--ease-luxury);
+  transition: transform 380ms var(--ease-out), border-color 340ms var(--ease-out);
 }
 
 .spotlight-card--tilt {
@@ -273,82 +286,10 @@
   }
 }
 
-/* Primary & Outline Luxury CTA Buttons */
-.btn-luxury {
-  position: relative;
-  overflow: hidden;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  padding: 0 1.375rem;
-  border-radius: var(--radius-control);
-  background-color: var(--cta-bg);
-  color: var(--cta-ink);
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  transition: transform 280ms var(--ease-luxury), background-color 260ms ease;
-}
-
-.btn-luxury::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  transform: translate3d(-115%, 0, 0) skewX(-18deg);
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(212, 177, 106, 0.3),
-    transparent
-  );
-  pointer-events: none;
-}
-
-@media (hover: hover) {
-  .btn-luxury:hover {
-    background-color: var(--cta-hover-bg);
-    transform: translateY(-1px);
-  }
-  .btn-luxury:hover::after {
-    transform: translate3d(115%, 0, 0) skewX(-18deg);
-    transition: transform 680ms var(--ease-luxury);
-  }
-}
-
-.btn-luxury:active {
-  transform: translateY(0) scale(0.99);
-}
-
-.btn-outline-luxury {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  padding: 0 1.25rem;
-  border-radius: var(--radius-control);
-  border: 1px solid var(--border-strong);
-  color: var(--ink-primary);
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  transition: border-color 260ms var(--ease-luxury), background-color 260ms ease, color 260ms ease;
-}
-
-@media (hover: hover) {
-  .btn-outline-luxury:hover {
-    border-color: var(--spotlight-border);
-    background-color: var(--surface-card-hover);
-  }
-}
-
-/* Silky CSS Grid Accordion (zero snapping or height-reflow jump) */
 .accordion-panel {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 380ms var(--ease-luxury);
+  transition: grid-template-rows 380ms var(--ease-out);
 }
 
 .accordion-panel[data-open='true'] {
@@ -365,108 +306,8 @@
   opacity: 1;
 }
 
-/* Hero line-by-line mask reveal (instant LCP, zero JS blocking) */
-.mask-clip {
-  overflow: hidden;
-}
-
-.mask-reveal {
-  animation: mask-slide-up 0.72s var(--ease-luxury) both;
-}
-
-.mask-reveal--delay-1 {
-  animation-delay: 80ms;
-}
-
-.mask-reveal--delay-2 {
-  animation-delay: 160ms;
-}
-
-.mask-reveal--delay-3 {
-  animation-delay: 240ms;
-}
-
-@keyframes mask-slide-up {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 16px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-/* Sculptural Orbital Rings */
-.orbit-slow {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: orbit-spin 58s linear infinite;
-}
-
-.orbit-reverse {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: orbit-spin 76s linear infinite reverse;
-}
-
-@keyframes orbit-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* Parallax layers inside HeroSculpture */
-.parallax-layer {
-  transform: translate3d(
-    calc(var(--px, 0px) * var(--depth, 1)),
-    calc(var(--py, 0px) * var(--depth, 1)),
-    0
-  );
-  transition: transform 320ms var(--ease-luxury);
-}
-
-/* Marquee Ticker */
-.marquee {
-  overflow: hidden;
-  user-select: none;
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee-scroll 46s linear infinite;
-}
-
-.marquee-group {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  gap: 2.5rem;
-  padding-right: 2.5rem;
-}
-
-@media (hover: hover) {
-  .marquee:hover .marquee-track {
-    animation-play-state: paused;
-  }
-}
-
-@keyframes marquee-scroll {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-/* Brand Logo subtle hover */
 .brand-logo--animated .brand-logo__bar {
-  transition: transform 280ms var(--ease-luxury), opacity 280ms ease;
+  transition: transform 280ms var(--ease-out), opacity 280ms ease;
 }
 
 @media (hover: hover) {
@@ -483,39 +324,15 @@
   }
 }
 
-/* --------------------------------------------------------------------------
-   OS Reduced-Motion Accessibility Support
-   -------------------------------------------------------------------------- */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .glass-header {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    background-color: rgba(6, 7, 10, 0.98);
-  }
-  .mask-reveal,
-  .orbit-slow,
-  .orbit-reverse,
-  .marquee-track,
-  .spotlight-card,
-  .spotlight-card__glow,
-  .parallax-layer,
-  .accordion-panel,
-  .accordion-inner,
-  .btn-luxury::after {
+  *, *::before, *::after {
     animation: none !important;
     transition: none !important;
-    transform: none !important;
-  }
-  .marquee-track {
-    width: 100%;
-    flex-wrap: wrap;
-  }
-  .marquee-group {
-    flex-wrap: wrap;
-    gap: 1rem 1.75rem;
-    padding-right: 0;
-  }
-  [data-marquee-clone] {
-    display: none;
+    scroll-behavior: auto !important;
   }
 }

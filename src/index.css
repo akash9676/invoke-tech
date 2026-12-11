@@ -1,2 +1,5 @@
 @import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource/anton/latin-400.css";
 @import "./styles/tokens.css";
+@import "./styles/home.css";

@@ -41,11 +41,19 @@ function notifyRouteChange() {
 
 function handleHashChange() {
   if (parseRoute(window.location.hash)) notifyRouteChange();
+  scrollToLinkedSection();
+}
+
+function scrollToLinkedSection() {
+  if (window.location.hash === '#/?section=tiers') navigate('/', 'tiers');
 }
 
 function subscribe(listener: () => void) {
   listeners.add(listener);
-  if (listeners.size === 1) window.addEventListener('hashchange', handleHashChange);
+  if (listeners.size === 1) {
+    window.addEventListener('hashchange', handleHashChange);
+    scrollToLinkedSection();
+  }
 
   return () => {
     listeners.delete(listener);
@@ -56,10 +64,11 @@ function subscribe(listener: () => void) {
 function navigate(path: AppRoute, sectionId?: string) {
   cancelPendingScroll?.();
   const outgoingSection = sectionId && getRoute() !== path ? document.getElementById(sectionId) : null;
-  const hash = `#${path}`;
+  const hash = sectionId === 'tiers' ? '#/?section=tiers' : `#${path}`;
   if (window.location.hash !== hash) {
     window.location.hash = hash;
     notifyRouteChange();
+    if (sectionId === 'tiers') return;
   }
 
   if (!sectionId) {

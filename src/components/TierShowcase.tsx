@@ -51,7 +51,7 @@ export function TierShowcase({ onSelectTier }: TierShowcaseProps) {
           className="font-display max-w-[22ch] text-[length:var(--text-display-lg)] font-semibold leading-[1.04]"
         >
           Built for every tier of{' '}
-          <span className="font-serif-editorial text-accent-text">the game.</span>
+          <span className="text-accent-text">the game.</span>
         </h2>
 
         <div
@@ -76,9 +76,9 @@ export function TierShowcase({ onSelectTier }: TierShowcaseProps) {
                 onKeyDown={(event) => navigateTabs(event, i)}
                 onClick={() => setIndex(i)}
                 className={
-                  'relative isolate min-h-14 rounded-xl border px-5 py-4 text-left transition-colors ' +
+                  'relative isolate min-h-14 rounded-[var(--radius-card)] border px-5 py-4 text-left transition-colors ' +
                   (active
-                    ? 'border-accent-gold/45 text-ink'
+                    ? 'border-accent-lime/45 text-ink'
                     : 'border-hairline bg-carbon/60 text-ink-muted hover:border-hairline-strong hover:text-ink')
                 }
               >
@@ -86,14 +86,14 @@ export function TierShowcase({ onSelectTier }: TierShowcaseProps) {
                   reduced ? (
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 -z-10 rounded-xl bg-elevated"
+                      className="pointer-events-none absolute inset-0 -z-10 rounded-[var(--radius-card)] bg-elevated"
                     />
                   ) : (
                     <m.span
                       aria-hidden="true"
                       layoutId="tier-tab"
                       transition={SPRING_SMOOTH}
-                      className="pointer-events-none absolute inset-0 -z-10 rounded-xl bg-elevated"
+                      className="pointer-events-none absolute inset-0 -z-10 rounded-[var(--radius-card)] bg-elevated"
                     />
                   )
                 )}
@@ -133,7 +133,7 @@ export function TierShowcase({ onSelectTier }: TierShowcaseProps) {
                     <button
                       type="button"
                       onClick={() => onSelectTier(tier.id)}
-                      className="btn-luxury mt-7"
+                      className="btn-primary mt-7"
                     >
                       Discuss your build
                       <ArrowUpRight size={15} aria-hidden="true" />

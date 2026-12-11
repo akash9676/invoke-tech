@@ -1,9 +1,8 @@
 import { useCallback, useRef, useState, type FormEvent } from 'react';
-import { ArrowUpRight, Check, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, Check, Download } from 'lucide-react';
 import { AnimatePresence, m } from 'motion/react';
 import { EASE_LUXURY } from '../lib/motionPresets';
 import { useSmoothMotion } from '../lib/perf';
-import { BrandLogo } from './BrandLogo';
 import { SpotlightCard } from './SpotlightCard';
 
 export interface ContactSectionProps {
@@ -75,24 +74,20 @@ export function ContactSection({ preselectedTopic, onClearPrefill }: ContactSect
 
   return (
     <section aria-labelledby="contact-title" className="bg-obsidian text-ink">
-      <div className="mx-auto grid max-w-[var(--container-max)] items-start gap-12 px-[var(--gutter)] pb-[var(--section-y)] pt-6 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <BrandLogo variant="mark" theme="dark" size="lg" />
-          <h2
-            id="contact-title"
-            className="font-display mt-6 max-w-[16ch] text-[length:var(--text-display-lg)] font-semibold leading-[1.04]"
-          >
-            Tell us what you want to{' '}
-            <span className="font-serif-editorial text-accent-text">build.</span>
-          </h2>
+      <div className="mx-auto grid max-w-[var(--container-max)] items-start gap-12 px-[var(--gutter)] py-[var(--section-y)] lg:grid-cols-12">
+        <div className="min-w-0 lg:col-span-5">
+          <p className="eyebrow mb-5">Contact Invoke Tech</p>
+          <h1 id="contact-title" className="font-display text-[length:min(var(--text-display-xl),13vw)]">
+            Start a <span className="text-accent-text">project.</span>
+          </h1>
           <p className="mt-4 max-w-[44ch] leading-relaxed text-ink-muted">
-            Share your goals across chatbots, sports AI, or managed matchday IT — our engineers will respond with a tailored plan.
+            Create a brief for your team to share with Invoke Tech. Your details stay in this browser until you share the file yourself.
           </p>
-          <ul className="mt-8 space-y-3 text-sm text-ink-muted">
+          <ul className="mt-8 hidden space-y-3 text-sm text-ink-muted lg:block">
             {[
-              'Tailored to your existing website, media, and CRM tools',
-              'Direct engineer response within one business day',
-              'Supporting grassroots clubs, agencies, and premier leagues',
+              'Which sport and organization do you represent?',
+              'What tools does your team use today?',
+              'What would you like to change before your next event?',
             ].map((item) => (
               <li key={item} className="flex items-start gap-2.5">
                 <Check size={16} aria-hidden="true" className="mt-0.5 shrink-0 text-accent-text" />
@@ -102,7 +97,7 @@ export function ContactSection({ preselectedTopic, onClearPrefill }: ContactSect
           </ul>
         </div>
 
-        <SpotlightCard className="bg-carbon p-6 sm:p-8 lg:col-span-7">
+        <SpotlightCard className="min-w-0 bg-carbon p-5 sm:p-8 lg:col-span-7">
           <AnimatePresence mode="wait">
             {receipt ? (
               <m.div
@@ -111,12 +106,12 @@ export function ContactSection({ preselectedTopic, onClearPrefill }: ContactSect
                 animate={{ opacity: 1 }}
                 exit={reduced ? undefined : { opacity: 0 }}
                 transition={reduced ? { duration: 0 } : { duration: 0.24, ease: EASE_LUXURY }}
-                className="py-4"
+                className="py-4 wrap-anywhere"
               >
                 <div className="flex items-center gap-3 text-accent-text">
-                  <CheckCircle2 size={24} aria-hidden="true" />
+                  <Check size={24} aria-hidden="true" />
                   <h3 ref={focusReceipt} tabIndex={-1} className="font-display text-2xl font-semibold text-ink">
-                    Inquiry noted
+                    Your brief is ready
                   </h3>
                 </div>
                 <p className="mt-3 text-sm leading-relaxed text-ink-muted">
@@ -136,15 +131,26 @@ export function ContactSection({ preselectedTopic, onClearPrefill }: ContactSect
                   </div>
                 </dl>
 
+                <a
+                  download="invoke-tech-brief.txt"
+                  href={`data:text/plain;charset=utf-8,${encodeURIComponent(
+                    [receipt.name, receipt.organization, receipt.email, '', receipt.project].join('\n')
+                  )}`}
+                  className="btn-primary mt-6 mr-3"
+                >
+                  Download brief <Download size={16} aria-hidden="true" />
+                </a>
                 <button
                   type="button"
                   onClick={() => {
                     restoreFocus.current = true;
+                    setNotes('');
+                    onClearPrefill?.();
                     setReceipt(null);
                   }}
-                  className="btn-outline-luxury mt-6"
+                  className="btn-outline mt-6"
                 >
-                  Send another inquiry
+                  Start another brief
                 </button>
               </m.div>
             ) : (
@@ -159,7 +165,7 @@ export function ContactSection({ preselectedTopic, onClearPrefill }: ContactSect
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 ref={focusFormHeading} tabIndex={-1} className="font-display text-2xl font-semibold text-ink">
-                    Project inquiry
+                    Project details
                   </h3>
                   {preselectedTopic && (
                     <button
@@ -192,7 +198,7 @@ export function ContactSection({ preselectedTopic, onClearPrefill }: ContactSect
                   <span className="block text-sm font-medium text-ink">Focus areas</span>
                   <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="Quick topic tags">
                     {QUICK_PICKS.map((pick) => {
-                      const active = notes.includes(pick);
+                      const active = notes.split(' · ').includes(pick);
                       return (
                         <button
                           key={pick}
@@ -200,17 +206,15 @@ export function ContactSection({ preselectedTopic, onClearPrefill }: ContactSect
                           aria-pressed={active}
                           onClick={() =>
                             setNotes((prev) =>
-                              prev.includes(pick)
-                                ? prev
-                                : prev.trim()
-                                  ? `${prev.trim()} · ${pick}`
-                                  : pick
+                              active
+                                ? prev.split(' · ').filter((part) => part !== pick).join(' · ')
+                                : [prev.trim(), pick].filter(Boolean).join(' · ')
                             )
                           }
                           className={
                             'min-h-9 rounded-full border px-3.5 text-xs font-medium transition-colors ' +
                             (active
-                              ? 'border-accent-gold bg-accent-gold/15 text-accent-text'
+                              ? 'border-accent-lime bg-accent-lime/15 text-accent-text'
                               : 'border-hairline-strong text-ink-muted hover:text-ink')
                           }
                         >
@@ -234,9 +238,9 @@ export function ContactSection({ preselectedTopic, onClearPrefill }: ContactSect
                   />
                 </label>
 
-                <button type="submit" className="btn-luxury w-full sm:w-auto">
-                  Send Inquiry
-                  <ArrowUpRight size={15} aria-hidden="true" />
+                <button type="submit" className="btn-primary w-full sm:w-auto">
+                  Create project brief
+                  <ArrowRight size={15} aria-hidden="true" />
                 </button>
               </m.form>
             )}

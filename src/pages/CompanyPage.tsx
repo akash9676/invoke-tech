@@ -21,20 +21,20 @@ export function CompanyPage({ navigate }: CompanyPageProps) {
 
   return (
     <>
-      <header className="bg-obsidian text-ink">
+      <header className="page-intro about-intro">
         <div className="mx-auto max-w-[var(--container-max)] px-[var(--gutter)] py-[var(--section-y)]">
           <p className="eyebrow mb-4">About Invoke Tech</p>
           <h1 className="font-display max-w-[18ch] text-[length:min(var(--text-display-xl),11vw)] font-semibold leading-[1.02]">
             Engineering for the{' '}
-            <span className="font-serif-editorial text-accent-text">people behind sport.</span>
+            <span className="text-accent-text">people behind sport.</span>
           </h1>
           <p className="mt-5 max-w-[56ch] text-base leading-relaxed text-ink-muted sm:text-lg">
-            We partner with clubs, agencies, and leagues to build custom chatbots, sports AI tools, and reliable matchday IT tailored to their workflows.
+            We specialize in racket sports, especially tennis and pickleball. We work with clubs, agencies, and leagues across all sports to help their staff manage bookings, analyze play, and run events.
           </p>
           <button
             type="button"
             onClick={() => navigate('/about', 'principles')}
-            className="btn-outline-luxury mt-7"
+            className="btn-outline mt-7"
           >
             Our principles
             <ArrowDown size={15} aria-hidden="true" />
@@ -50,7 +50,7 @@ export function CompanyPage({ navigate }: CompanyPageProps) {
             className="font-display mb-10 text-[length:var(--text-display-lg)] font-semibold leading-[1.04]"
           >
             How we{' '}
-            <span className="font-serif-editorial text-accent-text">build.</span>
+            <span className="text-accent-text">build.</span>
           </h2>
 
           <div className="grid gap-[var(--module-gap)] sm:grid-cols-2 lg:grid-cols-3">
@@ -96,7 +96,7 @@ export function CompanyPage({ navigate }: CompanyPageProps) {
               className="font-display text-[length:var(--text-display-lg)] font-semibold leading-[1.04]"
             >
               Common{' '}
-              <span className="font-serif-editorial text-accent-text">questions.</span>
+              <span className="text-accent-text">questions.</span>
             </h2>
           </div>
 

@@ -34,7 +34,7 @@ function PageLoader() {
       aria-live="polite"
     >
       <div className="flex items-center gap-3 rounded-full border border-hairline bg-carbon px-4 py-2 font-mono text-xs text-ink-muted">
-        <span className="size-2 rounded-full bg-accent-gold" aria-hidden="true" />
+        <span className="size-2 rounded-full bg-accent-lime" aria-hidden="true" />
         Loading page...
       </div>
     </div>
@@ -96,7 +96,7 @@ export default function App() {
   return (
     <LazyMotion features={loadMotionFeatures} strict>
       <MotionConfig reducedMotion="user">
-        <div className="min-h-screen bg-obsidian text-ink antialiased selection:bg-accent-gold/25 selection:text-ink">
+        <div className="min-h-screen bg-obsidian text-ink antialiased selection:bg-accent-lime/25 selection:text-ink">
           <a
             href="#main-content"
             onClick={(event) => {
@@ -131,10 +131,10 @@ export default function App() {
                     <TierShowcase onSelectTier={handleSelectTier} />
                     <ClosingCtaBand
                       tone="light"
-                      headline="Ready to discuss your next"
+                      headline="Ready for next"
                       highlight="season?"
-                      description="Explore our Services page in detail or start a conversation on our dedicated Contact page."
-                      ctaLabel="Go to Contact"
+                      description="Tell us about your sport, your team, and what you want to build."
+                      ctaLabel="Start a project"
                       onAction={() => navigate('/contact')}
                     />
                   </>

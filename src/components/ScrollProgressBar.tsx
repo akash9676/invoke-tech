@@ -16,7 +16,7 @@ export function ScrollProgressBar() {
     <m.div
       aria-hidden="true"
       style={{ scaleX, transformOrigin: '0% 50%' }}
-      className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px] bg-gradient-to-r from-accent-gold via-accent-platinum to-accent-gold"
+      className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px] bg-gradient-to-r from-accent-lime via-accent-silver to-accent-lime"
     />
   );
 }
