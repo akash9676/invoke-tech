@@ -1,4 +1,4 @@
-import type { AppRoute } from '../lib/router';
+import { NAV_ITEMS, type AppRoute } from '../lib/router';
 import { BrandLogo } from './BrandLogo';
 
 export interface FooterProps {
@@ -6,18 +6,13 @@ export interface FooterProps {
   navigate: (path: AppRoute, sectionId?: string) => void;
 }
 
-const LINKS: readonly { label: string; path: AppRoute }[] = [
-  { label: 'Home', path: '/' },
-  { label: 'Services', path: '/services' },
-  { label: 'About', path: '/about' },
-  { label: 'Contact', path: '/contact' },
-];
+const LINKS = [...NAV_ITEMS, { label: 'Contact', path: '/contact' }] as const;
 
 export function Footer({ route, navigate }: FooterProps) {
   return (
     <footer className="border-t border-hairline bg-carbon">
       <div className="mx-auto max-w-[var(--container-max)] px-[var(--gutter)] pt-14 pb-6 sm:pt-16">
-        <div className="grid gap-8 pb-10 md:grid-cols-[1.5fr_1fr_1fr] lg:gap-12">
+        <div className="grid gap-8 pb-10 md:grid-cols-[1fr_1.2fr] lg:gap-12">
           <div>
             <BrandLogo variant="lockup" size="sm" />
             <p className="mt-4 max-w-[42ch] text-sm leading-relaxed text-ink-muted">
@@ -26,7 +21,7 @@ export function Footer({ route, navigate }: FooterProps) {
           </div>
 
           <nav aria-label="Footer navigation">
-            <p className="eyebrow mb-3">Navigation</p>
+            <p className="eyebrow mb-3">Explore</p>
             <ul className="flex flex-wrap gap-x-6 gap-y-2">
               {LINKS.map(({ label, path }) => (
                 <li key={path}>
@@ -47,17 +42,11 @@ export function Footer({ route, navigate }: FooterProps) {
             </ul>
           </nav>
 
-          <div>
-            <p className="eyebrow mb-3">Focus</p>
-            <p className="max-w-[30ch] text-sm leading-relaxed text-ink-muted">
-              Specialists in tennis, pickleball, and other racket sports. Serving all sports.
-            </p>
-          </div>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-4">
           <p className="text-xs text-ink-muted">© Invoke Tech</p>
-          <p className="text-xs text-ink-muted">Sports AI &amp; Managed IT Consultancy</p>
+          <p className="text-xs text-ink-muted">Sports AI &amp; managed IT</p>
         </div>
       </div>
     </footer>

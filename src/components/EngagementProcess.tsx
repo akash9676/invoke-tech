@@ -19,7 +19,7 @@ export function EngagementProcess() {
           <span className="text-accent-text">together.</span>
         </h2>
         <p className="mt-4 max-w-[56ch] leading-relaxed text-ink-muted">
-          A straightforward consultancy process from initial scoping to live matchday support.
+          From the first planning call to support on matchday.
         </p>
 
         <div className="mt-10 grid gap-[var(--module-gap)] lg:grid-cols-3">
@@ -50,7 +50,7 @@ export function EngagementProcess() {
                   <h3 className="font-display mt-6 text-2xl font-semibold leading-tight text-ink">
                     {item.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-ink-muted">{item.description}</p>
+                  <p className="mt-3 mb-6 text-sm leading-relaxed text-ink-muted">{item.description}</p>
 
                   <p className="mt-auto border-t border-hairline pt-4 text-xs font-medium text-accent-text">
                     {item.outcome}

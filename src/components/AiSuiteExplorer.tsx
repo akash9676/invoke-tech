@@ -284,11 +284,11 @@ export function AiSuiteExplorer({ onRequestBuild }: AiSuiteExplorerProps) {
           id="ai-suite-title"
           className="font-display max-w-[22ch] text-[length:var(--text-display-lg)] font-semibold leading-[1.04]"
         >
-          Custom sports AI,{' '}
-          <span className="text-accent-text">built around your goals.</span>
+          Sports AI{' '}
+          <span className="text-accent-text">in action.</span>
         </h2>
         <p className="mt-3 max-w-[58ch] leading-relaxed text-ink-muted">
-          Explore the AI modules we integrate directly with your existing websites, match footage, and commercial workflows.
+          Choose a tool to try a sample conversation, review match events, or explore a sponsor report.
         </p>
 
         <div className="mt-10 grid items-start gap-[var(--module-gap)] lg:grid-cols-[0.38fr_0.62fr]">
@@ -358,7 +358,7 @@ export function AiSuiteExplorer({ onRequestBuild }: AiSuiteExplorerProps) {
                   exit={reduced ? undefined : { opacity: 0 }}
                   transition={reduced ? { duration: 0 } : { duration: 0.24, ease: EASE_LUXURY }}
                 >
-                  <p className="eyebrow">{activeModule.integrationNote}</p>
+                  <p className="text-sm leading-relaxed text-accent-text">{activeModule.integrationNote}</p>
                   <h3 className="font-display mt-3 text-[length:var(--text-display-md)] font-semibold leading-tight text-ink">
                     {activeModule.title}
                   </h3>

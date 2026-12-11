@@ -1,13 +1,10 @@
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, LazyMotion, MotionConfig, m } from 'motion/react';
+import { LazyMotion, MotionConfig, m } from 'motion/react';
 import { ClosingCtaBand } from './components/ClosingCtaBand';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
-import { MarqueeStrip } from './components/MarqueeStrip';
 import { Navbar } from './components/Navbar';
-import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { ServicePillars } from './components/ServicePillars';
-import { TierShowcase } from './components/TierShowcase';
 import { CLIENT_TIERS, type ServicePillar } from './data/siteContent';
 import { EASE_LUXURY } from './lib/motionPresets';
 import { useSmoothMotion } from './lib/perf';
@@ -16,12 +13,14 @@ import { useHashRoute, type AppRoute } from './lib/router';
 const loadMotionFeatures = () => import('./lib/motionFeatures').then((mod) => mod.default);
 
 const ServicesPage = lazy(() => import('./pages/ServicesPage'));
+const WhoWeServePage = lazy(() => import('./pages/WhoWeServePage'));
 const CompanyPage = lazy(() => import('./pages/CompanyPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 
 const ROUTE_TITLES: Record<AppRoute, string> = {
   '/': 'Invoke Tech — Bespoke Sports AI, Chatbots & Managed IT',
   '/services': 'Services — Invoke Tech',
+  '/who-we-serve': 'Who we serve — Invoke Tech',
   '/about': 'About — Invoke Tech',
   '/contact': 'Contact — Invoke Tech',
 };
@@ -111,57 +110,57 @@ export default function App() {
             Skip to main content
           </a>
 
-          <ScrollProgressBar />
           <Navbar route={route} navigate={navigate} />
 
           <main ref={mainRef} id="main-content" tabIndex={-1} className="min-w-0 outline-none">
-            <AnimatePresence mode="wait" initial={false}>
-              <m.div
-                key={route}
-                initial={reduced ? false : { opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={reduced ? undefined : { opacity: 0 }}
-                transition={routeTransition}
-              >
-                {route === '/' && (
-                  <>
-                    <HeroSection onNavigate={navigate} />
-                    <MarqueeStrip />
-                    <ServicePillars onExploreService={handleExploreService} />
-                    <TierShowcase onSelectTier={handleSelectTier} />
-                    <ClosingCtaBand
-                      tone="light"
-                      headline="Ready for next"
-                      highlight="season?"
-                      description="Tell us about your sport, your team, and what you want to build."
-                      ctaLabel="Start a project"
-                      onAction={() => navigate('/contact')}
-                    />
-                  </>
-                )}
+            <m.div
+              key={route}
+              initial={reduced ? false : { opacity: 0.85 }}
+              animate={{ opacity: 1 }}
+              transition={routeTransition}
+            >
+              {route === '/' && (
+                <>
+                  <HeroSection onNavigate={navigate} />
+                  <ServicePillars onExploreService={handleExploreService} />
+                  <ClosingCtaBand
+                    tone="light"
+                    headline="Ready for the next"
+                    highlight="season?"
+                    description="Tell us about your sport, your team, and what you want to build."
+                    ctaLabel="Start a project"
+                    onAction={() => navigate('/contact')}
+                  />
+                </>
+              )}
 
-                {route === '/services' && (
-                  <Suspense fallback={<PageLoader />}>
-                    <ServicesPage navigate={navigate} onSelectTopic={handleSelectTopic} />
-                  </Suspense>
-                )}
+              {route === '/services' && (
+                <Suspense fallback={<PageLoader />}>
+                  <ServicesPage navigate={navigate} onSelectTopic={handleSelectTopic} />
+                </Suspense>
+              )}
 
-                {route === '/about' && (
-                  <Suspense fallback={<PageLoader />}>
-                    <CompanyPage navigate={navigate} />
-                  </Suspense>
-                )}
+              {route === '/who-we-serve' && (
+                <Suspense fallback={<PageLoader />}>
+                  <WhoWeServePage onSelectTier={handleSelectTier} />
+                </Suspense>
+              )}
 
-                {route === '/contact' && (
-                  <Suspense fallback={<PageLoader />}>
-                    <ContactPage
-                      preselectedTopic={preselectedTopic}
-                      onClearPrefill={handleClearPrefill}
-                    />
-                  </Suspense>
-                )}
-              </m.div>
-            </AnimatePresence>
+              {route === '/about' && (
+                <Suspense fallback={<PageLoader />}>
+                  <CompanyPage navigate={navigate} />
+                </Suspense>
+              )}
+
+              {route === '/contact' && (
+                <Suspense fallback={<PageLoader />}>
+                  <ContactPage
+                    preselectedTopic={preselectedTopic}
+                    onClearPrefill={handleClearPrefill}
+                  />
+                </Suspense>
+              )}
+            </m.div>
           </main>
 
           <Footer route={route} navigate={navigate} />

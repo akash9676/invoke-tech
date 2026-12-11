@@ -5,7 +5,6 @@ import { useSmoothMotion } from '../lib/perf';
 
 export interface ClosingCtaBandProps {
   tone?: 'dark' | 'light';
-  eyebrow?: string;
   headline: string;
   highlight: string;
   description: string;
@@ -15,7 +14,6 @@ export interface ClosingCtaBandProps {
 
 export function ClosingCtaBand({
   tone = 'dark',
-  eyebrow = 'Start a project',
   headline,
   highlight,
   description,
@@ -40,7 +38,6 @@ export function ClosingCtaBand({
           className="grid items-end gap-8 lg:grid-cols-[1.3fr_0.7fr]"
         >
           <div>
-            <p className="eyebrow mb-5">{eyebrow}</p>
             <h2 className="font-display max-w-[18ch] text-[length:var(--text-display-lg)] font-semibold leading-[1.04]">
               {headline}{' '}
               <span className="text-accent-text">{highlight}</span>

@@ -45,18 +45,13 @@ export function TierShowcase({ onSelectTier }: TierShowcaseProps) {
   return (
     <section id="tiers" aria-labelledby="tiers-title" className="cv-auto bg-obsidian text-ink">
       <div className="mx-auto max-w-[var(--container-max)] px-[var(--gutter)] py-[var(--section-y)]">
-        <p className="eyebrow mb-3">Partner tiers</p>
-        <h2
-          id="tiers-title"
-          className="font-display max-w-[22ch] text-[length:var(--text-display-lg)] font-semibold leading-[1.04]"
-        >
-          Built for every tier of{' '}
-          <span className="text-accent-text">the game.</span>
+        <h2 id="tiers-title" className="headline text-[length:var(--text-display-lg)]">
+          Find your organization
         </h2>
 
         <div
           role="tablist"
-          aria-label="Organization level"
+          aria-label="Organization type"
           className="mt-9 grid gap-3 sm:grid-cols-3"
         >
           {CLIENT_TIERS.map((item, i) => {
@@ -125,7 +120,7 @@ export function TierShowcase({ onSelectTier }: TierShowcaseProps) {
               >
                 <div>
                   <p className="eyebrow">{tier.audience}</p>
-                  <h3 className="font-display mt-3 max-w-[19ch] text-[length:var(--text-display-md)] font-semibold leading-tight text-ink">
+                  <h3 className="font-display mt-3 max-w-[25ch] text-[length:var(--text-display-md)] font-semibold leading-tight text-ink">
                     {tier.headline}
                   </h3>
                   <p className="mt-4 text-sm leading-relaxed text-ink-muted">{tier.summary}</p>
@@ -135,7 +130,7 @@ export function TierShowcase({ onSelectTier }: TierShowcaseProps) {
                       onClick={() => onSelectTier(tier.id)}
                       className="btn-primary mt-7"
                     >
-                      Discuss your build
+                      Start a project
                       <ArrowUpRight size={15} aria-hidden="true" />
                     </button>
                   )}

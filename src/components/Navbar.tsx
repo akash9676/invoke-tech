@@ -3,7 +3,7 @@ import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { AnimatePresence, m } from 'motion/react';
 import { EASE_LUXURY } from '../lib/motionPresets';
 import { useSmoothMotion } from '../lib/perf';
-import type { AppRoute } from '../lib/router';
+import { NAV_ITEMS, type AppRoute } from '../lib/router';
 import { BrandLogo } from './BrandLogo';
 
 export interface NavbarProps {
@@ -11,20 +11,13 @@ export interface NavbarProps {
   navigate: (path: AppRoute, sectionId?: string) => void;
 }
 
-const NAV_ITEMS: readonly { label: string; path: AppRoute; section?: string }[] = [
-  { label: 'Home', path: '/' },
-  { label: 'Services', path: '/services' },
-  { label: 'Who we serve', path: '/', section: 'tiers' },
-  { label: 'About', path: '/about' },
-];
-
 export function Navbar({ route, navigate }: NavbarProps) {
   const { reduced } = useSmoothMotion();
   const [menuOpen, setMenuOpen] = useState(false);
   const drawerId = useId();
   const drawerRef = useRef<HTMLDialogElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
-  const contactButton = useRef<HTMLButtonElement>(null);
+  const contactButton = useRef<HTMLAnchorElement>(null);
 
   useLayoutEffect(() => {
     const drawer = drawerRef.current;
@@ -48,7 +41,7 @@ export function Navbar({ route, navigate }: NavbarProps) {
   }
 
   return (
-    <header className="glass-header sticky top-0 z-50">
+    <header className="glass-header light-editorial-band sticky top-0 z-50">
       <div className="mx-auto flex min-h-16 md:min-h-20 max-w-[var(--container-max)] items-center justify-between gap-2 px-[var(--gutter)] md:grid md:grid-cols-[1fr_auto_1fr] md:gap-4">
         <a
           href="#/"
@@ -60,20 +53,20 @@ export function Navbar({ route, navigate }: NavbarProps) {
             navigate('/');
           }}
         >
-          <BrandLogo variant="lockup" size="sm" animated />
+          <BrandLogo variant="lockup" size="sm" theme="light" />
         </a>
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="Main navigation">
-          {NAV_ITEMS.map(({ path, label, section }) => (
+          {NAV_ITEMS.map(({ path, label }) => (
             <a
               key={label}
-              href={section ? `#/?section=${section}` : `#${path}`}
-              aria-current={!section && route === path ? 'page' : undefined}
+              href={`#${path}`}
+              aria-current={route === path ? 'page' : undefined}
               className="nav-link"
               onClick={(event) => {
                 if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
                 event.preventDefault();
-                navigate(path, section);
+                navigate(path);
               }}
             >
               {label}
@@ -82,20 +75,24 @@ export function Navbar({ route, navigate }: NavbarProps) {
         </nav>
 
         <div className="flex shrink-0 items-center justify-end gap-2">
-          <button
+          <a
             ref={contactButton}
-            type="button"
+            href="#/contact"
             aria-current={route === '/contact' ? 'page' : undefined}
             className="btn-primary nav-contact"
-            onClick={() => navigate('/contact')}
+            onClick={(event) => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              event.preventDefault();
+              navigate('/contact');
+            }}
           >
             Get in touch
             <ArrowUpRight size={18} aria-hidden="true" />
-          </button>
+          </a>
           <button
             ref={menuButton}
             type="button"
-            className="grid size-11 shrink-0 place-items-center rounded-[var(--radius-control)] border border-hairline text-ink hover:border-accent-lime/40 md:hidden"
+            className="grid size-11 shrink-0 place-items-center rounded-[var(--radius-control)] border border-hairline text-ink hover:border-hairline-strong md:hidden"
             aria-controls={drawerId}
             aria-expanded={menuOpen}
             aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
@@ -130,20 +127,20 @@ export function Navbar({ route, navigate }: NavbarProps) {
               animate={{ opacity: 1 }}
               exit={reduced ? undefined : { opacity: 0 }}
               transition={reduced ? { duration: 0 } : { duration: 0.24, ease: EASE_LUXURY }}
-              className="border-b border-hairline bg-carbon px-[var(--gutter)] py-4"
+              className="border-b border-hairline bg-stone px-[var(--gutter)] py-4"
             >
               <nav className="grid gap-1" aria-label="Mobile navigation">
-                {NAV_ITEMS.map(({ path, label, section }) => (
+                {NAV_ITEMS.map(({ path, label }) => (
                   <a
                     key={label}
-                    href={section ? `#/?section=${section}` : `#${path}`}
-                    aria-current={!section && route === path ? 'page' : undefined}
-                    className="flex min-h-11 items-center rounded-[var(--radius-control)] px-3 text-base font-medium text-ink-muted hover:bg-elevated hover:text-ink aria-[current=page]:bg-elevated aria-[current=page]:text-accent-text"
+                    href={`#${path}`}
+                    aria-current={route === path ? 'page' : undefined}
+                    className="flex min-h-11 items-center rounded-[var(--radius-control)] px-3 text-base font-medium text-ink-muted hover:bg-black/5 hover:text-ink aria-[current=page]:bg-black/5 aria-[current=page]:text-accent-text"
                     onClick={(event) => {
                       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
                       event.preventDefault();
                       setMenuOpen(false);
-                      navigate(path, section);
+                      navigate(path);
                       if (reduced) finishClosing();
                     }}
                   >
@@ -152,10 +149,13 @@ export function Navbar({ route, navigate }: NavbarProps) {
                 ))}
               </nav>
 
-              <button
-                type="button"
+              <a
+                href="#/contact"
+                aria-current={route === '/contact' ? 'page' : undefined}
                 className="btn-primary mt-3 w-full"
-                onClick={() => {
+                onClick={(event) => {
+                  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                  event.preventDefault();
                   setMenuOpen(false);
                   navigate('/contact');
                   if (reduced) finishClosing();
@@ -163,7 +163,7 @@ export function Navbar({ route, navigate }: NavbarProps) {
               >
                 Get in touch
                 <ArrowUpRight size={15} aria-hidden="true" />
-              </button>
+              </a>
             </m.div>
           )}
         </AnimatePresence>

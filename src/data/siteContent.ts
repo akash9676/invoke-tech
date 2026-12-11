@@ -3,19 +3,6 @@ export interface KpiStat {
   label: string;
 }
 
-export const MARQUEE_ITEMS: string[] = [
-  'AI Chatbots',
-  'Court Booking',
-  'Video Analysis',
-  'Sponsor Valuation',
-  'Match Content',
-  'Managed IT',
-  'Scouting',
-  'Dynamic Ticketing',
-  'Player Registration',
-  'API Integration',
-];
-
 export interface ServicePillar {
   id: 'ai-chatbots' | 'ai-as-a-service' | 'it-as-a-service';
   title: string;
@@ -268,10 +255,10 @@ export const CLIENT_TIERS: ClientTier[] = [
     id: 'grassroots',
     label: 'Clubs & Academies',
     audience: 'Grassroots & Regional',
-    headline: 'More time on the court or field.',
+    headline: 'More time for coaching.',
     summary:
       'Tennis and pickleball clubs can connect court schedules, registrations, and coaching footage. We adapt the same tools for teams and academies in any sport.',
-    engagementModel: 'Focused Build Scope',
+    engagementModel: 'Club project',
     launchTime: '2–3 weeks',
     deliverables: [
       { category: 'Chatbots', detail: 'Website and messaging assistant for court bookings, fixtures, and registration.' },
@@ -283,28 +270,28 @@ export const CLIENT_TIERS: ClientTier[] = [
     id: 'agency',
     label: 'Sports Agencies',
     audience: 'Agencies & Rights Holders',
-    headline: 'Commercial intelligence built around rights and talent.',
+    headline: 'Show sponsors what their investment delivers.',
     summary:
-      'Custom valuation, scouting intelligence, and client-ready portals tailored for global sports agencies and commercial partners.',
-    engagementModel: 'Bespoke Agency Partnership',
+      'Compare sponsor visibility across broadcasts, prepare scouting reports, and give each client access to their own results.',
+    engagementModel: 'Agency project',
     launchTime: '3–5 weeks',
     deliverables: [
-      { category: 'Chatbots', detail: 'Branded conversational experiences for partner activations and hospitality inquiries.' },
+      { category: 'Chatbots', detail: 'Answer questions about sponsor events and hospitality packages.' },
       { category: 'AI Services', detail: 'Sponsor exposure valuation, talent scouting briefs, and automated campaign digests.' },
-      { category: 'Managed IT', detail: 'Unified data pipelines, identity governance, and dedicated multi-client infrastructure.' },
+      { category: 'Managed IT', detail: 'Connect data sources and control which reports each client can access.' },
     ],
   },
   {
     id: 'premier-league',
     label: 'Leagues & Federations',
-    audience: 'Premier & Governing Bodies',
-    headline: 'High-concurrency infrastructure engineered for the spotlight.',
+    audience: 'Governing bodies',
+    headline: 'Keep competitions running on busy days.',
     summary:
-      'Bespoke multi-language digital platforms, enterprise AI pipelines, and round-the-clock matchday engineering for top-flight competitions.',
-    engagementModel: 'Dedicated Programme',
-    launchTime: 'Tailored roadmap',
+      'Give clubs a shared way to publish fixtures, report results, and answer fans in multiple languages, even during sold-out events.',
+    engagementModel: 'League project',
+    launchTime: 'Custom timeline',
     deliverables: [
-      { category: 'Chatbots', detail: 'Multi-language supporter and accreditation concierges across web and event portals.' },
+      { category: 'Chatbots', detail: 'Help fans find match information and guide media staff through accreditation.' },
       { category: 'AI Services', detail: 'Custom league-wide video analysis, commercial exposure tracking, and automated media feeds.' },
       { category: 'Managed IT', detail: 'Multi-region failover architecture, security compliance, and live matchday command support.' },
     ],
@@ -328,31 +315,31 @@ export const COMPANY_PRINCIPLES: CompanyPrinciple[] = [
     id: 'clarity',
     title: 'Clear goals and ownership',
     description:
-      'Every chatbot, AI pipeline, and cloud architecture comes with transparent documentation, ownership clarity, and measurable service targets.',
+      'We document how each system works, who maintains it, and how to measure its performance.',
   },
   {
     id: 'all-tiers',
     title: 'Built for every level of sport',
     description:
-      'Whether supporting a regional academy or a premier federation, we scale engineering scope sensibly around your real matchday demands.',
+      'We size each system for your busiest days, from a local academy opening registration to a federation selling finals tickets.',
   },
   {
     id: 'performance',
     title: 'Fast for every visitor and device',
     description:
-      'From flagship stadiums to fans checking updates on older phones over mobile data, our digital builds remain light, smooth, and resilient.',
+      'We keep pages lightweight so fans can check scores and schedules on older phones over mobile data.',
   },
   {
     id: 'governance',
-    title: 'Responsible sports data stewardship',
+    title: 'Control over access',
     description:
-      'Strict tenant isolation, role-based access control, and compliant data handling keep supporter, commercial, and sporting records protected.',
+      'Separate accounts and permissions let you decide who can view supporter records, match footage, and commercial reports.',
   },
   {
     id: 'partnership',
     title: 'Long-term engineering partnership',
     description:
-      'Beyond initial launch, we monitor, refine, and evolve your chatbots, AI tools, and IT systems across consecutive seasons.',
+      'We monitor your systems after launch and update them as your competitions, partners, and staff change.',
   },
 ];
 
@@ -370,7 +357,7 @@ export const ENGAGEMENT_STEPS: EngagementStep[] = [
     title: 'Discovery & Alignment',
     duration: 'Week 1',
     description:
-      'We audit your existing website, data sources, matchday workflows, and commercial goals to define a focused, high-impact build plan.',
+      'We review how your team works, identify the systems involved, and agree on the first problem to solve.',
     outcome: 'Clear architecture specification & scope',
   },
   {
@@ -386,8 +373,8 @@ export const ENGAGEMENT_STEPS: EngagementStep[] = [
     title: 'Launch & Matchday Support',
     duration: 'Ongoing',
     description:
-      'We deploy with zero disruption, train your staff, and remain on call for matchday reliability, tuning, and seasonal expansions.',
-    outcome: 'Continuous evolution across seasons',
+      'We train your staff, monitor the launch, and stay on call during matches and tournament registrations.',
+    outcome: 'Support throughout the season',
   },
 ];
 

@@ -1,3 +1,5 @@
+import { PageIntro } from '../components/PageIntro';
+import lines from '/court-lines.webp';
 import { ArrowDown, ArrowUpRight, Check, Layers3, MessagesSquare, Server } from 'lucide-react';
 import { m } from 'motion/react';
 import { AiSuiteExplorer } from '../components/AiSuiteExplorer';
@@ -24,43 +26,20 @@ export function ServicesPage({ navigate, onSelectTopic }: ServicesPageProps) {
 
   return (
     <>
-      <header className="page-intro services-intro">
-        <div className="mx-auto max-w-[var(--container-max)] px-[var(--gutter)] py-[var(--section-y)]">
-          <p className="eyebrow mb-4">Services &amp; Capabilities</p>
-          <h1 className="font-display max-w-[19ch] text-[length:min(var(--text-display-xl),11vw)] font-semibold leading-[1.02]">
-            Custom chatbots, sports AI &amp;{' '}
-            <span className="text-accent-text">managed IT.</span>
-          </h1>
-          <p className="mt-5 max-w-[58ch] text-base leading-relaxed text-ink-muted sm:text-lg">
-            From court bookings at a pickleball club to ticket releases for a major league, we build on the systems your team already uses.
-          </p>
+      <PageIntro
+        title="Our services"
+        summary="We connect chatbots, AI tools, and managed IT to the systems you already use, from court bookings to ticket sales."
+        image={lines}
+      >
+        <button type="button" onClick={() => navigate('/services', 'ai-suite')} className="btn-primary mt-7">
+          Try the AI examples
+          <ArrowDown size={16} aria-hidden="true" />
+        </button>
+      </PageIntro>
 
-          <div className="mt-7 flex flex-wrap gap-3">
-            {SERVICE_PILLARS.map((pillar) => (
-              <button
-                key={pillar.id}
-                type="button"
-                onClick={() => navigate('/services', `service-${pillar.id}`)}
-                className="btn-outline"
-              >
-                {pillar.title}
-                <ArrowDown size={14} aria-hidden="true" />
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      <section aria-labelledby="service-blueprints-title" className="light-editorial-band cv-auto">
+      <section aria-labelledby="service-blueprints-title" className="cv-auto bg-obsidian">
         <div className="mx-auto max-w-[var(--container-max)] px-[var(--gutter)] py-[var(--section-y)]">
-          <p className="eyebrow mb-3">Our services</p>
-          <h2
-            id="service-blueprints-title"
-            className="font-display mb-10 max-w-[20ch] text-[length:var(--text-display-lg)] font-semibold leading-[1.04]"
-          >
-            Tools for your{' '}
-            <span className="text-accent-text">team.</span>
-          </h2>
+          <h2 id="service-blueprints-title" className="sr-only">Service details</h2>
 
           <div className="grid gap-6">
             {SERVICE_PILLARS.map((pillar, index) => {
@@ -124,7 +103,7 @@ export function ServicesPage({ navigate, onSelectTopic }: ServicesPageProps) {
                             {pillar.deepDive.integrations.map((integration) => (
                               <li
                                 key={integration}
-                                className="rounded-full border border-hairline bg-stone/80 px-3 py-1 text-xs font-medium text-ink"
+                                className="rounded-full border border-hairline bg-carbon px-3 py-1 text-xs font-medium text-ink"
                               >
                                 {integration}
                               </li>
@@ -145,10 +124,10 @@ export function ServicesPage({ navigate, onSelectTopic }: ServicesPageProps) {
 
       <ClosingCtaBand
         tone="light"
-        headline="Have a specific workflow in"
+        headline="Have a project in"
         highlight="mind?"
-        description="Tell our engineers which systems you run today and what you want to automate or scale across your organization."
-        ctaLabel="Contact Us"
+        description="Tell us which tools your team uses and where you need help."
+        ctaLabel="Start a project"
         onAction={() => navigate('/contact')}
       />
     </>

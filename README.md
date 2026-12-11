@@ -6,8 +6,9 @@ Invoke Tech builds chatbots, sports AI tools, and managed IT for organizations i
 
 ## Pages
 
-- **Home** (`#/`) features the sports gallery, service categories, and organization selector.
+- **Home** (`#/`) features the sports gallery and service overview.
 - **Services** (`#/services`) covers chatbots, sports AI, and managed IT, with six interactive AI examples.
+- **Who we serve** (`#/who-we-serve`) covers clubs and academies, agencies, and leagues and federations.
 - **About** (`#/about`) explains the team's approach, delivery process, and FAQs.
 - **Contact** (`#/contact`) creates a downloadable project brief in the browser. The static site has no submission endpoint and sends no personal details.
 

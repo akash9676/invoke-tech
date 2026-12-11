@@ -1,12 +1,20 @@
 import { useSyncExternalStore } from 'react';
 
-export type AppRoute = '/' | '/services' | '/about' | '/contact';
+export const NAV_ITEMS = [
+  { label: 'Home', path: '/' },
+  { label: 'Services', path: '/services' },
+  { label: 'Who we serve', path: '/who-we-serve' },
+  { label: 'About', path: '/about' },
+] as const;
+
+export type AppRoute = (typeof NAV_ITEMS)[number]['path'] | '/contact';
 
 const listeners = new Set<() => void>();
 let cancelPendingScroll: (() => void) | undefined;
 let currentRoute: AppRoute = '/';
 
 function parseRoute(hash: string): AppRoute | undefined {
+  if (hash === '#/?section=tiers') return '/who-we-serve';
   if (hash === '' || hash === '#/') return '/';
   if (!hash.startsWith('#/')) return undefined;
 
@@ -15,6 +23,8 @@ function parseRoute(hash: string): AppRoute | undefined {
     case 'services':
     case 'solutions':
       return '/services';
+    case 'who-we-serve':
+      return '/who-we-serve';
     case 'about':
     case 'company':
       return '/about';
@@ -41,18 +51,12 @@ function notifyRouteChange() {
 
 function handleHashChange() {
   if (parseRoute(window.location.hash)) notifyRouteChange();
-  scrollToLinkedSection();
-}
-
-function scrollToLinkedSection() {
-  if (window.location.hash === '#/?section=tiers') navigate('/', 'tiers');
 }
 
 function subscribe(listener: () => void) {
   listeners.add(listener);
   if (listeners.size === 1) {
     window.addEventListener('hashchange', handleHashChange);
-    scrollToLinkedSection();
   }
 
   return () => {
@@ -64,11 +68,10 @@ function subscribe(listener: () => void) {
 function navigate(path: AppRoute, sectionId?: string) {
   cancelPendingScroll?.();
   const outgoingSection = sectionId && getRoute() !== path ? document.getElementById(sectionId) : null;
-  const hash = sectionId === 'tiers' ? '#/?section=tiers' : `#${path}`;
+  const hash = `#${path}`;
   if (window.location.hash !== hash) {
     window.location.hash = hash;
     notifyRouteChange();
-    if (sectionId === 'tiers') return;
   }
 
   if (!sectionId) {

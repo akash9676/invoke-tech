@@ -1,3 +1,5 @@
+import { PageIntro } from '../components/PageIntro';
+import baseline from '/baseline.webp';
 import { useState } from 'react';
 import { ArrowDown, Braces, Cable, Globe2, Minus, Plus, ShieldCheck, Sparkles, Users } from 'lucide-react';
 import { m } from 'motion/react';
@@ -21,36 +23,25 @@ export function CompanyPage({ navigate }: CompanyPageProps) {
 
   return (
     <>
-      <header className="page-intro about-intro">
-        <div className="mx-auto max-w-[var(--container-max)] px-[var(--gutter)] py-[var(--section-y)]">
-          <p className="eyebrow mb-4">About Invoke Tech</p>
-          <h1 className="font-display max-w-[18ch] text-[length:min(var(--text-display-xl),11vw)] font-semibold leading-[1.02]">
-            Engineering for the{' '}
-            <span className="text-accent-text">people behind sport.</span>
-          </h1>
-          <p className="mt-5 max-w-[56ch] text-base leading-relaxed text-ink-muted sm:text-lg">
-            We specialize in racket sports, especially tennis and pickleball. We work with clubs, agencies, and leagues across all sports to help their staff manage bookings, analyze play, and run events.
-          </p>
-          <button
-            type="button"
-            onClick={() => navigate('/about', 'principles')}
-            className="btn-outline mt-7"
-          >
-            Our principles
-            <ArrowDown size={15} aria-hidden="true" />
-          </button>
-        </div>
-      </header>
+      <PageIntro
+        title="About Invoke Tech"
+        summary="We build software for the people who run sport. Our focus is tennis and pickleball, and we work with clubs, agencies, and leagues across all sports."
+        image={baseline}
+      >
+        <button type="button" onClick={() => navigate('/about', 'principles')} className="btn-primary mt-7">
+          Our principles
+          <ArrowDown size={16} aria-hidden="true" />
+        </button>
+      </PageIntro>
 
-      <section id="principles" aria-labelledby="principles-title" className="light-editorial-band cv-auto">
+      <section id="principles" aria-labelledby="principles-title" className="light-editorial-band cv-auto border-t border-hairline">
         <div className="mx-auto max-w-[var(--container-max)] px-[var(--gutter)] py-[var(--section-y)]">
           <p className="eyebrow mb-3">Our principles</p>
           <h2
             id="principles-title"
             className="font-display mb-10 text-[length:var(--text-display-lg)] font-semibold leading-[1.04]"
           >
-            How we{' '}
-            <span className="text-accent-text">build.</span>
+            How we build
           </h2>
 
           <div className="grid gap-[var(--module-gap)] sm:grid-cols-2 lg:grid-cols-3">
@@ -142,7 +133,7 @@ export function CompanyPage({ navigate }: CompanyPageProps) {
         headline="Have a project in"
         highlight="mind?"
         description="Speak directly with our engineering team about building custom chatbots, AI tools, or matchday IT for your organization."
-        ctaLabel="Contact Us"
+        ctaLabel="Start a project"
         onAction={() => navigate('/contact')}
       />
     </>
